@@ -7969,6 +7969,45 @@ table.pl thead th{background:color-mix(in srgb,var(--gc) 22%,var(--s2))!importan
 .pl-u select{border-left:0!important;border-top:2px solid color-mix(in srgb,var(--tc) 60%,transparent);border-bottom:2px solid color-mix(in srgb,var(--tc) 60%,transparent);border-radius:6px}
 .ai-msg.ai blockquote{border-left:0!important;border-top:2px solid var(--ac);border-bottom:2px solid var(--ac);padding:6px 12px}
 .pl-c.next .pl-ck span{box-shadow:none!important}
+
+/* ── Un paso más de color: tonos suaves pero con más presencia y profundidad ── */
+:root{--p1:#78a6ee;--p2:#ee9a8d;--p3:#e5c577;--p4:#a79aee;--p5:#6fcdb0;--p6:#8fb2d4}
+body{background:radial-gradient(900px 520px at 85% -8%,rgba(120,166,238,.12),transparent 60%),radial-gradient(760px 480px at -5% 105%,rgba(167,154,238,.10),transparent 60%),radial-gradient(600px 400px at 50% 120%,rgba(111,205,176,.06),transparent 70%),#0e1218!important}
+body.light{background:radial-gradient(900px 520px at 85% -8%,rgba(120,166,238,.22),transparent 60%),radial-gradient(760px 480px at -5% 105%,rgba(238,154,141,.13),transparent 60%),radial-gradient(600px 400px at 50% 120%,rgba(111,205,176,.10),transparent 70%),#f4f7fc!important}
+#sidebar,.sidebar{background:linear-gradient(180deg,#141c28,#10161f)!important}
+body.light #sidebar,body.light .sidebar{background:linear-gradient(180deg,#ffffff,#f3f7fd)!important}
+.sb-item.active{background:color-mix(in srgb,var(--p1) 15%,transparent)!important}
+#cg-nav.active{background:color-mix(in srgb,var(--p2) 15%,transparent)!important}
+#hz-nav.active{background:color-mix(in srgb,var(--p3) 16%,transparent)!important}
+#wb-nav.active{background:color-mix(in srgb,var(--p4) 16%,transparent)!important}
+#admin-nav.active{background:color-mix(in srgb,var(--p5) 15%,transparent)!important}
+.sb-item:hover{background:color-mix(in srgb,var(--p1) 8%,transparent)!important}
+/* tarjetas con un poco de relieve */
+.feat-card,.hm-box,.gt-tile,.pl-banner,.cls-card2,.vc-card,.cx-card,.cdp-card{box-shadow:0 8px 20px -14px rgba(0,0,0,.55)!important}
+body.light .feat-card,body.light .hm-box,body.light .gt-tile,body.light .pl-banner,body.light .cls-card2,body.light .vc-card,body.light .cx-card,body.light .cdp-card{box-shadow:0 10px 24px -16px rgba(50,90,150,.35)!important}
+.feat-card:hover{transform:translateY(-2px)!important;box-shadow:0 14px 28px -16px rgba(0,0,0,.6)!important}
+.feat-card:nth-child(1) .feat-icon{background:color-mix(in srgb,var(--p1) 20%,transparent)}
+.feat-card:nth-child(2) .feat-icon{background:color-mix(in srgb,var(--p5) 20%,transparent)}
+.feat-card:nth-child(3) .feat-icon{background:color-mix(in srgb,var(--p3) 22%,transparent)}
+.feat-card:nth-child(4) .feat-icon{background:color-mix(in srgb,var(--p4) 22%,transparent)}
+.feat-card:nth-child(5) .feat-icon{background:color-mix(in srgb,var(--p2) 20%,transparent)}
+.feat-card:nth-child(6) .feat-icon{background:color-mix(in srgb,var(--p6) 22%,transparent)}
+.hm-box{background:linear-gradient(135deg,color-mix(in srgb,var(--p1) 10%,var(--s2)),color-mix(in srgb,var(--p4) 5%,var(--s2)) 70%)!important;border-top:2px solid color-mix(in srgb,var(--p1) 75%,transparent)!important;border-bottom:2px solid color-mix(in srgb,var(--p4) 65%,transparent)!important}
+.hm-box.late{background:linear-gradient(135deg,color-mix(in srgb,var(--p2) 12%,var(--s2)),var(--s2) 70%)!important;border-top-color:color-mix(in srgb,var(--p2) 75%,transparent)!important;border-bottom-color:color-mix(in srgb,var(--p3) 60%,transparent)!important}
+.gt-tile{background:linear-gradient(135deg,color-mix(in srgb,var(--gc) 16%,var(--s2)),color-mix(in srgb,var(--gc) 5%,var(--s2)) 75%)!important;border-top:2px solid color-mix(in srgb,var(--gc) 80%,transparent)!important;border-bottom:2px solid color-mix(in srgb,var(--gc) 80%,transparent)!important}
+.gt-num{opacity:1}
+.gt-secs button{background:color-mix(in srgb,var(--gc) 14%,var(--s3))!important;border-color:color-mix(in srgb,var(--gc) 30%,var(--br))!important}
+.pl-banner{background:linear-gradient(135deg,color-mix(in srgb,var(--gc) 20%,var(--s2)),color-mix(in srgb,var(--gc) 6%,var(--s2)) 80%)!important;border-top:2px solid color-mix(in srgb,var(--gc) 80%,transparent)!important;border-bottom:2px solid color-mix(in srgb,var(--gc) 80%,transparent)!important}
+table.pl thead th{background:color-mix(in srgb,var(--gc) 34%,var(--s2))!important;border-bottom:2px solid color-mix(in srgb,var(--gc) 75%,transparent)}
+.tb-primary,.cx-btn.primary,.btn-primary{background:linear-gradient(135deg,#4a8de6,#3a6fd0)!important;box-shadow:0 6px 14px -8px rgba(58,111,208,.8)!important}
+.cx-btn:hover,.tb-btn:hover,.sb-fb:hover{background:color-mix(in srgb,var(--p1) 14%,var(--s3))!important;border-color:color-mix(in srgb,var(--p1) 40%,var(--br))!important}
+.chip,.cdp-badge,.ln-pill{background:color-mix(in srgb,var(--p1) 14%,transparent)!important;border-color:color-mix(in srgb,var(--p1) 32%,transparent)!important}
+.md-tag{box-shadow:0 2px 6px -3px rgba(0,0,0,.4)}
+.md-time{color:var(--p1)}
+.sb-sec-lbl{color:color-mix(in srgb,var(--p1) 55%,var(--tm))!important}
+.cg-today,.cw-day.today{background:color-mix(in srgb,var(--p3) 11%,var(--s2))!important}
+#timer-fab{background:linear-gradient(135deg,#4a8de6,#3a6fd0)!important}
+.sb-brand{border-radius:12px}
 </style>
 </body>
 </html>
