@@ -7833,6 +7833,109 @@ html.tema-vt::view-transition-old(root){z-index:1}
 html.tema-vt::view-transition-new(root){z-index:2}
 @media (prefers-reduced-motion: reduce){html.tema-vt::view-transition-group(*),html.tema-vt::view-transition-old(*),html.tema-vt::view-transition-new(*){animation:none!important}}
 </style>
+<script>
+/* ══════════ INICIO TIPO «BENTO» ══════════
+   Mosaico de tarjetas: saludo, avance total, actividades del día (línea de tiempo), semana, atención y grados. */
+function bentoName(){const u=window.currentUser||{};const n=String(u.displayName||(u.email||'').split('@')[0]||'').trim().split(/\s+/)[0];return n?n.charAt(0).toUpperCase()+n.slice(1):'';}
+function bentoGreeting(){const h=new Date().getHours();return h<12?'Buenos días':h<19?'Buenas tardes':'Buenas noches';}
+function bentoProgress(){let done=0,total=0;sortedGrades().forEach(g=>{const ls=lessonsOf(g),gr=sortedGroups(g);total+=ls.length*gr.length;ls.forEach(l=>gr.forEach(x=>{if(l.done?.[x.id])done++;}));});return{done,total,pct:total?Math.round(done*100/total):0};}
+function bentoGradePct(g){const ls=lessonsOf(g),gr=sortedGroups(g);let d=0;ls.forEach(l=>gr.forEach(x=>{if(l.done?.[x.id])d++;}));const t=ls.length*gr.length;return t?Math.round(d*100/t):0;}
+function bentoNextDay(from,skip){let k=from,n=0;for(let i=0;i<28;i++){k=isoDay(addDays(new Date(k+'T12:00:00'),1));const c=cycleDay(k);if(c&&hzDayItems(c).length){if(n>=(skip||0))return k;n++;}}return null;}
+function bentoTimeline(iso,isToday){
+  const c=cycleDay(iso),items=hzDayItems(c),now=new Date(),nm=now.getHours()*60+now.getMinutes();
+  return items.map(it=>{
+    const sec=hzSection(it.t),cur=isToday&&nm>=it.start&&nm<it.end,past=isToday&&nm>=it.end;
+    let les='';
+    if(sec){const r=schedLesson(sec.g,sec.x,iso),l=r?.l;les=l?`<span class="bn-les" onclick="cgOpenLesson('${escA(sec.g.id)}','${escA(l.id)}')">${r.kind==='next'?'<i>Siguiente:</i> ':''}${l.n}. ${escH(l.title||'Sin tema')}</span>`:'<span class="bn-mut">Sin clase planeada</span>';}
+    return`<div class="bn-it${cur?' now':''}${past?' past':''}" style="--c:${escA(it.c||'#cbd5e1')}"><span class="bn-t">${hzFmt(it.start)} – ${hzFmt(it.end)}</span><span class="bn-chip" style="background:${escA(it.c||'var(--s4)')}">${escH(it.t)}</span>${les}${cur?'<span class="bn-now">ahora</span>':''}</div>`;}).join('');
+}
+function bentoHome(){
+  const today=todayIso(),c=cycleDay(today),pr=bentoProgress(),gr=sortedGrades();
+  const todayItems=c?hzDayItems(c):[],hasToday=todayItems.length>0;
+  const nd=hasToday?null:bentoNextDay(today),tlIso=hasToday?today:nd,tlC=tlIso?cycleDay(tlIso):0;
+  const now=new Date(),nm=now.getHours()*60+now.getMinutes();
+  let sub;
+  if(hasToday){const nx=todayItems.find(i=>i.start>nm);sub=nx?`Hoy tienes ${plural(todayItems.length,'sesión','sesiones')}. Sigue <b>${escH(nx.t)}</b> a las ${hzFmt(nx.start)}.`:`Ya terminaste las ${plural(todayItems.length,'sesión','sesiones')} de hoy.`;}
+  else if(nd){sub=`Hoy no tienes clases. ${escH(dayLbl(nd))} es <b>Día ${tlC}</b>: ${plural(hzDayItems(tlC).length,'sesión','sesiones')}.`;}
+  else sub='Hoy no tienes clases en tu horario.';
+  const late=homeLate();
+  const noDate=gr.reduce((n,g)=>{const gp=sortedGroups(g);return n+lessonsOf(g).filter(l=>gp.length&&gp.every(x=>!lDate(l,x.id)&&!l.done?.[x.id])).length;},0);
+  const week=[];for(let i=0;i<4;i++){const k=bentoNextDay(i?week[i-1].iso:today);if(!k)break;week.push({iso:k,c:cycleDay(k),n:hzDayItems(cycleDay(k)).length});}
+  const nm2=bentoName();
+  const tl=tlIso?bentoTimeline(tlIso,hasToday):'';
+  const gradesHtml=gr.map(g=>{const t=gTheme(g),ls=lessonsOf(g),p=bentoGradePct(g);
+    return`<div class="bn-g" style="--gc:${t.c}"><button class="bn-g-top" onclick="openGradePlan('${escA(g.id)}')" title="Abrir planeación"><span class="bn-gn">${g.number||''}°</span><span class="bn-gp">${p}%</span></button>
+      <div class="bn-gname">${escH(t.n)}</div><div class="bn-mut">${plural(ls.length,'clase','clases')}</div><div class="bn-bar"><i style="width:${p}%"></i></div>
+      <div class="bn-gs">${sortedGroups(g).map(x=>{const d=ls.filter(l=>l.done?.[x.id]).length;return`<button onclick="selectGroup('${escA(g.id)}','${escA(x.id)}')" title="${d} de ${ls.length} dadas">${escH(x.name)} <small>${d}/${ls.length}</small></button>`;}).join('')}</div></div>`;}).join('');
+  return`<div class="bn">
+    <div class="bn-card bn-hero"><div><span class="bn-pill">${escH(dayLbl(today))}${c?' · Día '+c:''}</span><h1>${bentoGreeting()}${nm2?', '+escH(nm2):''}</h1><p>${sub}</p></div>
+      <div class="bn-acts"><button class="cx-btn primary" onclick="openHorario()">Ver el horario</button><button class="cx-btn" onclick="openCalendarGeneral()">Abrir calendario</button>${hzDaySel(c)}</div></div>
+    <div class="bn-card bn-ring"><div class="bn-h">Avance total</div><div class="bn-r" style="--v:${pr.pct}"><span>${pr.pct}%</span></div><div class="bn-mut">${pr.done} de ${pr.total} clases dadas por salón</div></div>
+    <div class="bn-card bn-day"><div class="bn-h">${hasToday?'Hoy · Día '+c:tlIso?escH(dayLbl(tlIso))+' · Día '+tlC:'Actividades del día'}</div>${tl?`<div class="bn-tl">${tl}</div>`:`<div class="bn-empty">${c?'No tienes clases en tu horario.':'Sin clases (fin de semana o festivo).'}<br><button class="cx-mini" onclick="openHorario()">Configurar mi horario</button></div>`}</div>
+    <div class="bn-card bn-week"><div class="bn-h">Próximos días</div>${week.length?week.map(w=>`<div class="bn-w"><b>${escH(dayLbl(w.iso))}</b><span class="bn-pill sm">Día ${w.c}</span><span class="bn-mut">${plural(w.n,'sesión','sesiones')}</span></div>`).join(''):'<div class="bn-mut">Sin días de clase próximos.</div>'}</div>
+    <div class="bn-card bn-att"><div class="bn-h">Atención</div>
+      ${late.length?late.slice(0,3).map(e=>`<div class="bn-a late" onclick="cgOpenLesson('${escA(e.g.id)}','${escA(e.l.id)}')"><b>${e.g.number}° · Clase ${e.l.n}</b><span>${escH(e.l.title||'Sin tema')}</span></div>`).join('')+(late.length>3?`<div class="bn-mut">y ${late.length-3} más en el <a onclick="openCalendarGeneral()">calendario</a></div>`:''):'<div class="bn-a ok"><b>Todo al día</b><span>Sin clases atrasadas</span></div>'}
+      ${noDate?`<div class="bn-a warn" onclick="openCalendarGeneral()"><b>${plural(noDate,'clase sin fecha','clases sin fecha')}</b><span>Programa las fechas</span></div>`:''}</div>
+    <div class="bn-card bn-grades"><div class="bn-bar-h"><div class="bn-h" style="margin:0">Tus grados</div><div class="bn-btns"><button class="cx-btn" onclick="openImportModal()">Importar planeación</button><button class="cx-btn" onclick="window.open(aulaLink(),'_blank')">Portal de estudiantes</button></div></div>
+      ${gr.length?`<div class="bn-gg">${gradesHtml}</div>`:'<div class="bn-empty">Aún no hay grados. Importa tu planeación para empezar.</div>'}</div>
+    ${renderDashboard().replace('class="dn-box"','class="bn-card bn-next dn-box"')}
+  </div>`;
+}
+homeRender=function(){return bentoHome();};
+const _bnShow=showWelcome;
+showWelcome=function(){_bnShow();const d=document.getElementById('wlc-dashboard');if(d&&window.userRole!=='blocked')d.innerHTML=bentoHome();};
+</script>
+<style id="bento-style">
+#welcome>*:not(#wlc-dashboard){display:none!important}
+#welcome{align-items:stretch!important;justify-content:flex-start!important;padding:24px 28px 40px!important}
+#wlc-dashboard{max-width:1120px!important;width:100%!important;margin:0 auto!important}
+.bn{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;text-align:left}
+.bn-card{background:var(--s2);border:1px solid var(--br);border-radius:14px;padding:16px 18px;min-width:0}
+.bn-h{font:700 11.5px var(--font-b);letter-spacing:.7px;text-transform:uppercase;color:var(--tm);margin-bottom:12px}
+.bn-mut{color:var(--ts);font-size:12.5px}
+.bn-hero{grid-column:span 4;display:flex;flex-direction:column;justify-content:space-between;gap:18px;min-height:190px;background:linear-gradient(135deg,color-mix(in srgb,var(--p1) 26%,var(--s2)),color-mix(in srgb,var(--p4) 16%,var(--s2)))!important}
+.bn-hero h1{font:800 30px var(--font-d);letter-spacing:-.8px;margin:12px 0 4px;color:var(--tp)}
+.bn-hero p{color:var(--ts);font-size:15px;line-height:1.5;max-width:560px}.bn-hero p b{color:var(--tp)}
+.bn-pill{display:inline-flex;align-items:center;padding:4px 11px;border-radius:99px;background:color-mix(in srgb,var(--p1) 16%,transparent);border:1px solid color-mix(in srgb,var(--p1) 32%,transparent);font-size:12px;font-weight:700;color:var(--tp)}
+.bn-pill.sm{padding:2px 8px;font-size:11px}
+.bn-acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.bn-ring{grid-column:span 2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}
+.bn-ring .bn-h{margin:0}
+.bn-r{--v:0;width:118px;height:118px;border-radius:50%;background:conic-gradient(var(--p5) calc(var(--v)*1%),color-mix(in srgb,var(--tm) 22%,transparent) 0);display:grid;place-items:center}
+.bn-r span{width:92px;height:92px;border-radius:50%;background:var(--s2);display:grid;place-items:center;font:800 26px var(--font-d);color:var(--tp)}
+.bn-day{grid-column:span 4;grid-row:span 2}
+.bn-week{grid-column:span 2}
+.bn-att{grid-column:span 2}
+.bn-grades{grid-column:span 6}
+.bn-next{grid-column:span 6;margin:0!important}
+.bn-tl{position:relative;padding-left:22px}
+.bn-tl:before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:2px;background:var(--br)}
+.bn-it{position:relative;display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:9px 6px;border-radius:10px}
+.bn-it:before{content:"";position:absolute;left:-21px;width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 0 4px var(--s2)}
+.bn-it.past{opacity:.5}.bn-it.now{background:color-mix(in srgb,var(--p1) 12%,transparent)}
+.bn-t{color:var(--ts);font-variant-numeric:tabular-nums;font-size:12.5px;width:98px;flex-shrink:0}
+.bn-chip{padding:3px 10px;border-radius:7px;font-size:12.5px;font-weight:800;color:#1b2430}
+.bn-les{cursor:pointer;color:var(--tp);font-size:13px}.bn-les:hover{text-decoration:underline}.bn-les i{color:var(--tm)}
+.bn-now{margin-left:auto;font-size:11px;font-weight:800;color:#0e1a2b;background:var(--p1);border-radius:99px;padding:2px 9px}
+.bn-w{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px solid var(--br)}.bn-w:first-of-type{border-top:0}.bn-w b{font-size:13px;flex:1}
+.bn-a{padding:9px 11px;border-radius:10px;margin-bottom:8px;display:flex;flex-direction:column;gap:2px;cursor:pointer;background:var(--s3);border:1px solid var(--br)}
+.bn-a b{font-size:13px}.bn-a span{font-size:12px;color:var(--ts)}
+.bn-a.ok{background:color-mix(in srgb,var(--p5) 12%,var(--s3));cursor:default}.bn-a.late{background:color-mix(in srgb,var(--p2) 13%,var(--s3))}.bn-a.warn{background:color-mix(in srgb,var(--p3) 13%,var(--s3))}
+.bn-att a{color:var(--p1);cursor:pointer}
+.bn-bar-h{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}.bn-btns{display:flex;gap:8px;flex-wrap:wrap}
+.bn-gg{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+.bn-g{padding:14px;border-radius:12px;background:linear-gradient(135deg,color-mix(in srgb,var(--gc) 14%,var(--s3)),var(--s3) 75%);border:1px solid var(--br);border-top:2px solid color-mix(in srgb,var(--gc) 80%,transparent);border-bottom:2px solid color-mix(in srgb,var(--gc) 80%,transparent)}
+.bn-g-top{display:flex;justify-content:space-between;align-items:baseline;width:100%;background:none;border:0;padding:0;cursor:pointer;color:inherit;font:inherit}
+.bn-gn{font:800 28px var(--font-d);letter-spacing:-1.2px;color:var(--gc)}.bn-gp{font-weight:800;font-size:12.5px;color:var(--ts)}
+.bn-gname{font-weight:700;margin-top:2px}
+.bn-bar{height:5px;border-radius:9px;background:color-mix(in srgb,var(--tm) 22%,transparent);overflow:hidden;margin:9px 0}.bn-bar i{display:block;height:100%;border-radius:9px;background:var(--gc)}
+.bn-gs{display:flex;gap:6px;flex-wrap:wrap}.bn-gs button{font:700 11.5px var(--font-b);padding:4px 8px;border-radius:8px;border:1px solid color-mix(in srgb,var(--gc) 30%,var(--br));background:color-mix(in srgb,var(--gc) 12%,var(--s3));color:var(--tp);cursor:pointer}.bn-gs small{color:var(--ts);font-weight:600}
+.bn-empty{color:var(--ts);text-align:center;padding:20px 8px;line-height:2}
+.bn-next .dn-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+body.light .bn-hero{background:linear-gradient(135deg,color-mix(in srgb,var(--p1) 32%,#fff),color-mix(in srgb,var(--p4) 20%,#fff))!important}
+body.light .bn-card{box-shadow:0 10px 24px -16px rgba(50,90,150,.35)}
+@media(max-width:900px){.bn{grid-template-columns:1fr}.bn>*{grid-column:auto!important;grid-row:auto!important}}
+</style>
 <style id="minimal-style">
 /* Iconos lineales (reemplazan a los emojis) */
 .i{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat;flex-shrink:0}
