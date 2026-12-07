@@ -2264,7 +2264,8 @@ function applyStoredLogo(){
   if(sbEm)sbEm.style.display='none';
   if(wlc){wlc.src=img;wlc.style.display='block';}
   if(lnl)lnl.src=img;
-  document.body.classList.toggle('wm-on',!customImg&&!localStorage.getItem('cd-app-name'));   // logo vectorial por defecto
+  const nm=(localStorage.getItem('cd-app-name')||'').trim();
+  document.body.classList.toggle('wm-on',!customImg&&(!nm||/^class\s*drive$/i.test(nm)));   // el logo se queda aunque el nombre guardado sea el de siempre   // logo vectorial por defecto
 }
 
 function applyStoredSettings(){
@@ -4324,7 +4325,7 @@ function openSettings(){
         const name=document.getElementById('cfg-name')?.value.trim()||'Class Drive';
         const sub=document.getElementById('cfg-sub')?.value.trim()||'GI School · Tecnología · PYP';
         localStorage.setItem('cd-app-name',name);localStorage.setItem('cd-app-sub',sub);
-        document.getElementById('sb-app-name').textContent=name;document.getElementById('sb-app-sub').textContent=sub;document.title=name;
+        document.getElementById('sb-app-name').textContent=name;document.getElementById('sb-app-sub').textContent=sub;document.title=name;applyStoredLogo();
       }
       saveState();closeModal();
     });
