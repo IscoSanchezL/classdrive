@@ -827,7 +827,7 @@ I18N.add({
  "Agregar Recurso": "Add Resource",
  "Editar Recurso": "Edit Resource",
  "Papelera": "Trash",
- "⚙Ajustes": "⚙Settings",
+ "⚙ Ajustes": "⚙ Settings",
  "Logo": "Logo",
  "▶ Continuar": "▶ Continue",
  "⏸ Pausar": "⏸ Pause",
