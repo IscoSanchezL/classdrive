@@ -5519,7 +5519,8 @@ function renderProject(){
   document.getElementById('proj-info').innerHTML=`<span class="pj-badge">${t.m} ${escH(proj.label||'')}</span>
     <div class="pj-titles">${c.unit?`<div class="pj-unit">${escH(c.unit)}</div>`:''}<div class="pj-title">${escH(c.title)}</div></div>
     <span class="pj-count">${proj.i+1} / ${proj.list.length}</span>`;
-  document.getElementById('proj-tabs').innerHTML=src.length>1?src.map(s=>`<button class="${s.id===proj.res?'on':''}" onclick="projPick('${s.id}')">${getResInfo2(s.type).icon} ${escH(s.title)}</button>`).join(''):'';
+  const ext=cur&&cur.url?`<a class="pj-ext" href="${escA(cur.type==='canva'?canvaOpenUrl(cur.url):cur.url)}" target="_blank" rel="noopener" title="Si la presentación se ve en negro, ábrela aquí">Abrir en otra pestaña ↗</a>`:'';
+  document.getElementById('proj-tabs').innerHTML=(src.length>1?src.map(s=>`<button class="${s.id===proj.res?'on':''}" onclick="projPick('${s.id}')">${getResInfo2(s.type).icon} ${escH(s.title)}</button>`).join(''):'')+ext;
   const st=document.getElementById('proj-stage');
   if(!cur){
     st.innerHTML=`<div class="pj-card"><div class="pj-card-m">${t.m}</div><div class="pj-card-t">${escH(c.title)}</div>${c.objective?`<div class="pj-card-o">Hoy vamos a: ${escH(c.objective)}</div>`:''}${c.desc?`<div class="pj-card-d">${escH(c.desc)}</div>`:''}</div>`;
@@ -8198,6 +8199,9 @@ body.light #breadcrumb,body.light #breadcrumb span{color:#2a3b54}
 body.light #overlay{background:rgba(18,28,46,.5)!important}
 body.light .modal{border-color:rgba(12,30,62,.28)!important}
 body.light .cx-btn.primary,body.light .tb-primary,body.light .btn-primary,body.light .btn-s{background:linear-gradient(135deg,#4a8de6,#3a6fd0)!important;border-color:#3a6fd0!important;color:#fff!important}
+#proj-tabs .pj-ext{margin-left:auto;align-self:center;font:600 12.5px var(--font-b);color:var(--ts);text-decoration:none;padding:6px 12px;border:1px solid var(--brh);border-radius:6px}
+#proj-tabs .pj-ext:hover{background:var(--s3);color:var(--tp)}
+#proj-tabs:not(:empty){display:flex;gap:6px;flex-wrap:wrap}
 </style>
 </body>
 </html>

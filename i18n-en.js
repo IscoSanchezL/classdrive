@@ -1127,3 +1127,8 @@ I18N.add({
 I18N.add({
  "Ciclo y horario": "Cycle and schedule"
 });
+
+I18N.add({
+ "Abrir en otra pestaña ↗": "Open in another tab ↗",
+ "Si la presentación se ve en negro, ábrela aquí": "If the presentation looks black, open it here"
+});
