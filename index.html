@@ -8,6 +8,7 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <script src="i18n.js"></script>
 <script src="i18n-en.js"></script>
+<link rel="icon" type="image/svg+xml" href="/assets/icon-classdrive.svg">
 <link rel="apple-touch-icon" href="/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -91,6 +92,19 @@ body.light #cosmos{background:#eef1fb;opacity:.4}
   background:radial-gradient(ellipse,rgba(99,102,241,.4) 0%,transparent 70%);
   animation:lgPulse 3s ease infinite;pointer-events:none;
 }
+/* Logo vectorial (versión oscura y clara). Se usa mientras no se haya personalizado el logo o el nombre. */
+.cd-wm{display:none}
+body.wm-on .cd-wm{display:block}
+body.wm-on .cd-wm.cd-lt{display:none}
+body.light.wm-on .cd-wm.cd-dk{display:none}
+body.light.wm-on .cd-wm.cd-lt{display:block}
+body.wm-on .ln-logo-wrap,body.wm-on .ln-app-name,body.wm-on .sb-logo-wrap,body.wm-on #sb-app-name,body.wm-on .wlc-logo-wrap,body.wm-on .wlc-title{display:none}
+body.wm-on .sb-brand{flex-direction:column;align-items:flex-start;gap:5px}
+body.wm-on .sb-brand .sb-sub{white-space:normal}
+body.wm-on .ln-brand{flex-direction:column;align-items:flex-start;gap:10px}
+.ln-wm{width:min(380px,82%);height:auto}
+.sb-wm{width:168px;height:auto;flex-shrink:0}
+.wlc-wm{width:min(460px,82vw);height:auto;margin:0 auto 22px;animation:floatY 3s ease-in-out infinite}
 /* Big logo in login right panel */
 .ln-big-logo-wrap{position:relative;margin:0 auto 24px;width:fit-content;animation:floatY 3s ease-in-out infinite}
 .ln-big-logo{width:180px;height:180px;object-fit:contain;mix-blend-mode:lighten;display:block}
@@ -1659,6 +1673,7 @@ table.cdp-mx{border-collapse:collapse;width:100%;min-width:860px;font-size:12.5p
     <canvas id="ln-canvas"></canvas>
     <div class="ln-left-body">
       <div class="ln-brand">
+        <img class="cd-wm ln-wm" src="assets/logo-classdrive-dark.svg" alt="Class Drive">
         <div class="ln-logo-wrap">
           <img class="ln-logo-img" id="ln-logo" src="assets/img-dea71beab8.webp" alt="Class Drive">
           <div class="ln-logo-glow"></div>
@@ -1713,6 +1728,7 @@ table.cdp-mx{border-collapse:collapse;width:100%;min-width:860px;font-size:12.5p
     <div id="sidebar">
       <div class="sb-head">
         <div class="sb-brand" onclick="openLogoPicker()" title="Cambiar logo">
+          <img class="cd-wm cd-dk sb-wm" src="assets/logo-classdrive-dark.svg" alt="Class Drive"><img class="cd-wm cd-lt sb-wm" src="assets/logo-classdrive-light.svg" alt="Class Drive">
           <div class="sb-logo-wrap">
             <img class="sb-logo-img" id="sb-logo" src="assets/img-dea71beab8.webp" style="display:block" alt="Class Drive">
             <div class="sb-logo-emoji" id="sb-logo-emoji" style="display:none">🎓</div>
@@ -1771,6 +1787,7 @@ table.cdp-mx{border-collapse:collapse;width:100%;min-width:860px;font-size:12.5p
       <div id="content">
         <!-- WELCOME -->
         <div id="welcome">
+          <img class="cd-wm cd-dk wlc-wm" src="assets/logo-classdrive-dark.svg" alt="Class Drive"><img class="cd-wm cd-lt wlc-wm" src="assets/logo-classdrive-light.svg" alt="Class Drive">
           <div class="wlc-logo-wrap">
             <img class="wlc-logo" id="wlc-logo" src="assets/img-dea71beab8.webp" alt="Class Drive">
             <div class="wlc-logo-ring"></div><div class="wlc-logo-ring2"></div>
@@ -2232,6 +2249,7 @@ function applyAccent(hex){
 }
 
 /* ── LOGO ── */
+document.addEventListener('DOMContentLoaded',()=>{try{applyStoredLogo();}catch(e){}});
 function applyStoredLogo(){
   const defaultLogo="assets/img-dea71beab8.webp";
   const customImg=localStorage.getItem('cd-logo-img');
@@ -2244,6 +2262,7 @@ function applyStoredLogo(){
   if(sbEm)sbEm.style.display='none';
   if(wlc){wlc.src=img;wlc.style.display='block';}
   if(lnl)lnl.src=img;
+  document.body.classList.toggle('wm-on',!customImg&&!localStorage.getItem('cd-app-name'));   // logo vectorial por defecto
 }
 
 function applyStoredSettings(){
