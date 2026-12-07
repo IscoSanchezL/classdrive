@@ -7878,7 +7878,7 @@ body.light #sidebar,body.light .sidebar{background:#ffffff!important}
 .feat-title{font-weight:700!important}
 .hm-box{background:var(--s2)!important;border:1px solid var(--br)!important}
 .sb-item{border-radius:8px!important}
-.sb-item.active{background:var(--acd)!important;border:0!important;box-shadow:inset 3px 0 0 var(--ac)!important;color:var(--tp)!important}
+.sb-item.active{color:var(--tp)!important}
 .sb-item-icon{filter:none!important;font-size:0!important;display:inline-flex;align-items:center;justify-content:center}
 .sb-item-icon .i{width:18px;height:18px}
 .sb-si .i,.sb-edit-tip .i{width:14px;height:14px}
@@ -7897,57 +7897,61 @@ body.light #sidebar,body.light .sidebar{background:#ffffff!important}
 #welcome::before,#welcome::after{display:none!important}
 
 /* grados: superficies lisas con una barra de color en lugar de degradados */
-.gt-tile{background:var(--s2)!important;color:var(--tp)!important;border:1px solid var(--br);border-left:4px solid var(--gc);border-radius:12px!important;box-shadow:none!important;padding:16px 18px!important}
+.gt-tile{background:var(--s2)!important;color:var(--tp)!important;border:1px solid var(--br);border-radius:12px!important;box-shadow:none!important;padding:16px 18px!important}
 .gt-tile::after{display:none!important}
 .gt-num{color:var(--gc);font-size:44px!important;letter-spacing:-2px!important}
 .gt-mascot,.pl-banner-m{display:none!important}
 .gt-secs button{background:var(--s3)!important;color:var(--tp)!important;border:1px solid var(--br)!important;border-radius:8px!important;font-weight:700!important}
 .gt-secs button:hover{transform:none!important;border-color:var(--gc)!important}
-.pl-banner{background:var(--s2)!important;color:var(--tp)!important;border:1px solid var(--br);border-left:4px solid var(--gc);border-radius:12px!important}
+.pl-banner{color:var(--tp)!important;border-radius:12px!important}
 .pl-banner-k{opacity:.7}
 #breadcrumb .bc-s+span:empty+.bc-s{display:none}
 
-/* ── Un poco de vida: tonos suaves (pasteles) ── */
+/* ── Un poco de vida: tonos muy suaves (pasteles) ── */
 html{background:#0e1218!important}html:has(body.light){background:#f5f7fb!important}
 html:has(body.light) *{scrollbar-color:#c4ccd9 transparent}
-:root{--p1:#5b9cf0;--p2:#f08a7e;--p3:#e9b44c;--p4:#9b8cf0;--p5:#4fc3a6;--p6:#7aa2c8}
-body{background:radial-gradient(900px 520px at 85% -8%,rgba(91,156,240,.10),transparent 60%),radial-gradient(760px 480px at -5% 105%,rgba(155,140,240,.09),transparent 60%),#0e1218!important}
-body.light{background:radial-gradient(900px 520px at 85% -8%,rgba(91,156,240,.16),transparent 60%),radial-gradient(760px 480px at -5% 105%,rgba(240,138,126,.10),transparent 60%),#f5f7fb!important}
-#sidebar,.sidebar{background:linear-gradient(180deg,#131a24,#10151d)!important}
-body.light #sidebar,body.light .sidebar{background:linear-gradient(180deg,#ffffff,#f6f8fc)!important}
-/* menú: cada sección con su tono */
+:root{--p1:#86aee0;--p2:#e3a39a;--p3:#d9c48a;--p4:#ada5e0;--p5:#86c9b6;--p6:#9fb3c8}
+body{background:radial-gradient(900px 520px at 85% -8%,rgba(134,174,224,.06),transparent 60%),radial-gradient(760px 480px at -5% 105%,rgba(173,165,224,.05),transparent 60%),#0e1218!important}
+body.light{background:radial-gradient(900px 520px at 85% -8%,rgba(134,174,224,.12),transparent 60%),radial-gradient(760px 480px at -5% 105%,rgba(227,163,154,.07),transparent 60%),#f6f8fb!important}
+#sidebar,.sidebar{background:#121821!important}
+body.light #sidebar,body.light .sidebar{background:#ffffff!important}
+/* menú: cada sección con un tono tenue, sin barras laterales */
 .sb-item .sb-item-icon .i{color:var(--p6)}
 .sb-item:first-of-type .sb-item-icon .i{color:var(--p1)}
 #cg-nav .i{color:var(--p2)!important}#hz-nav .i{color:var(--p3)!important}#wb-nav .i{color:var(--p4)!important}#admin-nav .i{color:var(--p5)!important}
-.sb-item.active{background:color-mix(in srgb,var(--p1) 16%,transparent)!important;box-shadow:inset 3px 0 0 var(--p1)!important}
-#cg-nav.active{background:color-mix(in srgb,var(--p2) 16%,transparent)!important;box-shadow:inset 3px 0 0 var(--p2)!important}
-#hz-nav.active{background:color-mix(in srgb,var(--p3) 16%,transparent)!important;box-shadow:inset 3px 0 0 var(--p3)!important}
-#wb-nav.active{background:color-mix(in srgb,var(--p4) 16%,transparent)!important;box-shadow:inset 3px 0 0 var(--p4)!important}
-#admin-nav.active{background:color-mix(in srgb,var(--p5) 16%,transparent)!important;box-shadow:inset 3px 0 0 var(--p5)!important}
-/* tarjetas del Inicio: icono dentro de una pastilla de color suave */
-.feat-icon{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin:0 auto 10px}
-.feat-icon .i{width:21px!important;height:21px!important}
-.feat-card:nth-child(1) .feat-icon{background:color-mix(in srgb,var(--p1) 18%,transparent)}.feat-card:nth-child(1) .i{color:var(--p1)!important}
-.feat-card:nth-child(2) .feat-icon{background:color-mix(in srgb,var(--p5) 18%,transparent)}.feat-card:nth-child(2) .i{color:var(--p5)!important}
-.feat-card:nth-child(3) .feat-icon{background:color-mix(in srgb,var(--p3) 20%,transparent)}.feat-card:nth-child(3) .i{color:var(--p3)!important}
-.feat-card:nth-child(4) .feat-icon{background:color-mix(in srgb,var(--p4) 20%,transparent)}.feat-card:nth-child(4) .i{color:var(--p4)!important}
-.feat-card:nth-child(5) .feat-icon{background:color-mix(in srgb,var(--p2) 18%,transparent)}.feat-card:nth-child(5) .i{color:var(--p2)!important}
-.feat-card:nth-child(6) .feat-icon{background:color-mix(in srgb,var(--p6) 22%,transparent)}.feat-card:nth-child(6) .i{color:var(--p6)!important}
-.feat-card:hover{border-color:color-mix(in srgb,var(--p1) 45%,var(--br))!important}
-/* Mi día y cajas del Inicio */
-.hm-box{background:linear-gradient(135deg,color-mix(in srgb,var(--p1) 9%,var(--s2)),var(--s2) 60%)!important;border-left:3px solid var(--p1)!important}
-.hm-box.late{background:linear-gradient(135deg,color-mix(in srgb,var(--p2) 10%,var(--s2)),var(--s2) 60%)!important;border-left-color:var(--p2)!important}
+.sb-item.active{background:color-mix(in srgb,var(--p1) 10%,transparent)!important;box-shadow:none!important}
+#cg-nav.active{background:color-mix(in srgb,var(--p2) 10%,transparent)!important}
+#hz-nav.active{background:color-mix(in srgb,var(--p3) 11%,transparent)!important}
+#wb-nav.active{background:color-mix(in srgb,var(--p4) 11%,transparent)!important}
+#admin-nav.active{background:color-mix(in srgb,var(--p5) 10%,transparent)!important}
+/* tarjetas del Inicio: icono en pastilla muy suave */
+.feat-icon{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;margin:0 auto 10px}
+.feat-icon .i{width:20px!important;height:20px!important}
+.feat-card:nth-child(1) .feat-icon{background:color-mix(in srgb,var(--p1) 11%,transparent)}.feat-card:nth-child(1) .i{color:var(--p1)!important}
+.feat-card:nth-child(2) .feat-icon{background:color-mix(in srgb,var(--p5) 11%,transparent)}.feat-card:nth-child(2) .i{color:var(--p5)!important}
+.feat-card:nth-child(3) .feat-icon{background:color-mix(in srgb,var(--p3) 12%,transparent)}.feat-card:nth-child(3) .i{color:var(--p3)!important}
+.feat-card:nth-child(4) .feat-icon{background:color-mix(in srgb,var(--p4) 12%,transparent)}.feat-card:nth-child(4) .i{color:var(--p4)!important}
+.feat-card:nth-child(5) .feat-icon{background:color-mix(in srgb,var(--p2) 11%,transparent)}.feat-card:nth-child(5) .i{color:var(--p2)!important}
+.feat-card:nth-child(6) .feat-icon{background:color-mix(in srgb,var(--p6) 13%,transparent)}.feat-card:nth-child(6) .i{color:var(--p6)!important}
+.feat-card:hover{border-color:color-mix(in srgb,var(--p1) 30%,var(--br))!important}
+/* cajas y tarjetas: borde de color solo arriba y abajo (los lados quedan neutros) */
+.hm-box{background:color-mix(in srgb,var(--p1) 4%,var(--s2))!important;border:1px solid var(--br)!important;border-top:2px solid color-mix(in srgb,var(--p1) 55%,transparent)!important;border-bottom:2px solid color-mix(in srgb,var(--p1) 55%,transparent)!important}
+.hm-box.late{background:color-mix(in srgb,var(--p2) 5%,var(--s2))!important;border-top-color:color-mix(in srgb,var(--p2) 60%,transparent)!important;border-bottom-color:color-mix(in srgb,var(--p2) 60%,transparent)!important}
 .md-time{color:var(--p1)}
-/* grados: fondo con un toque de su color */
-.gt-tile{background:linear-gradient(135deg,color-mix(in srgb,var(--gc) 14%,var(--s2)),var(--s2) 70%)!important}
-.pl-banner{background:linear-gradient(135deg,color-mix(in srgb,var(--gc) 16%,var(--s2)),var(--s2) 75%)!important}
-.gt-secs button{background:color-mix(in srgb,var(--gc) 12%,var(--s3))!important}
+.gt-tile{background:color-mix(in srgb,var(--gc) 6%,var(--s2))!important;border:1px solid var(--br)!important;border-top:2px solid color-mix(in srgb,var(--gc) 65%,transparent)!important;border-bottom:2px solid color-mix(in srgb,var(--gc) 65%,transparent)!important}
+.gt-num{opacity:.9}
+.pl-banner{background:color-mix(in srgb,var(--gc) 7%,var(--s2))!important;border:1px solid var(--br)!important;border-top:2px solid color-mix(in srgb,var(--gc) 65%,transparent)!important;border-bottom:2px solid color-mix(in srgb,var(--gc) 65%,transparent)!important}
+.gt-secs button{background:color-mix(in srgb,var(--gc) 7%,var(--s3))!important}
 /* botones y etiquetas */
-.tb-primary,.cx-btn.primary,.btn-primary{background:linear-gradient(135deg,#2f7fe0,#0a66d0)!important}
-.cx-btn:hover,.tb-btn:hover,.sb-fb:hover{background:color-mix(in srgb,var(--p1) 14%,var(--s3))!important;border-color:color-mix(in srgb,var(--p1) 40%,var(--br))!important}
-.chip,.cdp-badge,.ln-pill{background:color-mix(in srgb,var(--p1) 12%,transparent)!important;border-color:color-mix(in srgb,var(--p1) 28%,transparent)!important}
-.sb-sec-lbl{color:color-mix(in srgb,var(--p6) 80%,var(--tm))!important}
-.cg-today,.cw-day.today{background:color-mix(in srgb,var(--p3) 10%,var(--s2))!important}
+.tb-primary,.cx-btn.primary,.btn-primary{background:#2c74cc!important}
+.cx-btn:hover,.tb-btn:hover,.sb-fb:hover{background:color-mix(in srgb,var(--p1) 9%,var(--s3))!important;border-color:color-mix(in srgb,var(--p1) 28%,var(--br))!important}
+.chip,.cdp-badge,.ln-pill{background:color-mix(in srgb,var(--p1) 8%,transparent)!important;border-color:color-mix(in srgb,var(--p1) 20%,transparent)!important}
+.sb-sec-lbl{color:var(--tm)!important}
+.cg-today,.cw-day.today{background:color-mix(in srgb,var(--p3) 6%,var(--s2))!important}
+table.pl thead th{background:color-mix(in srgb,var(--gc) 22%,var(--s2))!important;color:var(--tp)!important;border-bottom:2px solid color-mix(in srgb,var(--gc) 60%,transparent)}
+.sb-item.active::before,.sb-item.active::after{display:none!important}
+#lesson-drawer:not(.show){box-shadow:none!important}
+.pl-c.next .pl-ck span{box-shadow:none!important}
 </style>
 </body>
 </html>
