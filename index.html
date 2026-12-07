@@ -1860,7 +1860,7 @@ table.cdp-mx{border-collapse:collapse;width:100%;min-width:860px;font-size:12.5p
 
 <!-- MODAL -->
 <div id="overlay" onclick="handleOvClick(event)">
-  <div class="modal"><h2 id="modal-title"></h2><div id="modal-body"></div>
+  <div class="modal"><button class="modal-x" type="button" onclick="closeModal()" aria-label="Cerrar" title="Cerrar">×</button><h2 id="modal-title"></h2><div id="modal-body"></div>
     <div class="modal-actions"><button class="btn-c" onclick="closeModal()">Cancelar</button><button class="btn-s" id="modal-save-btn" onclick="doSave()">Guardar</button></div>
   </div>
 </div>
@@ -4303,7 +4303,7 @@ function permDel(type,idx){if(!confirm('¿Eliminar definitivamente?'))return;con
 /* ── SETTINGS ── */
 function openSettings(){
   const isAdmin=window.currentUser?.email===ADMIN;
-  openModal('⚙ Ajustes',`
+  openModal('Ajustes',`
     <div style="margin-bottom:18px;padding-bottom:18px;border-bottom:1px solid var(--br)">
       <div style="font-size:10px;font-weight:700;color:var(--tm);text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px">Apariencia</div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
@@ -6966,7 +6966,7 @@ function scRefresh(){
 function openSchedConfig(){
   const cfg=schedCfg();
   const tt=set=>`<table class="sc-t"><thead><tr><th>Periodo</th><th>Inicio</th><th>Fin</th></tr></thead><tbody>${[0,1,2,3,4,5].map(i=>{const t=cfg.times[set][i]||['',''];return`<tr><th>P${i+1}</th><td><input type="time" id="sc-t-${set}-${i}-0" value="${t[0]}"></td><td><input type="time" id="sc-t-${set}-${i}-1" value="${t[1]}"></td></tr>`;}).join('')}</tbody></table>`;
-  openModal('⚙ Ciclo y horario',`
+  openModal('Ciclo y horario',`
     <div class="cx-muted" style="margin-bottom:12px">El ciclo avanza solo en días con clases: <b>sábados, domingos y festivos no cuentan</b>. Si un festivo cae entre dos días, el ciclo simplemente continúa el siguiente día con clases.</div>
     <div class="form-2col"><div class="form-group"><label>Días por ciclo</label><input type="number" id="sc-len" min="2" max="10" value="${cfg.len}" oninput="scRefresh()"></div><div></div></div>
     <div class="form-group"><label>Puntos de referencia — una línea por cada fecha donde sabes qué Día es (AAAA-MM-DD = número). Agrega otra línea para reiniciar el ciclo, por ejemplo después de un receso</label>
@@ -8139,6 +8139,42 @@ body.light .sb-logout{color:#b3222d!important;border-color:rgba(179,34,45,.4)!im
 body.light .sb-role.admin{color:#8a5a00;background:rgba(240,165,0,.18);border-color:rgba(160,105,0,.4)}
 body.light .sb-role.teacher{color:#1f4fa0}
 body.light .bn-pill,body.light .md-time{color:#1f4fa0}
+
+/* ══════════ VENTANAS PROFESIONALES ══════════
+   Diálogos sobrios: cabecera con título y cierre, cuerpo con desplazamiento, pie de acciones, radios pequeños y sin brillos. */
+#overlay,#gsearch-overlay{background:rgba(8,12,20,.6)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+body.light #overlay,body.light #gsearch-overlay{background:rgba(22,32,50,.4)!important}
+.modal{position:relative;display:flex!important;flex-direction:column;padding:0!important;max-height:86vh;overflow:hidden!important;border-radius:8px!important;border:1px solid var(--brh)!important;background:var(--s1)!important;box-shadow:0 24px 60px -24px rgba(0,0,0,.65),0 2px 6px rgba(0,0,0,.2)!important;animation:modalIn .14s ease-out}
+body.light .modal{box-shadow:0 24px 60px -26px rgba(15,30,60,.45),0 2px 6px rgba(15,30,60,.12)!important}
+.modal h2{margin:0!important;padding:14px 52px 14px 20px!important;font:700 15px var(--font-b)!important;letter-spacing:0!important;color:var(--tp);background:var(--s2);border-bottom:1px solid var(--br);flex-shrink:0}
+.modal-x{position:absolute;top:8px;right:10px;width:30px;height:30px;border:0;border-radius:6px;background:transparent;color:var(--ts);font:400 22px/1 var(--font-b);cursor:pointer;display:grid;place-items:center;z-index:2}
+.modal-x:hover{background:var(--s3);color:var(--tp)}
+#modal-body{padding:18px 20px;overflow-y:auto;flex:1;min-height:0}
+.modal-actions{margin:0!important;padding:12px 20px!important;border-top:1px solid var(--br)!important;background:var(--s2);gap:8px;flex-shrink:0}
+.btn-c,.btn-s{border-radius:6px!important;padding:8px 18px!important;font:600 13px var(--font-b)!important;box-shadow:none!important;background-image:none!important;filter:none!important}
+.btn-c{background:transparent!important;border:1px solid var(--brh)!important;color:var(--tp)!important}.btn-c:hover{background:var(--s3)!important}
+.btn-s{background:#1f6fd6!important;border:1px solid #1f6fd6!important;color:#fff!important}.btn-s:hover{background:#1a60bb!important;border-color:#1a60bb!important}
+.modal .form-group label,#lesson-drawer .form-group label{text-transform:none!important;letter-spacing:0!important;font-size:12.5px!important;font-weight:600!important;color:var(--ts)!important}
+.modal input:not([type=checkbox]):not([type=radio]):not([type=file]),.modal select,.modal textarea,#lesson-drawer input:not([type=checkbox]):not([type=radio]),#lesson-drawer select,#lesson-drawer textarea{border-radius:6px!important;border:1px solid var(--brh)!important;background:var(--s1)!important;box-shadow:none!important}
+.modal input:focus,.modal select:focus,.modal textarea:focus,#lesson-drawer input:focus,#lesson-drawer select:focus,#lesson-drawer textarea:focus{outline:none!important;border-color:#1f6fd6!important;box-shadow:0 0 0 3px rgba(31,111,214,.22)!important}
+.modal .cx-btn,.modal .tb-btn,.modal .act-btn{border-radius:6px!important}
+.modal .cx-btn.primary,.modal .tb-primary{background:#1f6fd6!important;border-color:#1f6fd6!important;box-shadow:none!important;background-image:none!important}
+.modal [style*="border-radius:var(--r3)"],.modal [style*="border-radius:var(--r2)"],.modal [style*="border-radius:12px"],.modal [style*="border-radius:14px"]{border-radius:6px!important}
+.modal .vc-card{border-radius:6px!important;box-shadow:none!important}
+.modal .vc-card.active,.modal .theme-opt.active{border-color:#1f6fd6!important;background:color-mix(in srgb,#1f6fd6 12%,var(--s1))!important}
+/* panel lateral de la clase */
+#lesson-drawer{border-radius:0!important;border-left:1px solid var(--brh)!important}
+#lesson-drawer .ld-head{background:var(--s2)!important;border-bottom:1px solid var(--br)!important;padding:14px 20px!important}
+#lesson-drawer .ld-x{border-radius:6px!important;background:transparent!important;border-color:transparent!important}#lesson-drawer .ld-x:hover{background:var(--s3)!important}
+#lesson-drawer .ld-sec{border-radius:8px!important;border:1px solid var(--br)}
+/* búsqueda, temporizador, menús y avisos */
+.gsearch-box{border-radius:8px!important;border:1px solid var(--brh)!important;box-shadow:0 24px 60px -24px rgba(0,0,0,.65)!important;background:var(--s1)!important}
+.gsearch-input-wrap{background:var(--s2)}
+#timer-panel{border-radius:8px!important;box-shadow:0 18px 44px -20px rgba(0,0,0,.65)!important;border:1px solid var(--brh)!important}
+.ctx-menu{border-radius:6px!important;box-shadow:0 12px 30px -12px rgba(0,0,0,.55)!important;border:1px solid var(--brh)!important}
+#toast{background:#1d2735!important;color:#f2f7fd!important;border:1px solid rgba(255,255,255,.14);border-radius:6px!important;padding:10px 16px!important;font-weight:600;box-shadow:0 12px 30px -12px rgba(0,0,0,.6)!important}
+body.light #toast{background:#15202f!important}
+.modal .cx-btn,.modal label.cx-btn,.modal button.cx-btn{border-radius:6px!important}
 </style>
 </body>
 </html>

@@ -1123,3 +1123,7 @@ I18N.add({
 I18N.add({
  "Puntero láser activo — mueve el cursor para señalar. Sobre presentaciones, mantén Shift para hacer clic. Esc o para apagarlo": "Laser pointer on — move the cursor to point. Over presentations, hold Shift to click. Esc or turns it off"
 });
+
+I18N.add({
+ "Ciclo y horario": "Cycle and schedule"
+});
