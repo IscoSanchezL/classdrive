@@ -64,8 +64,10 @@ body.light #cosmos{background:#eef1fb;opacity:.4}
 .ld-logo{font-family:var(--font-d);font-size:30px;font-weight:900;letter-spacing:-1px;
   background:linear-gradient(135deg,#818cf8,#e0e7ff,#06b6d4);
   -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.ld-bar{width:180px;height:2px;background:rgba(255,255,255,.1);border-radius:2px;overflow:hidden}
-.ld-fill{height:100%;background:linear-gradient(90deg,#6366f1,#06b6d4);animation:ldfill 1.4s ease forwards}
+.ld-wm{width:min(380px,78vw);height:auto;animation:ldPulse 1.6s ease-in-out infinite}
+@keyframes ldPulse{0%,100%{opacity:.82;transform:scale(.99)}50%{opacity:1;transform:scale(1)}}
+.ld-bar{width:200px;height:2px;background:rgba(255,255,255,.1);border-radius:2px;overflow:hidden}
+.ld-fill{height:100%;background:linear-gradient(90deg,#0a66d0,#2f8cf5);animation:ldfill 1.4s ease forwards}
 @keyframes ldfill{from{width:0}to{width:100%}}
 
 /* ═══ LOGIN ═══ */
@@ -1665,7 +1667,7 @@ table.cdp-mx{border-collapse:collapse;width:100%;min-width:860px;font-size:12.5p
 <body>
 
 <canvas id="cosmos"></canvas>
-<div id="loading"><div class="ld-logo">Class Drive</div><div class="ld-bar"><div class="ld-fill"></div></div></div>
+<div id="loading"><img class="ld-wm" src="assets/logo-classdrive-dark.svg" alt="Class Drive"><div class="ld-bar"><div class="ld-fill"></div></div></div>
 
 <!-- LOGIN -->
 <div id="login">
