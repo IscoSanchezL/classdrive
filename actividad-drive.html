@@ -478,7 +478,7 @@
 <!-- ══════════ BIENVENIDA ══════════ -->
 <div id="screen-welcome">
   <div style="position:absolute;top:12px;right:12px;z-index:5"><div class="lang-slot"></div></div>
-  <div class="welcome-cloud">☁️</div>
+  <div class="welcome-cloud"></div>
   <div class="welcome-title">¡Exploradores de Google Drive!</div>
   <div class="welcome-sub">5 misiones épicas te esperan en la nube</div>
 
@@ -487,7 +487,7 @@
     <input type="text" id="inp-name" placeholder="Escribe tu nombre aquí..." maxlength="50" autocomplete="off">
     <label>¿En qué grado estás?</label>
     <input type="text" id="inp-grade" placeholder="Ej: 4° A" maxlength="20" autocomplete="off">
-    <button class="btn-start" onclick="startActivity()">¡Comenzar la aventura! 🚀</button>
+    <button class="btn-start" onclick="startActivity()">¡Comenzar la aventura! </button>
   </div>
 </div>
 
@@ -500,11 +500,11 @@
       <span class="top-title">Misiones de Google Drive</span>
     </div>
     <div class="stars-row">
-      <div class="top-star" id="ts1">⭐</div>
-      <div class="top-star" id="ts2">⭐</div>
-      <div class="top-star" id="ts3">⭐</div>
-      <div class="top-star" id="ts4">⭐</div>
-      <div class="top-star" id="ts5">⭐</div>
+      <div class="top-star" id="ts1"></div>
+      <div class="top-star" id="ts2"></div>
+      <div class="top-star" id="ts3"></div>
+      <div class="top-star" id="ts4"></div>
+      <div class="top-star" id="ts5"></div>
     </div>
   </div>
   <div class="prog-wrap">
@@ -512,7 +512,7 @@
   </div>
 
   <div class="content-wrap">
-    <div class="section-label">🗺️ Tus misiones de hoy</div>
+    <div class="section-label">Tus misiones de hoy</div>
 
     <!-- MISIÓN 1 -->
     <div class="mission-card active" id="mc1">
@@ -522,17 +522,17 @@
           <div class="m-name">¡Entra a la nube!</div>
           <div class="m-sub">Accede a Google Drive con tu cuenta</div>
         </div>
-        <div class="m-emoji">🚀</div>
+        <div class="m-emoji"></div>
       </div>
       <div class="mission-body">
-        <div class="tip"><span class="tip-icon">💡</span> Google Drive es como una mochila mágica en internet. Puedes guardar todo allí sin ocupar espacio en tu computador.</div>
+        <div class="tip"><span class="tip-icon"></span> Google Drive es como una mochila mágica en internet. Puedes guardar todo allí sin ocupar espacio en tu computador.</div>
         <ul class="steps">
           <li><div class="sn">1</div><span>Abre el navegador (Chrome, Edge o el que uses en el colegio)</span></li>
           <li><div class="sn">2</div><span>Escribe <strong>drive.google.com</strong> en la barra de direcciones y presiona Enter</span></li>
           <li><div class="sn">3</div><span>Inicia sesión con tu correo de Gmail</span></li>
           <li><div class="sn">4</div><span>Explora la pantalla — cuéntale al profe qué botones ves</span></li>
         </ul>
-        <button class="btn-done" onclick="complete(1)">¡Misión 1 cumplida! 🚀</button>
+        <button class="btn-done" onclick="complete(1)">¡Misión 1 cumplida! </button>
       </div>
     </div>
 
@@ -544,10 +544,10 @@
           <div class="m-name">Crea tu primera carpeta</div>
           <div class="m-sub">Organiza tus archivos como un pro</div>
         </div>
-        <div class="m-emoji">📁</div>
+        <div class="m-emoji"></div>
       </div>
       <div class="mission-body">
-        <div class="tip"><span class="tip-icon">💡</span> Las carpetas son como cajones en tu escritorio. Puedes tener una para Matemáticas, otra para Español, ¡y las que quieras!</div>
+        <div class="tip"><span class="tip-icon"></span> Las carpetas son como cajones en tu escritorio. Puedes tener una para Matemáticas, otra para Español, ¡y las que quieras!</div>
         <ul class="steps">
           <li><div class="sn">1</div><span>Haz clic en el botón <strong>"+ Nuevo"</strong> (arriba a la izquierda, azul)</span></li>
           <li><div class="sn">2</div><span>Selecciona <strong>"Carpeta"</strong> del menú que aparece</span></li>
@@ -555,7 +555,7 @@
           <li><div class="sn">4</div><span>Haz clic en <strong>"Crear"</strong> — ¡ya tienes tu primera carpeta!</span></li>
           <li><div class="sn">5</div><span>Entra a la carpeta y crea dentro una subcarpeta llamada <strong>"Mis Tareas"</strong></span></li>
         </ul>
-        <button class="btn-done" onclick="complete(2)">¡Misión 2 cumplida! 📁</button>
+        <button class="btn-done" onclick="complete(2)">¡Misión 2 cumplida! </button>
       </div>
     </div>
 
@@ -567,18 +567,18 @@
           <div class="m-name">Sube tu primera imagen</div>
           <div class="m-sub">¡Lleva tus fotos a la nube!</div>
         </div>
-        <div class="m-emoji">🖼️</div>
+        <div class="m-emoji"></div>
       </div>
       <div class="mission-body">
-        <div class="tip"><span class="tip-icon">💡</span> Subir un archivo es como teletransportarlo al espacio digital. ¡Desde cualquier dispositivo podrás verlo después!</div>
+        <div class="tip"><span class="tip-icon"></span> Subir un archivo es como teletransportarlo al espacio digital. ¡Desde cualquier dispositivo podrás verlo después!</div>
         <ul class="steps">
           <li><div class="sn">1</div><span>Entra a la carpeta <strong>"Technology Class"</strong> (doble clic)</span></li>
           <li><div class="sn">2</div><span>Haz clic en <strong>"+ Nuevo"</strong> → <strong>"Subir archivo"</strong></span></li>
           <li><div class="sn">3</div><span>Busca una imagen en tu computador (dibujo, foto del colegio, lo que tengas)</span></li>
-          <li><div class="sn">4</div><span>Espera que suba — verás una barra de progreso en la esquina 🎉</span></li>
+          <li><div class="sn">4</div><span>Espera que suba — verás una barra de progreso en la esquina </span></li>
           <li><div class="sn">5</div><span>Haz doble clic en la imagen para verla en Drive</span></li>
         </ul>
-        <button class="btn-done" onclick="complete(3)">¡Misión 3 cumplida! 🖼️</button>
+        <button class="btn-done" onclick="complete(3)">¡Misión 3 cumplida! </button>
       </div>
     </div>
 
@@ -590,17 +590,17 @@
           <div class="m-name">Crea un documento</div>
           <div class="m-sub">Escribe en la nube con Google Docs</div>
         </div>
-        <div class="m-emoji">📝</div>
+        <div class="m-emoji"></div>
       </div>
       <div class="mission-body">
-        <div class="tip"><span class="tip-icon">💡</span> Google Docs guarda solo automáticamente. ¡Nunca más perderás una tarea por olvidar guardar!</div>
+        <div class="tip"><span class="tip-icon"></span> Google Docs guarda solo automáticamente. ¡Nunca más perderás una tarea por olvidar guardar!</div>
         <ul class="steps">
           <li><div class="sn">1</div><span>Dentro de tu carpeta: <strong>"+ Nuevo"</strong> → <strong>"Documentos de Google"</strong></span></li>
           <li><div class="sn">2</div><span>Ponle título: haz clic donde dice "Documento sin título" y escribe <strong>"Sobre mí"</strong></span></li>
-          <li><div class="sn">3</div><span>Escribe 3 cosas que te gusten: tu color, comida y animal favorito 🐾</span></li>
+          <li><div class="sn">3</div><span>Escribe 3 cosas que te gusten: tu color, comida y animal favorito </span></li>
           <li><div class="sn">4</div><span>Espera 2 segundos — verás que dice <strong>"Guardado en Drive"</strong> solo ¡magia!</span></li>
         </ul>
-        <button class="btn-done" onclick="complete(4)">¡Misión 4 cumplida! 📝</button>
+        <button class="btn-done" onclick="complete(4)">¡Misión 4 cumplida! </button>
       </div>
     </div>
 
@@ -612,18 +612,18 @@
           <div class="m-name">¡Comparte con un amigo!</div>
           <div class="m-sub">El poder de trabajar en la nube</div>
         </div>
-        <div class="m-emoji">🤝</div>
+        <div class="m-emoji"></div>
       </div>
       <div class="mission-body">
-        <div class="tip"><span class="tip-icon">💡</span> Google Drive permite trabajar con amigos al mismo tiempo, ¡aunque estén en casas distintas!</div>
+        <div class="tip"><span class="tip-icon"></span> Google Drive permite trabajar con amigos al mismo tiempo, ¡aunque estén en casas distintas!</div>
         <ul class="steps">
           <li><div class="sn">1</div><span>Abre el documento <strong>"Sobre mí"</strong> que escribiste</span></li>
           <li><div class="sn">2</div><span>Haz clic en el botón <strong>"Compartir"</strong> (arriba a la derecha)</span></li>
           <li><div class="sn">3</div><span>Escribe el correo del profe o de un compañero</span></li>
           <li><div class="sn">4</div><span>Selecciona <strong>"Puede ver"</strong> en el menú de permisos</span></li>
-          <li><div class="sn">5</div><span>Haz clic en <strong>"Enviar"</strong> — ¡primer archivo compartido! 🥳</span></li>
+          <li><div class="sn">5</div><span>Haz clic en <strong>"Enviar"</strong> — ¡primer archivo compartido! </span></li>
         </ul>
-        <button class="btn-done" onclick="complete(5)">¡Misión 5 cumplida! 🤝</button>
+        <button class="btn-done" onclick="complete(5)">¡Misión 5 cumplida! </button>
       </div>
     </div>
 
@@ -633,15 +633,15 @@
 <!-- ══════════ PANTALLA FINAL ══════════ -->
 <div id="final-screen">
   <div class="final-card">
-    <span class="trophy">🏆</span>
+    <span class="trophy"></span>
     <h2>¡Misión completada!</h2>
     <div class="student-name-disp" id="final-name">Explorador</div>
     <p>¡Felicitaciones! Completaste las 5 misiones y ya sabes usar Google Drive como un profesional de la tecnología.</p>
-    <div class="badges">🚀 📁 🖼️ 📝 🤝</div>
+    <div class="badges"></div>
     <p style="font-size:13px;">Tu resultado ha sido registrado. ¡Muéstraselo al profe!</p>
-    <button class="btn-registro" onclick="registrar()">✅ Registrar mi resultado</button>
+    <button class="btn-registro" onclick="registrar()">✓ Registrar mi resultado</button>
     <div class="registro-ok" id="reg-ok">
-      ¡Listo! Tu nombre quedó guardado en el registro del profe 🎉<br>
+      ¡Listo! Tu nombre quedó guardado en el registro del profe <br>
       <strong id="reg-timestamp"></strong>
     </div>
   </div>
@@ -724,7 +724,7 @@
 
   function registrar() {
     var btn = document.querySelector('.btn-registro');
-    btn.textContent = '⏳ Guardando...';
+    btn.textContent = 'Guardando...';
     btn.disabled = true;
 
     var now = new Date();
@@ -795,10 +795,10 @@ I18N.add({
  "5 misiones épicas te esperan en la nube": "5 epic missions await you in the cloud",
  "¿Cuál es tu nombre?": "What is your name?",
  "¿En qué grado estás?": "What grade are you in?",
- "¡Comenzar la aventura! 🚀": "Start the adventure! 🚀",
+ "¡Comenzar la aventura! ": "Start the adventure! ",
  "¡Hola, explorador!": "Hello, explorer!",
  "Misiones de Google Drive": "Google Drive Missions",
- "🗺️ Tus misiones de hoy": "🗺️ Your missions today",
+ "Tus misiones de hoy": "Your missions today",
  "¡Entra a la nube!": "Enter the cloud!",
  "Accede a Google Drive con tu cuenta": "Access Google Drive with your account",
  "Google Drive es como una mochila mágica en internet. Puedes guardar todo allí sin ocupar espacio en tu computador.": "Google Drive is like a magic backpack on the internet. You can store everything there without using space on your computer.",
@@ -807,7 +807,7 @@ I18N.add({
  "en la barra de direcciones y presiona Enter": "in the address bar and press Enter",
  "Inicia sesión con tu correo de Gmail": "Sign in with your Gmail account",
  "Explora la pantalla — cuéntale al profe qué botones ves": "Explore the screen — tell your teacher which buttons you see",
- "¡Misión 1 cumplida! 🚀": "Mission 1 accomplished! 🚀",
+ "¡Misión 1 cumplida! ": "Mission 1 accomplished! ",
  "Crea tu primera carpeta": "Create your first folder",
  "Organiza tus archivos como un pro": "Organize your files like a pro",
  "Las carpetas son como cajones en tu escritorio. Puedes tener una para Matemáticas, otra para Español, ¡y las que quieras!": "Folders are like drawers in your desk. You can have one for Math, another for Spanish, and as many as you like!",
@@ -823,7 +823,7 @@ I18N.add({
  "— ¡ya tienes tu primera carpeta!": "— you now have your first folder!",
  "Entra a la carpeta y crea dentro una subcarpeta llamada": "Go into the folder and create a subfolder inside it called",
  "\"Mis Tareas\"": "\"My Homework\"",
- "¡Misión 2 cumplida! 📁": "Mission 2 accomplished! 📁",
+ "¡Misión 2 cumplida! ": "Mission 2 accomplished! ",
  "Sube tu primera imagen": "Upload your first image",
  "¡Lleva tus fotos a la nube!": "Take your photos to the cloud!",
  "Subir un archivo es como teletransportarlo al espacio digital. ¡Desde cualquier dispositivo podrás verlo después!": "Uploading a file is like teleporting it to digital space. You'll be able to see it later from any device!",
@@ -831,9 +831,9 @@ I18N.add({
  "(doble clic)": "(double click)",
  "\"Subir archivo\"": "\"File upload\"",
  "Busca una imagen en tu computador (dibujo, foto del colegio, lo que tengas)": "Find an image on your computer (a drawing, a school photo, whatever you have)",
- "Espera que suba — verás una barra de progreso en la esquina 🎉": "Wait for it to upload — you'll see a progress bar in the corner 🎉",
+ "Espera que suba — verás una barra de progreso en la esquina ": "Wait for it to upload — you'll see a progress bar in the corner ",
  "Haz doble clic en la imagen para verla en Drive": "Double-click the image to view it in Drive",
- "¡Misión 3 cumplida! 🖼️": "Mission 3 accomplished! 🖼️",
+ "¡Misión 3 cumplida! ": "Mission 3 accomplished! ",
  "Crea un documento": "Create a document",
  "Escribe en la nube con Google Docs": "Write in the cloud with Google Docs",
  "Google Docs guarda solo automáticamente. ¡Nunca más perderás una tarea por olvidar guardar!": "Google Docs saves automatically. You'll never lose homework again by forgetting to save!",
@@ -841,11 +841,11 @@ I18N.add({
  "\"Documentos de Google\"": "\"Google Docs\"",
  "Ponle título: haz clic donde dice \"Documento sin título\" y escribe": "Give it a title: click where it says \"Untitled document\" and type",
  "\"Sobre mí\"": "\"About me\"",
- "Escribe 3 cosas que te gusten: tu color, comida y animal favorito 🐾": "Write 3 things you like: your favorite color, food and animal 🐾",
+ "Escribe 3 cosas que te gusten: tu color, comida y animal favorito ": "Write 3 things you like: your favorite color, food and animal ",
  "Espera 2 segundos — verás que dice": "Wait 2 seconds — you'll see it says",
  "\"Guardado en Drive\"": "\"Saved in Drive\"",
  "solo ¡magia!": "by itself — magic!",
- "¡Misión 4 cumplida! 📝": "Mission 4 accomplished! 📝",
+ "¡Misión 4 cumplida! ": "Mission 4 accomplished! ",
  "¡Comparte con un amigo!": "Share with a friend!",
  "El poder de trabajar en la nube": "The power of working in the cloud",
  "Google Drive permite trabajar con amigos al mismo tiempo, ¡aunque estén en casas distintas!": "Google Drive lets you work with friends at the same time, even if they're in different homes!",
@@ -857,17 +857,17 @@ I18N.add({
  "\"Puede ver\"": "\"Viewer\"",
  "en el menú de permisos": "in the permissions menu",
  "\"Enviar\"": "\"Send\"",
- "— ¡primer archivo compartido! 🥳": "— first file shared! 🥳",
- "¡Misión 5 cumplida! 🤝": "Mission 5 accomplished! 🤝",
+ "— ¡primer archivo compartido! ": "— first file shared! ",
+ "¡Misión 5 cumplida! ": "Mission 5 accomplished! ",
  "¡Misión completada!": "Mission complete!",
  "Explorador": "Explorer",
  "¡Felicitaciones! Completaste las 5 misiones y ya sabes usar Google Drive como un profesional de la tecnología.": "Congratulations! You completed the 5 missions and now know how to use Google Drive like a tech professional.",
  "Tu resultado ha sido registrado. ¡Muéstraselo al profe!": "Your result has been recorded. Show it to your teacher!",
- "✅ Registrar mi resultado": "✅ Record my result",
- "¡Listo! Tu nombre quedó guardado en el registro del profe 🎉": "Done! Your name was saved in your teacher's record 🎉",
+ "✓ Registrar mi resultado": "✓ Record my result",
+ "¡Listo! Tu nombre quedó guardado en el registro del profe ": "Done! Your name was saved in your teacher's record ",
  "¡Hola, {0}!": "Hello, {0}!",
  "¡Completado! ✓": "Completed! ✓",
- "⏳ Guardando...": "⏳ Saving...",
+ "Guardando...": "Saving...",
  "{0} a las {1}": "{0} at {1}",
  "Ej: 4° A": "E.g. 4th A"
 });
