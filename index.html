@@ -7854,11 +7854,18 @@ function bentoTimeline(iso,isToday){
     return`<div class="bn-it${cur?' now':''}${past?' past':''}" style="--c:${escA(it.c||'#cbd5e1')}"><span class="bn-t">${hzFmt(it.start)} – ${hzFmt(it.end)}</span><span class="bn-chip" style="background:${escA(it.c||'var(--s4)')}">${escH(it.t)}</span>${les}${cur?'<span class="bn-now">ahora</span>':''}${doneBtn}</div>`;}).join('');
 }
 function bentoPrevDay(from){let k=from;for(let i=0;i<14;i++){k=isoDay(addDays(new Date(k+'T12:00:00'),-1));const c=cycleDay(k);if(c&&hzDayItems(c).length)return k;}return null;}
+/* Pendientes de marcar: sesiones de los últimos días de clase cuya clase aún no está dada (se pueden marcar de a una, en orden) */
 function bentoPrev(today){
-  const k=bentoPrevDay(today);if(!k)return'';
-  const rows=hzDayItems(cycleDay(k)).map(it=>{const sec=hzSection(it.t);if(!sec)return'';const l=schedLesson(sec.g,sec.x,k)?.l||nextLesson(sec.g,sec.x.id);if(!l||l.done?.[sec.x.id])return'';
-    return`<div class="bn-it" style="--c:${escA(it.c||'#cbd5e1')}"><span class="bn-t">${hzFmt(it.start)} – ${hzFmt(it.end)}</span><span class="bn-chip" style="background:${escA(it.c||'var(--s4)')}">${escH(it.t)}</span><span class="bn-les" onclick="cgOpenLesson('${escA(sec.g.id)}','${escA(l.id)}')">${l.n}. ${escH(l.title||'Sin tema')}</span><button class="bn-done" onclick="cgToggleDone(event,'${escA(sec.g.id)}','${escA(l.id)}','${escA(sec.x.id)}')" title="Marcar esta clase como dada">Marcar dada</button></div>`;}).join('');
-  return rows?`<div class="bn-prev"><div class="bn-h">Pendientes de marcar · ${escH(dayLbl(k))} · Día ${cycleDay(k)}</div><div class="bn-tl">${rows}</div></div>`:'';
+  let k=today,html='',seen=new Set(),n=0;
+  for(let d=0;d<7&&n<12;d++){
+    k=bentoPrevDay(k);if(!k)break;
+    const rows=hzDayItems(cycleDay(k)).map(it=>{const sec=hzSection(it.t);if(!sec)return'';
+      const l=schedLesson(sec.g,sec.x,k)?.l||nextLesson(sec.g,sec.x.id);if(!l||l.done?.[sec.x.id])return'';
+      const key=sec.x.id+'|'+l.id;if(seen.has(key))return'';seen.add(key);n++;
+      return`<div class="bn-it" style="--c:${escA(it.c||'#cbd5e1')}"><span class="bn-t">${hzFmt(it.start)} – ${hzFmt(it.end)}</span><span class="bn-chip" style="background:${escA(it.c||'var(--s4)')}">${escH(it.t)}</span><span class="bn-les" onclick="cgOpenLesson('${escA(sec.g.id)}','${escA(l.id)}')">${l.n}. ${escH(l.title||'Sin tema')}</span><button class="bn-done" onclick="cgToggleDone(event,'${escA(sec.g.id)}','${escA(l.id)}','${escA(sec.x.id)}')" title="Marcar esta clase como dada">Marcar dada</button></div>`;}).join('');
+    if(rows)html+=`<div class="bn-h bn-ph">${escH(dayLbl(k))} · Día ${cycleDay(k)}</div><div class="bn-tl">${rows}</div>`;
+  }
+  return html?`<div class="bn-prev"><div class="bn-h">Pendientes de marcar</div>${html}</div>`:'';
 }
 function bentoHome(){
   const today=todayIso(),c=cycleDay(today),pr=bentoProgress(),gr=sortedGrades();
@@ -7885,7 +7892,7 @@ function bentoHome(){
     <div class="bn-card bn-day"><div class="bn-h">${hasToday?'Hoy · Día '+c:tlIso?escH(dayLbl(tlIso))+' · Día '+tlC:'Actividades del día'}</div>${tl?`<div class="bn-tl">${tl}</div>`:`<div class="bn-empty">${c?'No tienes clases en tu horario.':'Sin clases (fin de semana o festivo).'}<br><button class="cx-mini" onclick="openHorario()">Configurar mi horario</button></div>`}${bentoPrev(today)}</div>
     <div class="bn-card bn-week"><div class="bn-h">Próximos días</div>${week.length?week.map(w=>`<div class="bn-w"><b>${escH(dayLbl(w.iso))}</b><span class="bn-pill sm">Día ${w.c}</span><span class="bn-mut">${plural(w.n,'sesión','sesiones')}</span></div>`).join(''):'<div class="bn-mut">Sin días de clase próximos.</div>'}</div>
     <div class="bn-card bn-att"><div class="bn-h">Atención</div>
-      ${late.length?late.slice(0,5).map(e=>`<div class="bn-a late"><div onclick="cgOpenLesson('${escA(e.g.id)}','${escA(e.l.id)}')" style="cursor:pointer"><b>${e.g.number}° · Clase ${e.l.n}</b><span>${escH(e.l.title||'Sin tema')} · estaba para ${escH(dayLbl(e.d))}</span></div><div class="bn-secs">${e.xs.map(x=>`<button class="bn-done" onclick="cgToggleDone(event,'${escA(e.g.id)}','${escA(e.l.id)}','${escA(x.id)}')" title="Marcar como dada en ${escA(x.name)}">${escH(x.name)} · dada</button>`).join('')}</div></div>`).join('')+(late.length>5?`<div class="bn-mut">y ${late.length-5} más en el <a onclick="openCalendarGeneral()">calendario</a></div>`:''):'<div class="bn-a ok"><b>Todo al día</b><span>Sin clases atrasadas</span></div>'}
+      ${late.length?late.slice(0,8).map(e=>`<div class="bn-a late"><div onclick="cgOpenLesson('${escA(e.g.id)}','${escA(e.l.id)}')" style="cursor:pointer"><b>${e.g.number}° · Clase ${e.l.n}</b><span>${escH(e.l.title||'Sin tema')} · estaba para ${escH(dayLbl(e.d))}</span></div><div class="bn-secs">${e.xs.map(x=>`<button class="bn-done" onclick="cgToggleDone(event,'${escA(e.g.id)}','${escA(e.l.id)}','${escA(x.id)}')" title="Marcar como dada en ${escA(x.name)}">${escH(x.name)} · dada</button>`).join('')}</div></div>`).join('')+(late.length>8?`<div class="bn-mut">y ${late.length-8} más en el <a onclick="openCalendarGeneral()">calendario</a></div>`:''):'<div class="bn-a ok"><b>Todo al día</b><span>Sin clases atrasadas</span></div>'}
       ${noDate?`<div class="bn-a warn" onclick="openCalendarGeneral()"><b>${plural(noDate,'clase sin fecha','clases sin fecha')}</b><span>Programa las fechas</span></div>`:''}</div>
     <div class="bn-card bn-grades"><div class="bn-bar-h"><div class="bn-h" style="margin:0">Tus grados</div><div class="bn-btns"><button class="cx-btn" onclick="openImportModal()">Importar planeación</button><button class="cx-btn" onclick="window.open(aulaLink(),'_blank')">Portal de estudiantes</button></div></div>
       ${gr.length?`<div class="bn-gg">${gradesHtml}</div>`:'<div class="bn-empty">Aún no hay grados. Importa tu planeación para empezar.</div>'}</div>
@@ -8218,6 +8225,8 @@ body.light .cx-btn.primary,body.light .tb-primary,body.light .btn-primary,body.l
 .bn-a.late{cursor:default}
 .bn-prev{margin-top:14px;padding-top:12px;border-top:1px dashed var(--brh)}.bn-prev .bn-h{margin-bottom:8px}
 .bn-a>div>b,.bn-a>div>span{display:block}
+.bn-ph{margin:12px 0 4px!important;color:var(--ts)!important;text-transform:none!important;letter-spacing:0!important;font-size:12.5px!important}
+.bn-att{max-height:560px;overflow-y:auto}
 </style>
 </body>
 </html>
