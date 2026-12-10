@@ -7850,7 +7850,15 @@ function bentoTimeline(iso,isToday){
     const sec=hzSection(it.t),cur=isToday&&nm>=it.start&&nm<it.end,past=isToday&&nm>=it.end;
     let les='';
     if(sec){const r=schedLesson(sec.g,sec.x,iso),l=r?.l;les=l?`<span class="bn-les" onclick="cgOpenLesson('${escA(sec.g.id)}','${escA(l.id)}')">${r.kind==='next'?'<i>Siguiente:</i> ':''}${l.n}. ${escH(l.title||'Sin tema')}</span>`:'<span class="bn-mut">Sin clase planeada</span>';}
-    return`<div class="bn-it${cur?' now':''}${past?' past':''}" style="--c:${escA(it.c||'#cbd5e1')}"><span class="bn-t">${hzFmt(it.start)} – ${hzFmt(it.end)}</span><span class="bn-chip" style="background:${escA(it.c||'var(--s4)')}">${escH(it.t)}</span>${les}${cur?'<span class="bn-now">ahora</span>':''}</div>`;}).join('');
+    const doneBtn=sec&&(()=>{const r=schedLesson(sec.g,sec.x,iso),l=r?.l;if(!l)return'';const ok=!!l.done?.[sec.x.id];return`<button class="bn-done${ok?' ok':''}" onclick="cgToggleDone(event,'${escA(sec.g.id)}','${escA(l.id)}','${escA(sec.x.id)}')" title="${ok?'Ya la diste. Toca para desmarcar':'Marcar esta clase como dada'}">${ok?'✓ Dada':'Marcar dada'}</button>`;})()||'';
+    return`<div class="bn-it${cur?' now':''}${past?' past':''}" style="--c:${escA(it.c||'#cbd5e1')}"><span class="bn-t">${hzFmt(it.start)} – ${hzFmt(it.end)}</span><span class="bn-chip" style="background:${escA(it.c||'var(--s4)')}">${escH(it.t)}</span>${les}${cur?'<span class="bn-now">ahora</span>':''}${doneBtn}</div>`;}).join('');
+}
+function bentoPrevDay(from){let k=from;for(let i=0;i<14;i++){k=isoDay(addDays(new Date(k+'T12:00:00'),-1));const c=cycleDay(k);if(c&&hzDayItems(c).length)return k;}return null;}
+function bentoPrev(today){
+  const k=bentoPrevDay(today);if(!k)return'';
+  const rows=hzDayItems(cycleDay(k)).map(it=>{const sec=hzSection(it.t);if(!sec)return'';const l=schedLesson(sec.g,sec.x,k)?.l||nextLesson(sec.g,sec.x.id);if(!l||l.done?.[sec.x.id])return'';
+    return`<div class="bn-it" style="--c:${escA(it.c||'#cbd5e1')}"><span class="bn-t">${hzFmt(it.start)} – ${hzFmt(it.end)}</span><span class="bn-chip" style="background:${escA(it.c||'var(--s4)')}">${escH(it.t)}</span><span class="bn-les" onclick="cgOpenLesson('${escA(sec.g.id)}','${escA(l.id)}')">${l.n}. ${escH(l.title||'Sin tema')}</span><button class="bn-done" onclick="cgToggleDone(event,'${escA(sec.g.id)}','${escA(l.id)}','${escA(sec.x.id)}')" title="Marcar esta clase como dada">Marcar dada</button></div>`;}).join('');
+  return rows?`<div class="bn-prev"><div class="bn-h">Pendientes de marcar · ${escH(dayLbl(k))} · Día ${cycleDay(k)}</div><div class="bn-tl">${rows}</div></div>`:'';
 }
 function bentoHome(){
   const today=todayIso(),c=cycleDay(today),pr=bentoProgress(),gr=sortedGrades();
@@ -7874,10 +7882,10 @@ function bentoHome(){
     <div class="bn-card bn-hero"><div><span class="bn-pill">${escH(dayLbl(today))}${c?' · Día '+c:''}</span><h1>${bentoGreeting()}${nm2?', '+escH(nm2):''}</h1><p>${sub}</p></div>
       <div class="bn-acts"><button class="cx-btn primary" onclick="openHorario()">Ver el horario</button><button class="cx-btn" onclick="openCalendarGeneral()">Abrir calendario</button>${hzDaySel(c)}</div></div>
     <div class="bn-card bn-ring"><div class="bn-h">Avance total</div><div class="bn-r" style="--v:${pr.pct}"><span>${pr.pct}%</span></div><div class="bn-mut">${pr.done} de ${pr.total} clases dadas por salón</div></div>
-    <div class="bn-card bn-day"><div class="bn-h">${hasToday?'Hoy · Día '+c:tlIso?escH(dayLbl(tlIso))+' · Día '+tlC:'Actividades del día'}</div>${tl?`<div class="bn-tl">${tl}</div>`:`<div class="bn-empty">${c?'No tienes clases en tu horario.':'Sin clases (fin de semana o festivo).'}<br><button class="cx-mini" onclick="openHorario()">Configurar mi horario</button></div>`}</div>
+    <div class="bn-card bn-day"><div class="bn-h">${hasToday?'Hoy · Día '+c:tlIso?escH(dayLbl(tlIso))+' · Día '+tlC:'Actividades del día'}</div>${tl?`<div class="bn-tl">${tl}</div>`:`<div class="bn-empty">${c?'No tienes clases en tu horario.':'Sin clases (fin de semana o festivo).'}<br><button class="cx-mini" onclick="openHorario()">Configurar mi horario</button></div>`}${bentoPrev(today)}</div>
     <div class="bn-card bn-week"><div class="bn-h">Próximos días</div>${week.length?week.map(w=>`<div class="bn-w"><b>${escH(dayLbl(w.iso))}</b><span class="bn-pill sm">Día ${w.c}</span><span class="bn-mut">${plural(w.n,'sesión','sesiones')}</span></div>`).join(''):'<div class="bn-mut">Sin días de clase próximos.</div>'}</div>
     <div class="bn-card bn-att"><div class="bn-h">Atención</div>
-      ${late.length?late.slice(0,3).map(e=>`<div class="bn-a late" onclick="cgOpenLesson('${escA(e.g.id)}','${escA(e.l.id)}')"><b>${e.g.number}° · Clase ${e.l.n}</b><span>${escH(e.l.title||'Sin tema')}</span></div>`).join('')+(late.length>3?`<div class="bn-mut">y ${late.length-3} más en el <a onclick="openCalendarGeneral()">calendario</a></div>`:''):'<div class="bn-a ok"><b>Todo al día</b><span>Sin clases atrasadas</span></div>'}
+      ${late.length?late.slice(0,5).map(e=>`<div class="bn-a late"><div onclick="cgOpenLesson('${escA(e.g.id)}','${escA(e.l.id)}')" style="cursor:pointer"><b>${e.g.number}° · Clase ${e.l.n}</b><span>${escH(e.l.title||'Sin tema')} · estaba para ${escH(dayLbl(e.d))}</span></div><div class="bn-secs">${e.xs.map(x=>`<button class="bn-done" onclick="cgToggleDone(event,'${escA(e.g.id)}','${escA(e.l.id)}','${escA(x.id)}')" title="Marcar como dada en ${escA(x.name)}">${escH(x.name)} · dada</button>`).join('')}</div></div>`).join('')+(late.length>5?`<div class="bn-mut">y ${late.length-5} más en el <a onclick="openCalendarGeneral()">calendario</a></div>`:''):'<div class="bn-a ok"><b>Todo al día</b><span>Sin clases atrasadas</span></div>'}
       ${noDate?`<div class="bn-a warn" onclick="openCalendarGeneral()"><b>${plural(noDate,'clase sin fecha','clases sin fecha')}</b><span>Programa las fechas</span></div>`:''}</div>
     <div class="bn-card bn-grades"><div class="bn-bar-h"><div class="bn-h" style="margin:0">Tus grados</div><div class="bn-btns"><button class="cx-btn" onclick="openImportModal()">Importar planeación</button><button class="cx-btn" onclick="window.open(aulaLink(),'_blank')">Portal de estudiantes</button></div></div>
       ${gr.length?`<div class="bn-gg">${gradesHtml}</div>`:'<div class="bn-empty">Aún no hay grados. Importa tu planeación para empezar.</div>'}</div>
@@ -8204,6 +8212,12 @@ body.light .cx-btn.primary,body.light .tb-primary,body.light .btn-primary,body.l
 #proj-tabs .pj-ext{margin-left:auto;align-self:center;font:600 12.5px var(--font-b);color:var(--ts);text-decoration:none;padding:6px 12px;border:1px solid var(--brh);border-radius:6px}
 #proj-tabs .pj-ext:hover{background:var(--s3);color:var(--tp)}
 #proj-tabs:not(:empty){display:flex;gap:6px;flex-wrap:wrap}
+.bn-done{margin-left:auto;font:700 12px var(--font-b);padding:4px 11px;border-radius:6px;border:1px solid color-mix(in srgb,var(--p5) 55%,var(--br));background:color-mix(in srgb,var(--p5) 14%,var(--s3));color:var(--tp);cursor:pointer}
+.bn-done:hover{background:color-mix(in srgb,var(--p5) 28%,var(--s3))}.bn-done.ok{background:color-mix(in srgb,var(--p5) 30%,var(--s3))}
+.bn-secs{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}.bn-secs .bn-done{margin-left:0}
+.bn-a.late{cursor:default}
+.bn-prev{margin-top:14px;padding-top:12px;border-top:1px dashed var(--brh)}.bn-prev .bn-h{margin-bottom:8px}
+.bn-a>div>b,.bn-a>div>span{display:block}
 </style>
 </body>
 </html>
