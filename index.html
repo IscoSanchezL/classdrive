@@ -6897,20 +6897,26 @@ function schedLesson(g,x,iso){const ls=lessonsOf(g);
   l=ls.find(z=>z.done?.[x.id]&&z.doneAt?.[x.id]&&isoDay(z.doneAt[x.id])===iso);if(l)return{l,kind:'done'};
   if(iso<todayIso())return null;
   l=nextLesson(g,x.id);return l?{l,kind:'next'}:null;}
-function sesCard(s,iso){const r=schedLesson(s.g,s.x,iso),t=gTheme(s.g),l=r?.l,done=!!(l&&l.done?.[s.x.id]);
+function sesCard(s,iso){let r=schedLesson(s.g,s.x,iso);
+  /* sesión pasada sin clase con fecha: ofrece la siguiente clase pendiente del salón (una por sesión, en orden) para poder marcarla como dada aunque sea tarde */
+  if(!r&&iso<todayIso()){const und=lessonsOf(s.g).filter(z=>!z.done?.[s.x.id]),m=window._pendMap||(window._pendMap={}),i=m[s.x.id]||0;if(und[i]){m[s.x.id]=i+1;r={l:und[i],kind:'pending'};}}
+  const t=gTheme(s.g),l=r?.l,done=!!(l&&l.done?.[s.x.id]);
   const now=new Date(),hm=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
   const cur=iso===todayIso()&&hm>=s.start&&hm<=s.end;
   return`<div class="cg-ses${done?' ok':''}${cur?' now':''}" style="--gc:${t.c}" data-g="${escA(s.g.id)}"${l?` onclick="event.stopPropagation();cgOpenLesson('${escA(s.g.id)}','${escA(l.id)}')"`:''}>
     <div class="cg-st">${s.start}–${s.end} · P${s.p}${cur?' · ahora':''}</div>
     <div class="cg-sn">${t.m} ${escH(s.label)}</div>
-    <div class="cg-sl">${l?`${r.kind==='next'?'<i>Siguiente:</i> ':''}${l.n}. ${escH(l.title||'Sin tema')}`:'<span class="cx-muted">Sin clase planeada</span>'}</div>
-    ${l?`<button class="cg-sec${done?' ok':''}" onclick="cgToggleDone(event,'${escA(s.g.id)}','${escA(l.id)}','${escA(s.x.id)}')">${done?'✓ Dada':'Marcar como dada'}</button>`:''}</div>`;}
+    <div class="cg-sl">${l?`${r.kind==='next'?'<i>Siguiente:</i> ':r.kind==='pending'?'<i>Pendiente:</i> ':''}${l.n}. ${escH(l.title||'Sin tema')}`:'<span class="cx-muted">Sin clase planeada</span>'}</div>
+    ${l?`<button class="cg-sec${done?' ok':''}" onclick="${r.kind==='pending'?`cgToggleDoneOn(event,'${escA(s.g.id)}','${escA(l.id)}','${escA(s.x.id)}','${iso}')`:`cgToggleDone(event,'${escA(s.g.id)}','${escA(l.id)}','${escA(s.x.id)}')`}">${done?'✓ Dada':'Marcar como dada'}</button>`:''}</div>`;}
+/* marcar como dada una sesión pasada: la clase queda registrada en la fecha de esa sesión */
+function cgToggleDoneOn(e,gid,lid,grpId,iso){const l=state.grades[gid]?.lessons?.[lid];if(l&&!l.done?.[grpId]){l.doneAt=l.doneAt||{};l.doneAt[grpId]=iso+'T12:00:00';}cgToggleDone(e,gid,lid,grpId);}
 function cycBadge(iso,cfg){const c=cycleDay(iso,cfg);if(c)return`<span class="cg-cyc">Día ${c}</span>`;const w=new Date(iso+'T12:00:00').getDay();return w>0&&w<6?'<span class="cg-cyc off">Sin clases</span>':'';}
 
 /* ── Calendario general: día del ciclo, horario y "Hoy" ── */
 const _rcgSc=renderCalendarGeneral;
 renderCalendarGeneral=function(){_rcgSc();schedDecorateGeneral();};
 function schedDecorateGeneral(){
+  window._pendMap={};
   const p=document.getElementById('cg-panel');if(!p)return;const cfg=schedCfg(),today=todayIso();
   const has=Object.values(cfg.grid).some(d=>Object.values(d||{}).some(Boolean));
   const ctl=p.querySelector('.cg-ctl');if(ctl&&!ctl.querySelector('.cg-cfg'))ctl.insertAdjacentHTML('afterbegin','<button class="cx-btn cg-cfg" onclick="openSchedConfig()">⚙ Ciclo y horario</button>');
