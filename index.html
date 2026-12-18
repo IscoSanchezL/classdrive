@@ -1781,7 +1781,7 @@ table.cdp-mx{border-collapse:collapse;width:100%;min-width:860px;font-size:12.5p
         <div class="tb-right">
           <div class="lang-slot"></div>
           <button class="focus-btn" id="focus-btn" onclick="toggleFocusMode()" title="Modo enfoque (F)">⊡</button>
-          <button class="focus-btn" id="anotar-btn" onclick="toggleAnotar()" title="Anotar: congela la pantalla y dibuja encima (Alt+D)" aria-label="Anotar">✏️</button>
+          <button class="focus-btn" id="anotar-btn" onclick="toggleAnotar()" title="Anotar: congela la pantalla y dibuja encima (Alt+D)" aria-label="Anotar"><i class="i ic-pen"></i></button>
           <button class="focus-btn" id="laser-btn" onclick="toggleLaser()" title="Puntero láser (L) — señala en pantalla al presentar" aria-label="Puntero láser"><i class="i i-target"></i></button>
           <button class="theme-tog" id="theme-btn" onclick="toggleTheme()" title="Cambiar tema" aria-label="Cambiar tema"><i class="i i-moon"></i></button>
           <button class="tb-btn" onclick="openGlobalSearch()" title="Buscar (Ctrl+K)" style="gap:6px"><i class="i i-search"></i> <span style="font-size:10px;color:var(--tm)">Ctrl+K</span></button>
@@ -1953,6 +1953,7 @@ table.cdp-mx{border-collapse:collapse;width:100%;min-width:860px;font-size:12.5p
 
 <!-- ADAPTADOR FIRESTORE (misma forma de llamada que Supabase) -->
 <script src="cdb.js"></script>
+<script src="iconos.js"></script>
 <script src="anotar.js"></script>
 
 <!-- FIREBASE AUTH -->
@@ -5318,7 +5319,7 @@ function planRow(l,grps,nextBy){
     <td class="pl-r">${l.canvaUrl?`<a class="pl-canva" href="#" onclick="event.preventDefault();openLesson('${l.id}')">Canva</a>`:''}${links}<button class="pl-plus" onclick="openLesson('${l.id}','links')" title="Agregar o editar recursos">＋</button></td>
     <td class="pl-u"><select style="--tc:${ti?.c||'transparent'}" onchange="setLessonField('${l.id}','theme',this.value);renderGradePlan()" aria-label="Unidad PYP">${opts}</select></td>
     <td class="pl-s">${ce(l,'standard','')}</td>
-    <td class="pl-a"><button onclick="openProjectLesson('${l.id}')" title="Proyectar">▶</button><button onclick="openLesson('${l.id}')" title="Abrir clase">↗</button></td>
+    <td class="pl-a"><button onclick="openProjectLesson('${l.id}')" title="Proyectar">▶</button><button onclick="dupLesson('${l.id}')" title="Duplicar: crea otra clase del mismo tema justo debajo"><i class="i ic-copy"></i></button><button onclick="openLesson('${l.id}')" title="Abrir clase">↗</button></td>
   </tr>`;
 }
 function setLessonField(id,f,val){
@@ -5499,7 +5500,7 @@ function renderClasses2(){
       <div class="gl-main" onclick="openLesson('${l.id}')"><div class="gl-t">${escH(l.title||'Sin tema')}</div>${l.objective?`<div class="gl-o">${escH(l.objective)}</div>`:''}</div>
       ${ti?`<span class="gl-u" title="${escA(ti.k)}">${ti.e}</span>`:''}
       ${l.canvaUrl?'<span class="gl-u" title="Tiene Canva"></span>':''}
-      <button class="icon-btn" onclick="openProjectLesson('${l.id}')" title="Proyectar">▶</button>
+      <button class="icon-btn" onclick="openProjectLesson('${l.id}')" title="Proyectar">▶</button><button class="icon-btn" onclick="dupLesson('${l.id}')" title="Duplicar justo debajo"><i class="i ic-copy"></i></button>
     </div>`;}).join('')+'</div>';
   list.innerHTML=html;
 }
@@ -8261,6 +8262,7 @@ body.light .cx-btn.primary,body.light .tb-primary,body.light .btn-primary,body.l
 .bn-ph{margin:12px 0 4px!important;color:var(--ts)!important;text-transform:none!important;letter-spacing:0!important;font-size:12.5px!important}
 .bn-att{max-height:560px;overflow-y:auto}
 </style>
+<script src="ib-auto.js"></script>
 <script src="clase.js"></script>
 </body>
 </html>
