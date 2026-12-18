@@ -36,12 +36,16 @@ async function go(label){
   closeModal();renderSidebar();showWelcome();title();
   showToast(`Año ${label} activo`+(nuevo?': todos los chulos en blanco':''));
 }
-window.CDAnios={go,open:function(){
+window.CDAnios={go,crear:()=>{const v=(document.getElementById('an-lbl')?.value||'').trim();const m=/^(\d{4})-(\d{4})$/.exec(v);
+  if(!m||+m[2]!==+m[1]+1){showToast('Escribe el año como 2028-2029');return;}
+  if(v===cur()||(state.years||{})[v]){showToast('Ese año ya existe: ábrelo desde la lista');return;}
+  go(v);},open:function(){
   const y=cur(),ys=state.years||{};
   const nl=nextLabel(y);
   const act=`<div class="an-card an-on"><div><div class="an-t">${y}</div><div class="an-s">Año activo · ${nLes(state.grades)} clases · ${nDone(state.grades)} con chulos</div></div><span class="an-b">Activo</span></div>`;
   const arch=Object.keys(ys).sort().reverse().map(k=>`<div class="an-card"><div><div class="an-t">${k}</div><div class="an-s">Guardado el ${fmt(ys[k].archivedAt)} · ${nLes(ys[k].grades)} clases · ${nDone(ys[k].grades)} con chulos</div></div><button class="cx-mini solid" onclick="CDAnios.go('${k}')">Abrir este año</button></div>`).join('');
-  const nuevo=ys[nl]?'':`<div class="an-card an-new"><div><div class="an-t">${nl}</div><div class="an-s">Se crea con el último orden de todos los grados y los chulos en blanco. ${y} queda guardado.</div></div><button class="cx-btn" onclick="CDAnios.go('${nl}')">Activar ${nl}</button></div>`;
+  const usado=k=>k===y||!!ys[k];let sug=nl;while(usado(sug))sug=nextLabel(sug);
+  const nuevo=`<div class="an-card an-new"><div style="flex:1"><div class="an-t">Crear y activar un año nuevo</div><div class="an-s">Se crea con el último orden de todos los grados y los chulos en blanco. ${y} queda guardado.</div><input id="an-lbl" class="cx-in" style="margin-top:8px;width:150px;padding:7px 10px;border-radius:8px;border:1px solid var(--br,#2a3342);background:transparent;color:inherit;font-weight:700" value="${sug}" maxlength="9" placeholder="2028-2029"></div><button class="cx-btn" onclick="CDAnios.crear()">Crear y activar</button></div>`;
   openModal('Años académicos',`<style>.an-card{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 15px;border:1px solid var(--br,#2a3342);border-radius:10px;margin-bottom:9px;background:var(--s2,transparent)}.an-t{font-weight:800;font-size:15px}.an-s{font-size:12px;opacity:.7;margin-top:3px;max-width:420px}.an-on{border-color:var(--ac,#0a66d0)}.an-b{font-size:11px;font-weight:700;color:var(--ac,#0a66d0)}.an-note{font-size:12px;opacity:.7;margin:4px 0 12px}</style>
     <div class="an-note">Antes de activar un año nuevo, importa el plan ajustado: el año nuevo toma el orden que tengas en este momento. Siempre se guarda un respaldo.</div>${act}${nuevo}${arch}`,()=>closeModal());
   setModalBtn('Cerrar');
