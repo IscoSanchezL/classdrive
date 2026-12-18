@@ -195,8 +195,9 @@ window.openProjectLesson=open;
 /* Duplicar clase: copia justo debajo (mismo tema en varias sesiones: Kodable por habilidades, robótica…). Corre los números siguientes. */
 window.dupLesson=function(id){const g=curGrade();const l=g?.lessons?.[id];if(!l)return;
  const m=/^(.*?)\s*\((\d+)\)\s*$/.exec(l.title||'');const base=m?m[1]:(l.title||'Clase');let mx=1;lessonsOf(g).forEach(x=>{const q=/^(.*?)\s*\((\d+)\)\s*$/.exec(x.title||'');if(x.title===base)mx=Math.max(mx,1);else if(q&&q[1]===base)mx=Math.max(mx,+q[2]);});const title=`${base} (${mx+1})`;
- lessonsOf(g).forEach(x=>{if((x.n||0)>(l.n||0))x.n=(x.n||0)+1;});
- const c=newLesson(g,{n:(l.n||0)+1,period:l.period,title,desc:l.desc,objective:l.objective,theme:l.theme,standard:l.standard,
+ let at=l.n||0;const ls=lessonsOf(g);for(let k=ls.findIndex(x=>x.id===l.id)+1;k<ls.length;k++){const q=/^(.*?)\s*\((\d+)\)\s*$/.exec(ls[k].title||'');if(q&&q[1]===base)at=ls[k].n;else break;}
+ lessonsOf(g).forEach(x=>{if((x.n||0)>at)x.n=(x.n||0)+1;});
+ const c=newLesson(g,{n:at+1,period:l.period,title,desc:l.desc,objective:l.objective,theme:l.theme,standard:l.standard,
   links:JSON.parse(JSON.stringify(l.links||[])),canvaUrl:l.canvaUrl||'',planUrl:l.planUrl||'',done:{},visible:false});
  if(l.ib)c.ib=JSON.parse(JSON.stringify(l.ib));
  renumber(g);saveState();
