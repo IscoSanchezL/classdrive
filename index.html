@@ -6878,8 +6878,10 @@ const SCHED_TIMES=[[['07:55','08:50'],['09:20','10:15'],['10:20','11:15'],['11:2
 const SCHED_HOL=['2026-10-12','2026-11-02','2026-11-16','2026-12-08','2026-12-25'];
 function schedCfg(){const s=state.sched||{};
   const anchors=(Array.isArray(s.anchors)&&s.anchors.length)?s.anchors:[{d:s.anchor||'2026-09-28',n:s.anchorDay||2}];
-  return{anchors,len:s.len||6,skip:Array.isArray(s.skip)?s.skip:SCHED_HOL,times:s.times||SCHED_TIMES,grid:s.grid||{}};}
-function schedIsSchool(iso,cfg){const w=new Date(iso+'T12:00:00').getDay();return w>0&&w<6&&!cfg.skip.includes(iso);}
+  if(Array.isArray(s.skip)&&!s.vac1){s.skip=s.skip.concat(['2026-12-11/2027-01-10']);s.vac1=1;}
+  return{anchors,len:s.len||6,skip:Array.isArray(s.skip)?s.skip:SCHED_HOL.concat(['2026-12-11/2027-01-10']),times:s.times||SCHED_TIMES,grid:s.grid||{}};}
+function schedOff(iso,skip){return (skip||[]).some(k=>{if(k===iso)return true;const i=k.indexOf('/');return i>0&&iso>=k.slice(0,i)&&iso<=k.slice(i+1);});}
+function schedIsSchool(iso,cfg){const w=new Date(iso+'T12:00:00').getDay();return w>0&&w<6&&!schedOff(iso,cfg.skip);}
 function cycleDay(iso,cfg){cfg=cfg||schedCfg();if(!schedIsSchool(iso,cfg))return 0;
   const L=cfg.len||6,as=cfg.anchors.slice().sort((x,y)=>x.d.localeCompare(y.d));if(!as.length)return 0;
   let A=as[0];as.forEach(x=>{if(x.d<=iso)A=x;});   /* el último punto de referencia anterior a la fecha */
@@ -6950,7 +6952,7 @@ function schedDecorateSection(){
 /* ── Configuración ── */
 function scParse(){
   const len=Math.max(2,Math.min(10,parseInt(document.getElementById('sc-len').value)||6));
-  const skip=[...new Set(document.getElementById('sc-skip').value.split(/\s+/).filter(s=>/^\d{4}-\d{2}-\d{2}$/.test(s)))].sort();
+  const skip=[...new Set(document.getElementById('sc-skip').value.split(/\n|,/).map(s=>s.trim().replace(/\s*(?:a|al|hasta|→)\s*(?=\d{4})/i,'/')).filter(s=>/^\d{4}-\d{2}-\d{2}(\/\d{4}-\d{2}-\d{2})?$/.test(s)))].sort();
   const anchors=[];document.getElementById('sc-anchors').value.split(/\n/).forEach(l=>{const m=l.trim().match(/^(\d{4}-\d{2}-\d{2})\s*[=:,\s]\s*(?:d[ií]a\s*)?(\d+)$/i);if(m){const n=parseInt(m[2]);if(n>=1&&n<=len)anchors.push({d:m[1],n});}});
   return{len,skip,anchors};
 }
@@ -6980,7 +6982,7 @@ function openSchedConfig(){
     <div class="form-2col"><div class="form-group"><label>Días por ciclo</label><input type="number" id="sc-len" min="2" max="10" value="${cfg.len}" oninput="scRefresh()"></div><div></div></div>
     <div class="form-group"><label>Puntos de referencia — una línea por cada fecha donde sabes qué Día es (AAAA-MM-DD = número). Agrega otra línea para reiniciar el ciclo, por ejemplo después de un receso</label>
       <textarea id="sc-anchors" style="min-height:60px" oninput="scRefresh()">${escH(cfg.anchors.map(a=>a.d+' = '+a.n).join('\n'))}</textarea></div>
-    <div class="form-group"><label>Días sin clases (festivos, receso, cierres) — una fecha por línea, AAAA-MM-DD</label><textarea id="sc-skip" style="min-height:90px" oninput="scRefresh()">${escH(cfg.skip.join('\n'))}</textarea></div>
+    <div class="form-group"><label>Días sin clases (festivos, vacaciones, cierres) — una fecha por línea (AAAA-MM-DD) o un rango: 2026-12-11/2027-01-10</label><textarea id="sc-skip" style="min-height:90px" oninput="scRefresh()">${escH(cfg.skip.join('\n'))}</textarea></div>
     <div class="sc-h">Así quedan los próximos días</div><div id="sc-prev" class="sc-prev"></div>
     <div class="sc-h">Horas de cada periodo</div>
     <div class="sc-2"><div><div class="sc-s">1°, 2°, 3°</div>${tt(0)}</div><div><div class="sc-s">4°, 5°, 6°</div>${tt(1)}</div></div>
@@ -6990,7 +6992,7 @@ function openSchedConfig(){
     const f=scParse();if(!f.anchors.length){showToast('Escribe un punto de referencia, ej. 2026-09-28 = 2');return;}
     const times=[0,1].map(set=>[0,1,2,3,4,5].map(i=>[document.getElementById(`sc-t-${set}-${i}-0`).value,document.getElementById(`sc-t-${set}-${i}-1`).value]));
     const grid={};for(let d=1;d<=f.len;d++){grid[d]={};for(let p=1;p<=6;p++){const v=document.getElementById(`sc-g-${d}-${p}`)?.value;if(v)grid[d][p]=v;}}
-    state.sched={anchors:f.anchors,len:f.len,skip:f.skip,times,grid};
+    state.sched={anchors:f.anchors,len:f.len,skip:f.skip,vac1:1,times,grid};
     saveState();closeModal();
     if(document.getElementById('cg-panel')?.classList.contains('show'))renderCalendarGeneral();
     if(document.getElementById('panel-calendar')?.classList.contains('show'))renderCalendar();
@@ -7212,7 +7214,7 @@ function lSecField(id,grpId,val){const g=curGrade(),l=g?.lessons?.[id];if(!l)ret
 /* ── Inicio: hoy, atrasadas y siguiente por salón ── */
 function homeLate(){const today=todayIso(),out=[];
   sortedGrades().forEach(g=>{const grps=sortedGroups(g);lessonsOf(g).forEach(l=>{
-    const xs=grps.filter(x=>{const d=lDate(l,x.id);return d&&d<today&&!l.done?.[x.id];});
+    const xs=grps.filter(x=>{const d=lDate(l,x.id);return d&&d<today&&!l.done?.[x.id]&&!schedOff(d,schedCfg().skip);});
     if(xs.length)out.push({g,l,xs,d:xs.map(x=>lDate(l,x.id)).sort()[0]});});});
   return out.sort((a,b)=>a.d.localeCompare(b.d));}
 function homeItems(iso){const cfg=schedCfg(),ses=schedSessions(iso,cfg),gids=new Set(ses.map(x=>x.g.id)),today=todayIso();
