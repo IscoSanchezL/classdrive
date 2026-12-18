@@ -6,8 +6,8 @@ const A={on:false,live:false,tool:'pen',col:COLORS[0],strokes:[],cur:null,cv:nul
 function css(){if(document.getElementById('anotar-css'))return;const s=document.createElement('style');s.id='anotar-css';s.textContent=`
 #anotar-cv{position:fixed;inset:0;width:100vw;height:100vh;z-index:99998;touch-action:none;cursor:crosshair}
 #anotar-cv.thru{pointer-events:none}
-#anotar-bar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:99999;display:flex;gap:6px;align-items:center;padding:7px 9px;background:var(--s2,#0d1628);border:1px solid var(--brh,rgba(255,255,255,.12));border-radius:var(--r4,20px);box-shadow:var(--sh-lg,0 16px 48px rgba(0,0,0,.5));font-family:var(--font-b,'Instrument Sans',sans-serif);color:var(--tp,#e8eef8)}
-#anotar-bar button{border:1px solid var(--br,rgba(255,255,255,.08));background:var(--s3,#121e35);color:inherit;border-radius:var(--r2,10px);padding:6px 10px;font:inherit;font-size:12px;cursor:pointer;white-space:nowrap}
+#anotar-bar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:99999;display:flex;gap:6px;align-items:center;padding:7px 9px;background:var(--s1,rgba(20,31,46,.7));backdrop-filter:var(--glass-blur,blur(18px));-webkit-backdrop-filter:var(--glass-blur,blur(18px));border:1px solid var(--brh,rgba(255,255,255,.2));border-radius:var(--r4,22px);box-shadow:var(--glass-hi,none),var(--sh-lg,0 16px 48px rgba(0,0,0,.5));font-family:var(--font-b,'Instrument Sans',sans-serif);color:var(--tp,#e8eef8)}
+#anotar-bar button{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--br,rgba(255,255,255,.08));background:var(--s2,rgba(255,255,255,.06));color:inherit;border-radius:var(--r2,10px);padding:6px 10px;font:inherit;font-size:12px;cursor:pointer;white-space:nowrap}
 #anotar-bar button:hover{background:var(--s4,#192740)}
 #anotar-bar button.on{background:var(--acd,rgba(99,102,241,.14));border-color:var(--bra,rgba(99,102,241,.35));color:var(--acl,#818cf8)}
 #anotar-bar .dot{width:20px;height:20px;padding:0;border-radius:50%}
@@ -24,9 +24,9 @@ function down(e){if(A.live)return;e.preventDefault();A.cv.setPointerCapture(e.po
 function move(e){if(!A.cur)return;const p=[e.clientX,e.clientY];if(A.cur==='erase')eraseAt(p[0],p[1]);else{A.cur.p.push(p);paint();}}
 function up(){A.cur=null;}
 function bar(){const b=document.createElement('div');b.id='anotar-bar';
- b.innerHTML=`<button data-t="pen" title="Lápiz (D)">✏️ Lápiz</button><button data-t="hl" title="Resaltador (H)">🖍 Resaltar</button><button data-t="erase" title="Borrador (E)">⌫ Borrar</button><span class="sep"></span>`
+ b.innerHTML=`<button data-t="pen" title="Lápiz (D)"><i class="i ic-pen"></i> Lápiz</button><button data-t="hl" title="Resaltador (H)"><i class="i ic-marker"></i> Resaltar</button><button data-t="erase" title="Borrador (E)"><i class="i ic-eraser"></i> Borrar</button><span class="sep"></span>`
  +COLORS.map(c=>`<button class="dot" data-c="${c}" style="background:${c}" aria-label="Color ${c}"></button>`).join('')
- +`<span class="sep"></span><button data-a="undo" title="Deshacer (Z)">↶</button><button data-a="clear" title="Limpiar (C)">🗑</button><button data-a="live" title="Usar lo que hay debajo sin borrar el dibujo (Espacio)">👆 Interactuar</button><button data-a="close" title="Cerrar (Esc)">✕</button>`;
+ +`<span class="sep"></span><button data-a="undo" title="Deshacer (Z)"><i class="i ic-undo"></i></button><button data-a="clear" title="Limpiar (C)"><i class="i ic-trash"></i></button><button data-a="live" title="Usar lo que hay debajo sin borrar el dibujo (Espacio)"><i class="i ic-hand"></i> Interactuar</button><button data-a="close" title="Cerrar (Esc)"><i class="i ic-x"></i></button>`;
  b.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
   if(t.dataset.t){A.tool=t.dataset.t;setLive(false);}else if(t.dataset.c){A.col=t.dataset.c;if(A.tool==='erase')A.tool='pen';setLive(false);}
   else if(t.dataset.a==='undo'){A.strokes.pop();paint();}else if(t.dataset.a==='clear'){A.strokes=[];paint();}
@@ -40,7 +40,7 @@ function toggle(force){const on=force===undefined?!A.on:!!force;if(on===A.on)ret
  if(on){A.cv=document.createElement('canvas');A.cv.id='anotar-cv';A.c=A.cv.getContext('2d');document.body.appendChild(A.cv);
   A.cv.addEventListener('pointerdown',down);A.cv.addEventListener('pointermove',move);A.cv.addEventListener('pointerup',up);A.cv.addEventListener('pointercancel',up);
   A.bar=bar();document.body.appendChild(A.bar);size();addEventListener('resize',size);sync();
-  if(typeof showToast==='function')showToast('Pantalla congelada: dibuja encima. «Interactuar» (Espacio) te deja usar la presentación sin borrar lo dibujado. Esc cierra.');}
+  if(typeof showToast==='function')showToast('Pantalla congelada: dibuja encima. Interactuar (Espacio) te deja usar la presentación sin borrar lo dibujado. Esc cierra.');}
  else{removeEventListener('resize',size);A.cv.remove();A.bar.remove();A.cv=A.bar=null;A.strokes=[];A.live=false;}
  document.getElementById('anotar-btn')?.classList.toggle('active',on);}
 document.addEventListener('keydown',e=>{
