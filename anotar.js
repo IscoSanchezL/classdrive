@@ -6,14 +6,14 @@ const A={on:false,live:false,tool:'pen',col:COLORS[0],strokes:[],cur:null,cv:nul
 function css(){if(document.getElementById('anotar-css'))return;const s=document.createElement('style');s.id='anotar-css';s.textContent=`
 #anotar-cv{position:fixed;inset:0;width:100vw;height:100vh;z-index:99998;touch-action:none;cursor:crosshair}
 #anotar-cv.thru{pointer-events:none}
-#anotar-bar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:99999;display:flex;gap:6px;align-items:center;padding:7px 9px;background:var(--s1,rgba(20,31,46,.7));backdrop-filter:var(--glass-blur,blur(18px));-webkit-backdrop-filter:var(--glass-blur,blur(18px));border:1px solid var(--brh,rgba(255,255,255,.2));border-radius:var(--r4,22px);box-shadow:var(--glass-hi,none),var(--sh-lg,0 16px 48px rgba(0,0,0,.5));font-family:var(--font-b,'Instrument Sans',sans-serif);color:var(--tp,#e8eef8)}
+#anotar-bar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:99999;display:flex;gap:6px;align-items:center;padding:7px 9px;background:#121821;border:1px solid var(--brh,rgba(255,255,255,.2));border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.45);font-family:var(--font-b,'Instrument Sans',sans-serif);color:var(--tp,#e8eef8)}
 #anotar-bar button{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--br,rgba(255,255,255,.08));background:var(--s2,rgba(255,255,255,.06));color:inherit;border-radius:var(--r2,10px);padding:6px 10px;font:inherit;font-size:12px;cursor:pointer;white-space:nowrap}
 #anotar-bar button:hover{background:var(--s4,#192740)}
 #anotar-bar button.on{background:var(--acd,rgba(99,102,241,.14));border-color:var(--bra,rgba(99,102,241,.35));color:var(--acl,#818cf8)}
 #anotar-bar .dot{width:20px;height:20px;padding:0;border-radius:50%}
 #anotar-bar .dot.on{outline:2px solid var(--acl,#818cf8);outline-offset:2px}
 #anotar-bar .sep{width:1px;height:22px;background:var(--br,rgba(255,255,255,.1))}
-#anotar-btn.active{color:var(--acl,#818cf8)}`;document.head.appendChild(s);}
+body.light #anotar-bar{background:#fff}#anotar-btn.active{color:var(--acl,#818cf8)}`;document.head.appendChild(s);}
 function size(){const d=A.dpr=window.devicePixelRatio||1;A.cv.width=innerWidth*d;A.cv.height=innerHeight*d;A.c.setTransform(d,0,0,d,0,0);paint();}
 function paint(){const c=A.c;c.clearRect(0,0,innerWidth,innerHeight);c.lineCap=c.lineJoin='round';
  for(const s of A.strokes){c.globalAlpha=s.t==='hl'?.35:1;c.strokeStyle=s.c;c.lineWidth=s.t==='hl'?18:4;c.beginPath();
