@@ -1,0 +1,55 @@
+/* ═══════════════ AÑOS ACADÉMICOS ═══════════════
+   state.year   = nombre del año activo (por defecto 2026-2027)
+   state.years  = { '2026-2027': {label, archivedAt, grades} }  años guardados (copia completa)
+   Activar un año nuevo: guarda una copia del año actual, y arma el nuevo con el
+   último orden de cada grado, sin chulos (done, doneAt y planDate en blanco).
+   Volver a un año guardado: intercambia, sin perder lo que haya en el activo. */
+(function(){
+const FIRST='2026-2027',NEXT='2027-2028';
+const deep=o=>JSON.parse(JSON.stringify(o||{}));
+const cur=()=>state.year||FIRST;
+const fmt=t=>{try{return new Date(t).toLocaleDateString('es-CO',{day:'numeric',month:'short',year:'numeric'});}catch(e){return'';}};
+const nLes=g=>Object.values(g||{}).reduce((n,x)=>n+Object.keys(x.lessons||{}).length,0);
+const nDone=g=>{let n=0;Object.values(g||{}).forEach(x=>Object.values(x.lessons||{}).forEach(l=>{if(Object.values(l.done||{}).some(Boolean))n++;}));return n;};
+function nextLabel(y){const m=/^(\d{4})-(\d{4})$/.exec(y);return m?(+m[1]+1)+'-'+(+m[2]+1):NEXT;}
+function clean(grades){
+  Object.values(grades).forEach(g=>Object.values(g.lessons||{}).forEach(l=>{l.done={};delete l.doneAt;delete l.planDate;}));
+  return grades;
+}
+function title(){const b=document.getElementById('anios-btn');if(b)b.textContent='Años · '+cur();}
+async function go(label){
+  const from=cur();state.years=state.years||{};
+  const target=state.years[label];
+  const nuevo=!target;
+  const msg=nuevo
+    ?`Se guardará una copia completa de ${from} (con sus chulos) y se creará ${label} con el último orden de cada grado y todos los chulos en blanco.\n\nPodrás volver a ${from} cuando quieras. ¿Activar ${label}?`
+    :`Se guardará ${from} tal como está y se abrirá ${label}. ¿Continuar?`;
+  if(!confirm(msg))return;
+  try{await cloudBackup(true,'Antes de activar '+label);localBackup('Antes de activar '+label);}catch(e){}
+  state.years[from]={label:from,archivedAt:Date.now(),grades:deep(state.grades),gradeColors:deep(state.gradeColors)};
+  if(nuevo){state.grades=clean(deep(state.grades));}
+  else{state.grades=target.grades;if(target.gradeColors)state.gradeColors=target.gradeColors;delete state.years[label];}
+  state.year=label;
+  if(JSON.stringify(state).length>900000)showToast('La planeación está llegando al límite de tamaño; conviene descargar una copia general.');
+  window._allowShrink=true;
+  clearTimeout(saveTimer);await saveToDB();
+  closeModal();renderSidebar();showWelcome();title();
+  showToast(`Año ${label} activo`+(nuevo?': todos los chulos en blanco':''));
+}
+window.CDAnios={go,open:function(){
+  const y=cur(),ys=state.years||{};
+  const nl=nextLabel(y);
+  const act=`<div class="an-card an-on"><div><div class="an-t">${y}</div><div class="an-s">Año activo · ${nLes(state.grades)} clases · ${nDone(state.grades)} con chulos</div></div><span class="an-b">Activo</span></div>`;
+  const arch=Object.keys(ys).sort().reverse().map(k=>`<div class="an-card"><div><div class="an-t">${k}</div><div class="an-s">Guardado el ${fmt(ys[k].archivedAt)} · ${nLes(ys[k].grades)} clases · ${nDone(ys[k].grades)} con chulos</div></div><button class="cx-mini solid" onclick="CDAnios.go('${k}')">Abrir este año</button></div>`).join('');
+  const nuevo=ys[nl]?'':`<div class="an-card an-new"><div><div class="an-t">${nl}</div><div class="an-s">Se crea con el último orden de todos los grados y los chulos en blanco. ${y} queda guardado.</div></div><button class="cx-btn" onclick="CDAnios.go('${nl}')">Activar ${nl}</button></div>`;
+  openModal('Años académicos',`<style>.an-card{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 15px;border:1px solid var(--br,#2a3342);border-radius:10px;margin-bottom:9px;background:var(--s2,transparent)}.an-t{font-weight:800;font-size:15px}.an-s{font-size:12px;opacity:.7;margin-top:3px;max-width:420px}.an-on{border-color:var(--ac,#0a66d0)}.an-b{font-size:11px;font-weight:700;color:var(--ac,#0a66d0)}.an-note{font-size:12px;opacity:.7;margin:4px 0 12px}</style>
+    <div class="an-note">Antes de activar un año nuevo, importa el plan ajustado: el año nuevo toma el orden que tengas en este momento. Siempre se guarda un respaldo.</div>${act}${nuevo}${arch}`,()=>closeModal());
+  setModalBtn('Cerrar');
+}};
+document.addEventListener('DOMContentLoaded',()=>{
+  const t=document.querySelector('.sb-foot .sb-foot-row:nth-child(2)');
+  if(t&&!document.getElementById('anios-btn')){const b=document.createElement('button');b.className='sb-fb';b.id='anios-btn';b.textContent='Años';b.onclick=CDAnios.open;t.appendChild(b);}
+});
+if(document.readyState!=='loading')document.dispatchEvent(new Event('DOMContentLoaded'));
+setInterval(()=>{if(window.state)title();},3000);
+})();
