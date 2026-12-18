@@ -192,4 +192,16 @@ window.CDClase={open,close,go,jump,phase:setPhase,res:id=>{C.res=id;renderStage(
  rail:()=>{C.rail=!C.rail;renderRail();renderBot();},full:()=>{const el=$('clase');if(document.fullscreenElement)document.exitFullscreen?.();else el.requestFullscreen?.().catch(()=>{});},
  done:gid=>{setDone(C.l.id,gid,!isDone(C.l,gid));C.l=C.g.lessons[C.l.id];C.list=lessonsOf(C.g);renderStage();renderRail();}};
 window.openProjectLesson=open;
+/* Duplicar clase: copia justo debajo (mismo tema en varias sesiones: Kodable por habilidades, robótica…). Corre los números siguientes. */
+window.dupLesson=function(id){const g=curGrade();const l=g?.lessons?.[id];if(!l)return;
+ const m=/^(.*?)\s*\((\d+)\)\s*$/.exec(l.title||'');const base=m?m[1]:(l.title||'Clase');let mx=1;lessonsOf(g).forEach(x=>{const q=/^(.*?)\s*\((\d+)\)\s*$/.exec(x.title||'');if(x.title===base)mx=Math.max(mx,1);else if(q&&q[1]===base)mx=Math.max(mx,+q[2]);});const title=`${base} (${mx+1})`;
+ lessonsOf(g).forEach(x=>{if((x.n||0)>(l.n||0))x.n=(x.n||0)+1;});
+ const c=newLesson(g,{n:(l.n||0)+1,period:l.period,title,desc:l.desc,objective:l.objective,theme:l.theme,standard:l.standard,
+  links:JSON.parse(JSON.stringify(l.links||[])),canvaUrl:l.canvaUrl||'',planUrl:l.planUrl||'',done:{},visible:false});
+ if(l.ib)c.ib=JSON.parse(JSON.stringify(l.ib));
+ renumber(g);saveState();
+ if(gradeViewOn())renderGradePlan();else if(grpViewOn())renderGroupView();renderSidebar();
+ showToast('Clase duplicada justo debajo ✓ (edita el título y el objetivo si cambian)');
+ setTimeout(()=>{const el=document.querySelector(`.pl-ce[data-id="${c.id}"][data-f="title"]`);if(el){el.scrollIntoView({block:'center'});}},40);};
+
 })();
