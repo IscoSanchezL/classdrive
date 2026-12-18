@@ -1781,6 +1781,7 @@ table.cdp-mx{border-collapse:collapse;width:100%;min-width:860px;font-size:12.5p
         <div class="tb-right">
           <div class="lang-slot"></div>
           <button class="focus-btn" id="focus-btn" onclick="toggleFocusMode()" title="Modo enfoque (F)">⊡</button>
+          <button class="focus-btn" id="anotar-btn" onclick="toggleAnotar()" title="Anotar: congela la pantalla y dibuja encima (Alt+D)" aria-label="Anotar">✏️</button>
           <button class="focus-btn" id="laser-btn" onclick="toggleLaser()" title="Puntero láser (L) — señala en pantalla al presentar" aria-label="Puntero láser"><i class="i i-target"></i></button>
           <button class="theme-tog" id="theme-btn" onclick="toggleTheme()" title="Cambiar tema" aria-label="Cambiar tema"><i class="i i-moon"></i></button>
           <button class="tb-btn" onclick="openGlobalSearch()" title="Buscar (Ctrl+K)" style="gap:6px"><i class="i i-search"></i> <span style="font-size:10px;color:var(--tm)">Ctrl+K</span></button>
@@ -1952,6 +1953,7 @@ table.cdp-mx{border-collapse:collapse;width:100%;min-width:860px;font-size:12.5p
 
 <!-- ADAPTADOR FIRESTORE (misma forma de llamada que Supabase) -->
 <script src="cdb.js"></script>
+<script src="anotar.js"></script>
 
 <!-- FIREBASE AUTH -->
 <script type="module">
