@@ -5,6 +5,7 @@
 const SEED={"1": [{"theme": "Quiénes somos", "per": "P1", "central": "El equilibrio físico y la identidad personal contribuyen al bienestar de los seres humanos.", "focus": "Identidad como individuos y como colectivo: salud y bienestar, relaciones y sentido de pertenencia, aprendizaje y crecimiento.", "lines": "Sistemas del cuerpo y su funcionamiento · Interacción entre los sistemas del cuerpo y sus cuidados · Características internas y externas"}, {"theme": "Cómo nos expresamos", "per": "P2", "central": "Las celebraciones expresan las creencias y los valores de las culturas.", "focus": "Diversidad de voces y expresiones: inspiración, imaginación y creatividad; prácticas de comunicación; intenciones, interpretaciones y respuestas.", "lines": "Cómo y por qué celebra la gente · Similitudes y diferencias entre las celebraciones · Conexión entre creencias, valores y celebraciones"}, {"theme": "Dónde nos encontramos en el tiempo y el espacio", "per": "P3", "central": null, "focus": "Orientación en el espacio y el tiempo: historias personales, hogares y viajes, exploraciones, descubrimientos y cambios a través del tiempo.", "lines": ""}, {"theme": "Compartir el planeta", "per": "P3", "central": null, "focus": "Derechos y responsabilidades al compartir recursos finitos con otras personas y seres vivos; cuidado del entorno.", "lines": ""}, {"theme": "Cómo nos organizamos", "per": "P4", "central": null, "focus": "Sistemas y comunidades creados por los seres humanos: organizaciones, roles, normas y toma de decisiones.", "lines": ""}, {"theme": "Cómo funciona el mundo", "per": "P4", "central": null, "focus": "El mundo natural y sus leyes; cómo los seres humanos usan los principios científicos; impacto de la ciencia y la tecnología.", "lines": ""}], "2": [{"theme": "Quiénes somos", "per": "P1 · 1.ª mitad", "central": null, "focus": "Identidad como individuos y como colectivo: salud y bienestar, relaciones y sentido de pertenencia, aprendizaje y crecimiento.", "lines": ""}, {"theme": "Compartir el planeta", "per": "P1 · 2.ª mitad – P2 · 1.ª mitad", "central": null, "focus": "Derechos y responsabilidades al compartir recursos finitos con otras personas y seres vivos; cuidado del entorno.", "lines": ""}, {"theme": "Cómo nos organizamos", "per": "P2 · 2.ª mitad", "central": null, "focus": "Sistemas y comunidades creados por los seres humanos: organizaciones, roles, normas y toma de decisiones.", "lines": ""}, {"theme": "Cómo funciona el mundo", "per": "P3 · 1.ª mitad", "central": null, "focus": "El mundo natural y sus leyes; cómo los seres humanos usan los principios científicos; impacto de la ciencia y la tecnología.", "lines": ""}, {"theme": "Cómo nos expresamos", "per": "P3 · 2.ª mitad – P4 · 1.ª mitad", "central": null, "focus": "Diversidad de voces y expresiones: inspiración, imaginación y creatividad; prácticas de comunicación; intenciones, interpretaciones y respuestas.", "lines": ""}, {"theme": "Dónde nos encontramos en el tiempo y el espacio", "per": "P4", "central": null, "focus": "Orientación en el espacio y el tiempo: historias personales, hogares y viajes, exploraciones, descubrimientos y cambios a través del tiempo.", "lines": ""}], "3": [{"theme": "Quiénes somos", "per": "P1", "central": null, "focus": "Identidad como individuos y como colectivo: salud y bienestar, relaciones y sentido de pertenencia, aprendizaje y crecimiento.", "lines": ""}, {"theme": "Dónde nos encontramos en el tiempo y el espacio", "per": "P2", "central": null, "focus": "Orientación en el espacio y el tiempo: historias personales, hogares y viajes, exploraciones, descubrimientos y cambios a través del tiempo.", "lines": ""}, {"theme": "Cómo nos expresamos", "per": "P2", "central": null, "focus": "Diversidad de voces y expresiones: inspiración, imaginación y creatividad; prácticas de comunicación; intenciones, interpretaciones y respuestas.", "lines": ""}, {"theme": "Compartir el planeta", "per": "P3", "central": null, "focus": "Derechos y responsabilidades al compartir recursos finitos con otras personas y seres vivos; cuidado del entorno.", "lines": ""}, {"theme": "Cómo funciona el mundo", "per": "P4", "central": null, "focus": "El mundo natural y sus leyes; cómo los seres humanos usan los principios científicos; impacto de la ciencia y la tecnología.", "lines": ""}, {"theme": "Cómo nos organizamos", "per": "P4", "central": null, "focus": "Sistemas y comunidades creados por los seres humanos: organizaciones, roles, normas y toma de decisiones.", "lines": ""}], "4": [{"theme": "Cómo nos organizamos", "per": "P1", "central": null, "focus": "Sistemas y comunidades creados por los seres humanos: organizaciones, roles, normas y toma de decisiones.", "lines": ""}, {"theme": "Quiénes somos", "per": "P2", "central": null, "focus": "Identidad como individuos y como colectivo: salud y bienestar, relaciones y sentido de pertenencia, aprendizaje y crecimiento.", "lines": ""}, {"theme": "Cómo nos expresamos", "per": "P2", "central": null, "focus": "Diversidad de voces y expresiones: inspiración, imaginación y creatividad; prácticas de comunicación; intenciones, interpretaciones y respuestas.", "lines": ""}, {"theme": "Cómo funciona el mundo", "per": "P3", "central": null, "focus": "El mundo natural y sus leyes; cómo los seres humanos usan los principios científicos; impacto de la ciencia y la tecnología.", "lines": ""}, {"theme": "Dónde nos encontramos en el tiempo y el espacio", "per": "P4", "central": null, "focus": "Orientación en el espacio y el tiempo: historias personales, hogares y viajes, exploraciones, descubrimientos y cambios a través del tiempo.", "lines": ""}, {"theme": "Compartir el planeta", "per": "P4", "central": null, "focus": "Derechos y responsabilidades al compartir recursos finitos con otras personas y seres vivos; cuidado del entorno.", "lines": ""}], "5": [{"theme": "Quiénes somos", "per": "P1", "central": null, "focus": "Identidad como individuos y como colectivo: salud y bienestar, relaciones y sentido de pertenencia, aprendizaje y crecimiento.", "lines": ""}, {"theme": "Cómo nos expresamos", "per": "P1", "central": null, "focus": "Diversidad de voces y expresiones: inspiración, imaginación y creatividad; prácticas de comunicación; intenciones, interpretaciones y respuestas.", "lines": ""}, {"theme": "Dónde nos encontramos en el tiempo y el espacio", "per": "P2 – P3 · 1.ª mitad", "central": null, "focus": "Orientación en el espacio y el tiempo: historias personales, hogares y viajes, exploraciones, descubrimientos y cambios a través del tiempo.", "lines": ""}, {"theme": "Cómo funciona el mundo", "per": "P2 · 2.ª mitad – P3 · 1.ª mitad", "central": null, "focus": "El mundo natural y sus leyes; cómo los seres humanos usan los principios científicos; impacto de la ciencia y la tecnología.", "lines": ""}, {"theme": "Cómo nos organizamos", "per": "P3 · 2.ª mitad – P4", "central": null, "focus": "Sistemas y comunidades creados por los seres humanos: organizaciones, roles, normas y toma de decisiones.", "lines": ""}, {"theme": "Compartir el planeta", "per": "P4", "central": null, "focus": "Derechos y responsabilidades al compartir recursos finitos con otras personas y seres vivos; cuidado del entorno.", "lines": ""}], "6": [{"theme": "Dónde nos encontramos en el tiempo y el espacio", "per": "P1", "central": null, "focus": "Orientación en el espacio y el tiempo: historias personales, hogares y viajes, exploraciones, descubrimientos y cambios a través del tiempo.", "lines": ""}, {"theme": "Cómo funciona el mundo", "per": "P1 · 2.ª mitad – P2 · 1.ª mitad", "central": null, "focus": "El mundo natural y sus leyes; cómo los seres humanos usan los principios científicos; impacto de la ciencia y la tecnología.", "lines": ""}, {"theme": "Compartir el planeta", "per": "P2", "central": null, "focus": "Derechos y responsabilidades al compartir recursos finitos con otras personas y seres vivos; cuidado del entorno.", "lines": ""}, {"theme": "Cómo nos expresamos", "per": "P3 · 2.ª mitad", "central": null, "focus": "Diversidad de voces y expresiones: inspiración, imaginación y creatividad; prácticas de comunicación; intenciones, interpretaciones y respuestas.", "lines": ""}, {"theme": "Quiénes somos", "per": "P4 · 1.ª mitad", "central": null, "focus": "Identidad como individuos y como colectivo: salud y bienestar, relaciones y sentido de pertenencia, aprendizaje y crecimiento.", "lines": ""}, {"theme": "Cómo nos organizamos", "per": "P4", "central": null, "focus": "Sistemas y comunidades creados por los seres humanos: organizaciones, roles, normas y toma de decisiones.", "lines": ""}]};
 const KEYC=['Forma','Función','Causalidad','Cambio','Conexión','Perspectiva','Responsabilidad','Reflexión'];
 const ATL=['Pensamiento','Comunicación','Social','Autogestión','Investigación'];
+const OLD=window.openProjectLesson;
 const C={g:null,l:null,list:[],i:0,phase:0,res:null,grp:null,ibOpen:false,rail:true,t:null,ti:0};
 const $=id=>document.getElementById(id);
 const E=s=>escH(s==null?'':s);
@@ -39,91 +40,83 @@ function parts(d){d=String(d||'');const m=n=>{const r=new RegExp(n+':\\s*([\\s\\
  const i=m('INICIO'),v=m('DESARROLLO'),c=m('CIERRE');return(i||v||c)?{ini:i,des:v,cie:c}:{ini:'',des:d,cie:''};}
 function chips(s,cls){return String(s||'').split(/\s*[·\n;]\s*|\s*,\s*(?=[A-ZÁÉÍÓÚ])/).map(x=>x.trim()).filter(Boolean).map(x=>`<span class="cl-chip ${cls||''}">${E(x)}</span>`).join('');}
 function css(){if($('clase-css'))return;const s=document.createElement('style');s.id='clase-css';s.textContent=`
-#clase{position:fixed;inset:0;z-index:9600;display:none;flex-direction:column;color:var(--tp);font-family:var(--font-b,'Instrument Sans',sans-serif);overflow:hidden;--gc:#35b8d8;
- background:radial-gradient(60% 55% at 12% 8%,rgba(53,184,216,.42),transparent 65%),radial-gradient(55% 50% at 92% 18%,rgba(99,102,241,.34),transparent 62%),radial-gradient(60% 55% at 78% 100%,rgba(45,212,191,.26),transparent 65%),
- radial-gradient(45% 40% at 50% -5%,color-mix(in srgb,var(--gc) 30%,transparent),transparent 70%),
- linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px) 0 0/44px 44px,linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px) 0 0/44px 44px,linear-gradient(160deg,#0a111b,#0d1827 55%,#0a1420)}
-body.light #clase{background:radial-gradient(60% 55% at 10% 6%,rgba(53,184,216,.34),transparent 62%),radial-gradient(55% 50% at 94% 14%,rgba(129,140,248,.26),transparent 60%),radial-gradient(60% 55% at 80% 100%,rgba(45,212,191,.24),transparent 62%),
- radial-gradient(45% 40% at 50% -5%,color-mix(in srgb,var(--gc) 26%,transparent),transparent 70%),
- linear-gradient(rgba(12,40,70,.035) 1px,transparent 1px) 0 0/44px 44px,linear-gradient(90deg,rgba(12,40,70,.035) 1px,transparent 1px) 0 0/44px 44px,linear-gradient(160deg,#eaf3f8,#e3eef6)}
+/* Estilo sobrio de Class Drive: superficies lisas, bordes finos, acento azul y el color del grado como barra */
+#clase{position:fixed;inset:0;z-index:9600;display:none;flex-direction:column;color:var(--tp);font-family:var(--font-b,'Instrument Sans',sans-serif);overflow:hidden;--gc:#1C84DB;background:#0e1218}
+body.light #clase{background:#f4f6f9}
 #clase.show{display:flex}
-#clase .cl-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none}
-#clase .cl-bg i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.28;animation:clfloat 24s ease-in-out infinite}
-#clase .cl-bg i:nth-child(1){width:34vw;height:34vw;left:-8vw;top:-10vw;background:var(--gc)}
-#clase .cl-bg i:nth-child(2){width:30vw;height:30vw;right:-6vw;bottom:-10vw;background:#5eead4;animation-delay:-9s;opacity:.22}
-#clase .cl-bg i:nth-child(3){width:22vw;height:22vw;left:42vw;top:34vh;background:#818cf8;animation-delay:-16s;opacity:.16}
-@keyframes clfloat{50%{transform:translate(5vw,4vh) scale(1.1)}}
-#clase>img.cl-wm{position:absolute!important;left:34px;bottom:96px;height:30px;opacity:.5;pointer-events:none}
+#clase .cl-bg{display:none}
+#clase>img.cl-wm{position:absolute!important;left:34px;bottom:96px;height:28px;opacity:.35;pointer-events:none}
 #clase>*:not(.cl-bg){position:relative;z-index:1}#clase>.cl-top{z-index:20}
-.cl-glass{background:var(--s1);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border:1px solid var(--br);box-shadow:var(--glass-hi),var(--sh-md)}
-.cl-top{display:flex;align-items:flex-start;gap:14px;padding:14px 20px 0}
-.cl-brand{display:flex;align-items:center;gap:12px;min-width:0;flex:1}
-.cl-pill{color:#fff;padding:7px 14px;border-radius:999px;font:800 13px var(--font-b);white-space:nowrap;background:linear-gradient(155deg,color-mix(in srgb,var(--gc) 80%,transparent),color-mix(in srgb,var(--gc) 62%,#000 8%));border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(14px) saturate(1.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 22px -8px var(--gc)}
+.cl-glass{background:var(--s2);border:1px solid var(--br)}
+.cl-top{display:flex;align-items:stretch;gap:14px;padding:14px 20px 0}
+.cl-brand{display:flex;align-items:center;gap:12px;min-width:0;flex:1;padding:10px 16px;border-radius:12px;background:linear-gradient(135deg,color-mix(in srgb,var(--gc) 20%,var(--s2)),color-mix(in srgb,var(--gc) 6%,var(--s2)) 80%);border-top:2px solid color-mix(in srgb,var(--gc) 80%,transparent);border-bottom:2px solid color-mix(in srgb,var(--gc) 80%,transparent);border-left:1px solid var(--br);border-right:1px solid var(--br)}
+.cl-pill{color:#fff;padding:6px 12px;border-radius:6px;font:800 13px var(--font-b);white-space:nowrap;background:var(--gc)}
 .cl-t{min-width:0}.cl-t small{display:block;font-size:12px;color:var(--ts)}.cl-t b{display:block;font:900 20px var(--font-d,sans-serif);letter-spacing:-.4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cl-obj{position:relative;flex:none;max-width:min(440px,44vw)}
-.cl-obj-btn{width:100%;text-align:left;display:flex;gap:9px;align-items:center;padding:10px 14px;border-radius:var(--r3,16px);color:var(--tp);cursor:pointer;font:600 13px var(--font-b);transition:.2s;background:var(--s1);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border:1px solid var(--brh);box-shadow:var(--glass-hi),var(--sh-sm)}
-.cl-obj-btn:hover{border-color:var(--bra);box-shadow:var(--glass-hi),var(--sh-ac)}
-.cl-obj-btn>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}.cl-obj-btn .i{color:var(--ac)}
-.cl-obj-btn em{font-style:normal;opacity:.6;transition:.2s;display:flex}.cl-obj.open .cl-obj-btn em{transform:rotate(180deg)}
-.cl-card{position:absolute;right:0;top:calc(100% + 8px);width:min(470px,92vw);max-height:calc(100vh - 160px);overflow:auto;padding:16px 18px;border-radius:var(--r4,22px);display:none;z-index:5;background:rgba(16,26,40,.95);backdrop-filter:blur(26px) saturate(1.6);-webkit-backdrop-filter:blur(26px) saturate(1.6);border:1px solid var(--brh);box-shadow:var(--glass-hi),var(--sh-lg)}
-body.light .cl-card{background:rgba(255,255,255,.9)}
-.cl-obj.open .cl-card{display:block;animation:clin .22s ease}
-@keyframes clin{from{opacity:0;transform:translateY(-6px)}}@keyframes clin2{from{opacity:.25;transform:translateY(6px)}}
+.cl-obj{position:relative;flex:none;width:min(440px,44vw);display:flex}
+.cl-obj-btn{width:100%;text-align:left;display:flex;gap:9px;align-items:center;padding:10px 14px;border-radius:12px;color:var(--tp);cursor:pointer;font:600 13px var(--font-b);background:var(--s2);border:1px solid var(--br);transition:border-color .15s,background .15s}
+.cl-obj-btn:hover{background:var(--s3);border-color:var(--brh)}
+.cl-obj-btn>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}.cl-obj-btn .i{color:var(--acl)}
+.cl-obj-btn em{font-style:normal;opacity:.6;display:flex}.cl-obj.open .cl-obj-btn em{transform:rotate(180deg)}
+.cl-card{position:absolute;right:0;top:calc(100% + 8px);width:min(470px,92vw);max-height:calc(100vh - 160px);overflow:auto;padding:16px 18px;border-radius:12px;display:none;z-index:5;background:#121821;border:1px solid var(--brh);box-shadow:0 12px 32px rgba(0,0,0,.45)}
+body.light .cl-card{background:#fff;box-shadow:0 12px 32px rgba(15,35,54,.18)}
+.cl-obj.open .cl-card{display:block}
 .cl-k{font:800 10px var(--font-b);letter-spacing:1.2px;text-transform:uppercase;color:var(--tm);margin:12px 0 5px}.cl-k:first-child{margin-top:0}
 .cl-v{font-size:14px;line-height:1.45;color:var(--ts)}.cl-v.big{font:700 17px var(--font-d,sans-serif);color:var(--tp)}
-.cl-chip{display:inline-flex;align-items:center;gap:5px;margin:0 5px 5px 0;padding:4px 11px;border-radius:999px;background:var(--s2);border:1px solid var(--br);font-size:12px;color:var(--tp)}
-.cl-chip.a{background:var(--acd);border-color:var(--bra);color:var(--acl)}body.light .cl-chip.a{color:var(--ac)}
-.cl-add{font-size:12px;color:var(--tm);cursor:pointer;display:inline-flex;gap:5px;align-items:center}.cl-add:hover{color:var(--ac)}
+.cl-chip{display:inline-flex;align-items:center;gap:5px;margin:0 5px 5px 0;padding:4px 10px;border-radius:6px;background:var(--s3);border:1px solid var(--br);font-size:12px;color:var(--tp)}
+.cl-chip.a{background:color-mix(in srgb,var(--gc) 16%,transparent);border-color:color-mix(in srgb,var(--gc) 50%,transparent)}
+.cl-add{font-size:12px;color:var(--tm);cursor:pointer;display:inline-flex;gap:5px;align-items:center}.cl-add:hover{color:var(--acl)}
 .cl-body{flex:1;min-height:0;display:flex;gap:14px;padding:12px 20px}
-.cl-rail{width:232px;flex:none;display:flex;flex-direction:column;border-radius:var(--r4,22px);overflow:hidden}
+.cl-rail{width:232px;flex:none;display:flex;flex-direction:column;border-radius:12px;overflow:hidden}
 .cl-rail.off{display:none}
 .cl-rail h4{margin:0;padding:13px 15px 8px;font:800 11px var(--font-b);letter-spacing:1.1px;text-transform:uppercase;color:var(--tm)}
 .cl-path{overflow:auto;padding:0 8px 10px}
-.cl-step{display:flex;gap:9px;align-items:center;width:100%;text-align:left;padding:8px 9px;border-radius:12px;border:0;background:transparent;color:var(--ts);font:600 12px var(--font-b);cursor:pointer;transition:.15s}
-.cl-step:hover{background:var(--s3);color:var(--tp);transform:translateX(2px)}
-.cl-step.cur{background:linear-gradient(90deg,var(--acd),transparent 95%);color:var(--tp);box-shadow:inset 0 0 0 1px var(--bra)}
+.cl-step{display:flex;gap:9px;align-items:center;width:100%;text-align:left;padding:8px 9px;border-radius:8px;border:0;border-left:3px solid transparent;background:transparent;color:var(--ts);font:600 12px var(--font-b);cursor:pointer}
+.cl-step:hover{background:var(--s3);color:var(--tp)}
+.cl-step.cur{background:color-mix(in srgb,var(--gc) 14%,var(--s2));border-left-color:var(--gc);color:var(--tp)}
 .cl-step i{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font:800 10px var(--font-b);font-style:normal;background:var(--s4);color:var(--tp)}
 .cl-step.ok i{background:var(--gr);color:#06231a}.cl-step span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cl-stagewrap{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
 .cl-tabs{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.cl-tabs:empty{display:none}
-.cl-tabs button{display:inline-flex;gap:6px;align-items:center;padding:6px 13px;border-radius:999px;border:1px solid var(--brh);background:var(--s1);backdrop-filter:blur(12px);color:var(--ts);font:700 12px var(--font-b);cursor:pointer}
-.cl-tabs button.on{background:linear-gradient(135deg,var(--ac),var(--acl));color:var(--ti);border-color:transparent;box-shadow:var(--sh-ac)}
-.cl-tabs a{margin-left:auto;color:var(--ts);font-size:12px;display:inline-flex;gap:5px;align-items:center;text-decoration:none}.cl-tabs a:hover{color:var(--ac)}
-.cl-stage{flex:1;min-height:0;border-radius:var(--r4,22px);overflow:hidden;position:relative;background:var(--s2);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border:1px solid var(--brh);box-shadow:var(--glass-hi),0 0 0 1px var(--br),0 0 70px -10px color-mix(in srgb,var(--gc) 45%,transparent),var(--sh-lg)}
+.cl-tabs button,.cl-tabs a.b{display:inline-flex;gap:6px;align-items:center;padding:6px 12px;border-radius:8px;border:1px solid var(--br);background:var(--s2);color:var(--ts);font:700 12px var(--font-b);cursor:pointer;text-decoration:none}
+.cl-tabs button:hover,.cl-tabs a.b:hover{background:var(--s3);color:var(--tp)}
+.cl-tabs button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.cl-tabs .sp{flex:1}
+.cl-stage{flex:1;min-height:0;border-radius:12px;overflow:hidden;position:relative;background:var(--s2);border:1px solid var(--br);border-top:2px solid color-mix(in srgb,var(--gc) 80%,transparent);border-bottom:2px solid color-mix(in srgb,var(--gc) 80%,transparent)}
 .cl-stage iframe{width:100%;height:100%;border:0;display:block;background:#fff}
 .cl-stage>img{width:100%;height:100%;object-fit:contain}
-.cl-pane{position:absolute;inset:0;overflow:auto;padding:clamp(18px,3vw,44px);display:flex;flex-direction:column;gap:14px;background:linear-gradient(160deg,var(--s1),transparent 80%);animation:clin2 .35s ease}
-.cl-pane>:first-child{margin-top:auto}.cl-pane>:last-child{margin-bottom:auto}.cl-eyebrow{display:flex;gap:8px;flex-wrap:wrap}
+.cl-pane{position:absolute;inset:0;overflow:auto;padding:clamp(18px,3vw,44px);display:flex;flex-direction:column;gap:14px}
+.cl-pane>:first-child{margin-top:auto}.cl-pane>:last-child{margin-bottom:auto}
+.cl-eyebrow{display:flex;gap:8px;flex-wrap:wrap}
 .cl-h1{font:900 clamp(28px,3.8vw,54px) var(--font-d,sans-serif);letter-spacing:-1.6px;line-height:1.02;margin:0;color:var(--tp)}
 .cl-goal{font-size:12px;letter-spacing:1.4px;text-transform:uppercase;font-weight:800;color:var(--tm)}
-.cl-goal-t{font:700 clamp(18px,2.2vw,30px) var(--font-d,sans-serif);line-height:1.2;border-left:5px solid var(--gc);padding-left:16px;color:var(--tp)}
+.cl-goal-t{font:700 clamp(18px,2.2vw,30px) var(--font-d,sans-serif);line-height:1.2;border-left:4px solid var(--gc);padding-left:16px;color:var(--tp)}
 .cl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
-.cl-tile{padding:11px 14px;border-radius:var(--r3,16px);background:var(--s1);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border:1px solid var(--br);box-shadow:var(--glass-hi),var(--sh-sm)}
-.cl-go{flex:none;align-self:flex-start;display:inline-flex;gap:9px;align-items:center;padding:14px 28px;border-radius:var(--r3,16px);border:0;background:linear-gradient(135deg,var(--ac),var(--acl));color:var(--ti);font:800 17px var(--font-b);cursor:pointer;box-shadow:var(--sh-ac);transition:.15s;text-decoration:none}.cl-go:hover{transform:translateY(-2px);filter:brightness(1.07)}
-.cl-q{display:flex;gap:12px;align-items:center;font:700 clamp(16px,1.7vw,22px) var(--font-d,sans-serif);padding:14px 18px;border-radius:var(--r3,16px);background:var(--s1);backdrop-filter:var(--glass-blur);border:1px solid var(--br);box-shadow:var(--glass-hi),var(--sh-sm);color:var(--tp)}.cl-q .i{color:var(--am);font-size:1.3em}
-.cl-faces{display:flex;gap:10px}.cl-faces button{font-size:34px;line-height:1;padding:10px 14px;border-radius:var(--r3,16px);border:1px solid var(--br);background:var(--s1);color:var(--ts);cursor:pointer;transition:.15s}
-.cl-faces button:hover{color:var(--ac);transform:translateY(-2px)}.cl-faces button.on{border-color:var(--bra);background:var(--acd);color:var(--ac);box-shadow:var(--sh-ac)}
-.cl-secs{display:flex;gap:8px;flex-wrap:wrap}.cl-secs button{display:inline-flex;gap:7px;align-items:center;padding:10px 18px;border-radius:var(--r2,12px);border:1px solid var(--brh);background:var(--s2);color:var(--tp);font:800 15px var(--font-b);cursor:pointer;backdrop-filter:blur(8px)}
-.cl-secs button:hover{border-color:var(--bra)}.cl-secs button.ok{background:var(--grd);border-color:var(--gr);color:var(--gr)}
+.cl-tile{padding:11px 14px;border-radius:10px;background:var(--s3);border:1px solid var(--br)}
+.cl-go{flex:none;align-self:flex-start;display:inline-flex;gap:9px;align-items:center;padding:13px 26px;border-radius:10px;border:0;background:var(--ac);color:#fff;font:800 16px var(--font-b);cursor:pointer;text-decoration:none}.cl-go:hover{background:var(--acl)}
+.cl-q{display:flex;gap:12px;align-items:center;font:700 clamp(16px,1.7vw,22px) var(--font-d,sans-serif);padding:13px 16px;border-radius:10px;background:var(--s3);border:1px solid var(--br);border-left:4px solid var(--am);color:var(--tp)}.cl-q .i{color:var(--am);font-size:1.3em}
+.cl-faces{display:flex;gap:10px}.cl-faces button{font-size:32px;line-height:1;padding:10px 14px;border-radius:10px;border:1px solid var(--br);background:var(--s3);color:var(--ts);cursor:pointer}
+.cl-faces button:hover{color:var(--tp);border-color:var(--brh)}.cl-faces button.on{border-color:var(--gc);background:color-mix(in srgb,var(--gc) 16%,transparent);color:var(--tp)}
+.cl-secs{display:flex;gap:8px;flex-wrap:wrap}.cl-secs button{display:inline-flex;gap:7px;align-items:center;padding:10px 18px;border-radius:8px;border:1px solid var(--br);background:var(--s3);color:var(--tp);font:800 15px var(--font-b);cursor:pointer}
+.cl-secs button:hover{border-color:var(--brh)}.cl-secs button.ok{background:var(--grd);border-color:var(--gr);color:var(--gr)}
 .cl-bot{display:flex;align-items:center;gap:8px;padding:0 20px 14px;flex-wrap:wrap}
-.cl-ph{display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--s1);backdrop-filter:var(--glass-blur);border:1px solid var(--brh);box-shadow:var(--glass-hi)}
-.cl-ph button{padding:8px 16px;border-radius:999px;border:0;background:transparent;color:var(--ts);font:800 13px var(--font-b);cursor:pointer}.cl-ph button.on{background:linear-gradient(135deg,var(--ac),var(--acl));color:var(--ti);box-shadow:var(--sh-ac)}
-.cl-b{display:inline-flex;gap:6px;align-items:center;padding:9px 13px;border-radius:var(--r2,12px);border:1px solid var(--brh);background:var(--s2);backdrop-filter:blur(8px);box-shadow:var(--glass-hi);color:var(--tp);font:700 12px var(--font-b);cursor:pointer}
-.cl-b:hover{background:var(--s3);border-color:var(--bra)}.cl-b:disabled{opacity:.35;cursor:default}
-.cl-b.on{background:linear-gradient(135deg,var(--ac),var(--acl));border-color:transparent;color:var(--ti);box-shadow:var(--sh-ac)}
-.cl-sp{flex:1}.cl-time{min-width:78px;text-align:center;font:900 22px var(--font-d,sans-serif);font-variant-numeric:tabular-nums}.cl-time.low{color:var(--am)}.cl-time.end{color:var(--rd);animation:clblink .8s infinite}@keyframes clblink{50%{opacity:.3}}
-.cl-ibm{position:absolute;inset:0;z-index:10;background:rgba(5,10,18,.55);backdrop-filter:blur(10px) saturate(1.2);display:flex;align-items:center;justify-content:center;padding:16px}
-body.light .cl-ibm{background:rgba(220,235,245,.55)}
-.cl-ibc{width:min(720px,100%);max-height:92vh;overflow:auto;padding:22px;border-radius:24px;background:rgba(16,26,40,.88);backdrop-filter:blur(26px) saturate(1.6);border:1px solid var(--brh);box-shadow:var(--glass-hi),var(--sh-lg);color:var(--tp)}
-body.light .cl-ibc{background:rgba(255,255,255,.9)}
+.cl-ph{display:flex;gap:3px;padding:3px;border-radius:10px;background:var(--s2);border:1px solid var(--br)}
+.cl-ph button{padding:7px 16px;border-radius:8px;border:0;background:transparent;color:var(--ts);font:800 13px var(--font-b);cursor:pointer}.cl-ph button:hover{color:var(--tp)}.cl-ph button.on{background:var(--ac);color:#fff}
+.cl-b{display:inline-flex;gap:6px;align-items:center;padding:9px 13px;border-radius:8px;border:1px solid var(--br);background:var(--s2);color:var(--tp);font:700 12px var(--font-b);cursor:pointer}
+.cl-b:hover{background:var(--s3);border-color:var(--brh)}.cl-b:disabled{opacity:.35;cursor:default}
+.cl-b.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.cl-sp{flex:1}.cl-time{min-width:78px;text-align:center;font:900 22px var(--font-d,sans-serif);font-variant-numeric:tabular-nums}.cl-time.low{color:var(--am)}.cl-time.end{color:var(--rd)}
+.cl-ibm{position:absolute;inset:0;z-index:10;background:rgba(5,10,18,.6);display:flex;align-items:center;justify-content:center;padding:16px}
+body.light .cl-ibm{background:rgba(220,235,245,.7)}
+.cl-ibc{width:min(720px,100%);max-height:92vh;overflow:auto;padding:22px;border-radius:12px;background:#121821;border:1px solid var(--brh);box-shadow:0 12px 32px rgba(0,0,0,.45);color:var(--tp)}
+body.light .cl-ibc{background:#fff}
 .cl-ibc h3{margin:0 0 4px;font:900 22px var(--font-d,sans-serif)}.cl-ibc p{margin:0 0 14px;font-size:13px;color:var(--ts)}
 .cl-ibc label{display:block;font:800 11px var(--font-b);letter-spacing:.8px;text-transform:uppercase;color:var(--tm);margin:12px 0 4px}
-.cl-ibc input,.cl-ibc textarea,.cl-ibc select{width:100%;box-sizing:border-box;padding:9px 11px;border-radius:12px;border:1px solid var(--br);background:var(--s2);color:var(--tp);font:14px var(--font-b)}
-.cl-ibc input:focus,.cl-ibc textarea:focus,.cl-ibc select:focus{border-color:var(--ac);box-shadow:0 0 0 3px var(--acd);outline:none}
+.cl-ibc input,.cl-ibc textarea,.cl-ibc select{width:100%;box-sizing:border-box;padding:9px 11px;border-radius:8px;border:1px solid var(--br);background:var(--s2);color:var(--tp);font:14px var(--font-b)}
+.cl-ibc input:focus,.cl-ibc textarea:focus,.cl-ibc select:focus{border-color:var(--ac);outline:none}
 .cl-ibc textarea{min-height:58px;resize:vertical}.cl-ibc option{color:#000}
 .cl-ibc .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cl-ibc .acts{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}
 .cl-ibc hr{border:0;border-top:1px solid var(--br);margin:16px 0 0}
-@media (max-width:1000px){.cl-rail{display:none}.cl-obj{max-width:50vw}}`;document.head.appendChild(s);}
+@media (max-width:1000px){.cl-rail{display:none}.cl-obj{width:50vw}}`;document.head.appendChild(s);}
 function build(){if($('clase'))return;css();const d=document.createElement('div');d.id='clase';d.setAttribute('role','dialog');d.setAttribute('aria-label','Clase');
  d.innerHTML=`<div class="cl-bg"><i></i><i></i><i></i></div><img class="cl-wm" id="cl-wm" src="assets/logo-classdrive-dark.svg" alt="">
  <div class="cl-top"><div class="cl-brand" id="cl-brand"></div><div class="cl-obj" id="cl-obj"></div></div>
@@ -143,7 +136,7 @@ function close(){const d=$('clase');if(!d)return;d.classList.remove('show');stop
 function jump(id){const j=C.list.findIndex(x=>x.id===id);if(j<0)return;C.i=j;C.l=C.list[j];C.phase=0;C.res=null;render();}
 function go(dir){const j=C.i+dir;if(j<0||j>=C.list.length)return;C.i=j;C.l=C.list[j];C.phase=0;C.res=null;render();}
 function setPhase(p){C.phase=p;C.res=null;render();}
-function render(){const l=C.l,g=C.g;if(!l)return;const t=themeOf(l),el=$('clase');el.style.setProperty('--gc',t.c);wm();
+function render(){const l=C.l,g=C.g;if(!l)return;const t=themeOf(l),el=$('clase');el.style.setProperty('--gc',gTheme(g).c);wm();
  const gname=C.grp&&g.groups[C.grp]?g.groups[C.grp].name:gTheme(g).n;
  $('cl-brand').innerHTML=`<span class="cl-pill">${E(gname)}</span><div class="cl-t"><small>${E([l.period,t.k].filter(Boolean).join(' · '))}</small><b>${l.n?'Clase '+l.n+' · ':''}${E(l.title||'Sin tema')}</b></div>`;
  renderObj();renderRail();renderStage();renderBot();}
@@ -187,7 +180,8 @@ function renderStage(){const l=C.l,g=C.g,t=themeOf(l),u=unitIB(g,t.k),L=lessonIB
    ${C.i<C.list.length-1?`<button class="cl-go" onclick="CDClase.go(1)">Siguiente clase ${I('play')}</button>`:''}`);return;}
  const src=projSources(lessonToProj(l));const cur=src.find(x=>x.id===C.res)||src[0];C.res=cur?cur.id:null;
  if(src.length){tabs.innerHTML=src.map(s=>`<button class="${s.id===C.res?'on':''}" onclick="CDClase.res('${escA(s.id)}')">${E(s.title)}</button>`).join('')+
-  (cur&&cur.url?`<a href="${escA(cur.type==='canva'?canvaOpenUrl(cur.url):cur.url)}" target="_blank" rel="noopener">Abrir en otra pestaña ${I('ext')}</a>`:'');}
+  `<span class="sp"></span><button onclick="CDClase.dock()" title="Abre el recurso en una ventana al lado derecho; la clase queda a la izquierda. Sirve cuando el sitio no se deja incrustar.">${I('panel')} Ventana acoplada</button><button onclick="CDClase.old()" title="Abrir esta clase con el visor de siempre">Visor anterior</button>`+
+  (cur&&cur.url?`<a class="b" href="${escA(cur.type==='canva'?canvaOpenUrl(cur.url):cur.url)}" target="_blank" rel="noopener">Abrir en otra pestaña ${I('ext')}</a>`:'');}
  if(!cur){st.innerHTML=pane(`<div class="cl-eyebrow"><span class="cl-chip a">Desarrollo</span></div><h1 class="cl-h1" style="font-size:clamp(26px,3.6vw,48px)">${E(l.title||'')}</h1>${P.des?`<div class="cl-goal-t">${E(P.des)}</div>`:''}<div class="cl-v">Esta clase no tiene presentación ni recursos. Agrégalos en la ficha de la clase.</div>`);}
  else if(cur.type==='link'||(cur.type==='canva'&&!canvaOk(cur.url))){st.innerHTML=pane(`<h1 class="cl-h1" style="font-size:clamp(26px,3.6vw,48px)">${E(cur.title)}</h1>${P.des?`<div class="cl-goal-t">${E(P.des)}</div>`:''}<a class="cl-go" href="${escA(cur.url)}" target="_blank" rel="noopener">Abrir ${I('ext')}</a><div class="cl-v">Este sitio no se puede mostrar dentro de la página; se abre en una pestaña nueva.</div>`);}
  else if(cur.type==='image'){st.innerHTML=`<img src="${escA(cur.url)}" alt="${escA(cur.title)}">`;}
@@ -225,7 +219,10 @@ function ibSave(){const l=C.l,g=C.g,t=themeOf(l);const v=id=>($(id).value||'').t
  g.ib=g.ib||{};g.ib[t.k]={central:v('ib-c'),lines:v('ib-l'),concepts:v('ib-k'),atl:v('ib-a'),profile:v('ib-p')};
  l.ib={criteria:v('ib-cr'),question:v('ib-q'),concept:v('ib-lk'),atl:v('ib-la')};
  saveState();$('cl-ibm').remove();render();showToast('Datos IB guardados');}
-window.CDClase={open,close,go,jump,phase:setPhase,res:id=>{C.res=id;renderStage();},timer,
+window.CDClase={dock:()=>{const src=projSources(lessonToProj(C.l));const cur=src.find(x=>x.id===C.res)||src[0];if(!cur||!cur.url){showToast('Esta clase no tiene recurso para abrir');return;}
+  const url=cur.type==='canva'?canvaOpenUrl(cur.url):cur.url;const sw=screen.availWidth||innerWidth,sh=screen.availHeight||innerHeight,ox=screen.availLeft||0,oy=screen.availTop||0;
+  const w=Math.round(sw*.62),h=sh;const win=window.open(url,'cd-acople',`popup=yes,width=${w},height=${h},left=${ox+sw-w},top=${oy}`);
+  if(!win){showToast('El navegador bloqueó la ventana: permite las ventanas emergentes para este sitio');return;}try{win.focus();}catch(e){}},old:()=>{const id=C.l.id;close();if(typeof OLD==='function')OLD(id);},open,close,go,jump,phase:setPhase,res:id=>{C.res=id;renderStage();},timer,
  toggleObj:()=>{C.ibOpen=!C.ibOpen;renderObj();},ib:()=>{C.ibOpen=false;renderObj();ibModal();},ibSave,
  rail:()=>{C.rail=!C.rail;renderRail();renderBot();},theme:()=>{toggleTheme();wm();renderBot();},
  full:()=>{const el=$('clase');if(document.fullscreenElement)document.exitFullscreen?.();else el.requestFullscreen?.().catch(()=>{});},
