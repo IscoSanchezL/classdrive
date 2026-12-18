@@ -7184,6 +7184,7 @@ body.light #cosmos{background:#f3f4f1;opacity:.5}
 .hm-late-t b{display:block}.hm-late-t span{font-size:12px;color:var(--tm)}
 .hm-more{margin-top:8px}
 .hm-info{color:var(--tm);font-size:13px}
+.rec-t{width:100%;border-collapse:collapse;font-size:13px}.rec-t td{padding:5px 6px;border-bottom:1px solid var(--b1,#0002)}
 </style>
 <script>
 /* ══════════ FECHA POR SALÓN + INICIO CON PRIORIDADES ══════════
@@ -7205,9 +7206,31 @@ openLesson=function(id,focus){_olSec(id,focus);
   const g=curGrade(),l=g?.lessons?.[id],body=document.querySelector('#lesson-drawer .ld-body');if(!l||!body)return;
   const grps=sortedGroups(g);if(grps.length<2)return;
   const box=document.createElement('div');box.className='form-group';
-  box.innerHTML=`<label>Fecha por salón</label>`+grps.map(x=>`<div style="display:flex;align-items:center;gap:8px;margin-top:4px"><span style="min-width:44px;font-weight:700">${escH(x.name)}</span><input type="date" value="${escA(lDate(l,x.id))}" onchange="lSecField('${escA(id)}','${escA(x.id)}',this.value)"></div>`).join('')+
+  box.innerHTML=`<label>Fecha por salón</label>`+grps.map(x=>`<div style="display:flex;align-items:center;gap:8px;margin-top:4px"><span style="min-width:44px;font-weight:700">${escH(x.name)}</span><input type="date" value="${escA(lDate(l,x.id))}" onchange="lSecField('${escA(id)}','${escA(x.id)}',this.value)"><button class="cx-mini" type="button" onclick="lRecorrer('${escA(g.id)}','${escA(id)}','${escA(x.id)}')" title="Mueve esta clase y las siguientes de este salón al próximo espacio de tu horario">Recorrer ↷</button></div>`).join('')+
     `<div class="cx-muted" style="margin-top:4px">Útil cuando los salones van en días distintos. Si no pones nada, usa la fecha del grado.</div>`;
   const first=body.querySelector('.form-2col');if(first)first.before(box);else body.appendChild(box);};
+/* ── Recorrer: empuja esta clase y las siguientes del salón al próximo espacio de su horario ── */
+function recSlotAfter(iso,x,incl){const cfg=schedCfg(),has=Object.values(cfg.grid||{}).some(d=>Object.values(d||{}).includes(x.id));
+  let d=new Date(iso+'T12:00:00');if(!incl)d=addDays(d,1);
+  for(let i=0;i<400;i++,d=addDays(d,1)){const k=isoDay(d);if(!schedIsSchool(k,cfg))continue;if(!has||schedSessions(k,cfg).some(z=>z.x.id===x.id))return k;}
+  return '';}
+function recPlan(g,l,x){const out=[];let prev='';
+  lessonsOf(g).filter(z=>(z.n||0)>=(l.n||0)&&!z.done?.[x.id]&&lDate(z,x.id)).forEach(z=>{
+    const d=lDate(z,x.id);let n=recSlotAfter(d,x);
+    if(!out.length&&n<todayIso())n=recSlotAfter(todayIso(),x,true);
+    if(prev&&n<=prev)n=recSlotAfter(prev,x);
+    out.push({l:z,from:d,to:n});prev=n;});
+  return out;}
+function lRecorrer(gid,lid,grpId){const g=state.grades[gid],l=g?.lessons?.[lid],x=g&&sortedGroups(g).find(z=>z.id===grpId);if(!l||!x)return;
+  const pl=recPlan(g,l,x);
+  if(!pl.length){showToast('Esta clase no tiene fecha en '+x.name+'. Ponle una fecha primero.');return;}
+  const f=d=>d?dayLbl(d):'—';
+  const rows=pl.slice(0,12).map(r=>`<tr><td><b>${r.l.n}.</b> ${escH(r.l.title||'Sin tema')}</td><td>${escH(f(r.from))}</td><td>→</td><td><b>${escH(f(r.to))}</b></td></tr>`).join('');
+  openModal('Recorrer clases · '+x.name,`<div class="cx-muted" style="margin-bottom:10px">Se moverán <b>${pl.length}</b> clase${pl.length>1?'s':''} del salón <b>${escH(x.name)}</b> (desde la clase ${l.n}) al siguiente espacio de tu horario, saltando fines de semana, festivos y vacaciones. Las ya dadas no se tocan.</div><table class="rec-t">${rows}</table>${pl.length>12?`<div class="cx-muted">…y ${pl.length-12} más</div>`:''}`,()=>{
+    pl.forEach(r=>{if(r.to)lSetSec(g,r.l,grpId,r.to);});saveState();closeModal();
+    showToast(pl.length+' clase'+(pl.length>1?'s':'')+' recorrida'+(pl.length>1?'s':''));
+    try{renderCalendar();}catch(e){}try{renderCalendarGeneral();}catch(e){}try{if(state.currentGrade)renderGradePlan();}catch(e){}try{if(document.getElementById('welcome').style.display!=='none')homeRender();}catch(e){}});
+  setModalBtn('Recorrer');}
 function lSecField(id,grpId,val){const g=curGrade(),l=g?.lessons?.[id];if(!l)return;lSetSec(g,l,grpId,val);saveState();
   if(document.getElementById('panel-calendar')?.classList.contains('show'))renderCalendar();}
 
