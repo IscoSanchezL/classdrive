@@ -244,4 +244,14 @@ window.dupLesson=function(id){const g=curGrade();const l=g?.lessons?.[id];if(!l)
  showToast('Clase duplicada justo debajo (edita el título y el objetivo si cambian)');
  setTimeout(()=>{const el=document.querySelector(`.pl-ce[data-id="${c.id}"][data-f="title"]`);if(el){el.scrollIntoView({block:'center'});}},40);};
 
+/* Plan ajustado (2.º semestre): se ofrece dentro de Importar; usa el mismo importador (modo reordenar) con vista previa y respaldo. */
+window.applyPlanAjustado=function(){const go=()=>{const P=window.PLAN_AJUSTADO||{};const res=[];
+  sortedGrades().forEach(g=>{const rows=P[String(parseInt(g.number))];if(rows&&rows.length)res.push({g,rows:rows.map(r=>({...r,theme:(themeInfo(r.theme)?.k)||r.theme,links:r.links.map(k=>({...k})),done:{}}))});});
+  if(!res.length){showToast('No encontré grados para aplicar');return;}previewImport(res);};
+ if(window.PLAN_AJUSTADO)return go();const s=document.createElement('script');s.src='plan-ajustado.js';s.onload=go;s.onerror=()=>showToast('No se pudo cargar el plan ajustado');document.head.appendChild(s);};
+(()=>{const o=window.openImportModal;if(typeof o!=='function')return;window.openImportModal=function(){o.apply(this,arguments);
+ const b=document.getElementById('modal-body');if(!b)return;const d=document.createElement('div');d.className='im-opt';
+ d.innerHTML='<div class="im-t"><i class="i ic-spark"></i> Plan ajustado del segundo semestre (todos los grados)</div><div class="cx-muted">Reordena lo pendiente y agrega las actividades que faltan (Sheets, IA, variables, video…). Conserva tus ✓, notas y enlaces. Verás una vista previa antes de aplicar, y la app guarda un respaldo.</div><button class="cx-btn primary" style="margin-top:8px" onclick="applyPlanAjustado()">Ver plan ajustado</button>';
+ b.insertBefore(d,b.firstChild);};})();
+
 })();
