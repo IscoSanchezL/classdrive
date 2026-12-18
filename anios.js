@@ -16,7 +16,7 @@ function clean(grades){
   Object.values(grades).forEach(g=>Object.values(g.lessons||{}).forEach(l=>{l.done={};delete l.doneAt;delete l.planDate;}));
   return grades;
 }
-function title(){const b=document.getElementById('anios-btn');if(b)b.textContent='Años · '+cur();}
+function title(){}
 async function go(label){
   const from=cur();state.years=state.years||{};
   const target=state.years[label];
@@ -50,10 +50,19 @@ window.CDAnios={go,crear:()=>{const v=(document.getElementById('an-lbl')?.value|
     <div class="an-note">Antes de activar un año nuevo, importa el plan ajustado: el año nuevo toma el orden que tengas en este momento. Siempre se guarda un respaldo.</div>${act}${nuevo}${arch}`,()=>closeModal());
   setModalBtn('Cerrar');
 }};
-document.addEventListener('DOMContentLoaded',()=>{
-  const t=document.querySelector('.sb-foot .sb-foot-row:nth-child(2)');
-  if(t&&!document.getElementById('anios-btn')){const b=document.createElement('button');b.className='sb-fb';b.id='anios-btn';b.textContent='Años';b.onclick=CDAnios.open;t.appendChild(b);}
-});
-if(document.readyState!=='loading')document.dispatchEvent(new Event('DOMContentLoaded'));
+/* Los botones Años y Respaldos viven dentro de Ajustes (ya no en el menú lateral) */
+const _st=document.createElement('style');_st.textContent='#bk-btn{display:none!important}.aj-sec{margin-bottom:18px;padding-bottom:18px;border-bottom:1px solid var(--br)}.aj-h{font-size:10px;font-weight:700;color:var(--tm);text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px}.aj-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.aj-y{font-size:13px;font-weight:700;margin-right:auto}';document.head.appendChild(_st);
+const _os=window.openSettings;
+window.openSettings=function(){
+  const r=_os.apply(this,arguments);
+  const body=document.getElementById('modal-body');
+  if(body&&!document.getElementById('aj-anios')){
+    const bk=(typeof isSuper==='function'&&isSuper())||(typeof can==='function'&&can('respaldos'));
+    const d=document.createElement('div');d.className='aj-sec';d.id='aj-anios';
+    d.innerHTML=`<div class="aj-h">Año académico y respaldos</div><div class="aj-row"><span class="aj-y">Año activo: ${cur()}</span><button class="cx-mini solid" onclick="CDAnios.open()">Años académicos</button>${bk?'<button class="cx-mini" onclick="openBackups()">Respaldos</button>':''}</div>`;
+    body.appendChild(d);
+  }
+  return r;
+};
 setInterval(()=>{if(window.state)title();},3000);
 })();
