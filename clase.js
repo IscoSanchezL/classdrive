@@ -192,6 +192,16 @@ window.CDClase={open,close,go,jump,phase:setPhase,res:id=>{C.res=id;renderStage(
  rail:()=>{C.rail=!C.rail;renderRail();renderBot();},full:()=>{const el=$('clase');if(document.fullscreenElement)document.exitFullscreen?.();else el.requestFullscreen?.().catch(()=>{});},
  done:gid=>{setDone(C.l.id,gid,!isDone(C.l,gid));C.l=C.g.lessons[C.l.id];C.list=lessonsOf(C.g);renderStage();renderRail();}};
 window.openProjectLesson=open;
+/* Plan ajustado (2.º semestre): se ofrece dentro de Importar; usa el mismo importador (modo reordenar) con vista previa y respaldo. */
+window.applyPlanAjustado=function(){const go=()=>{const P=window.PLAN_AJUSTADO||{};const res=[];
+  sortedGrades().forEach(g=>{const rows=P[String(parseInt(g.number))];if(rows&&rows.length)res.push({g,rows:rows.map(r=>({...r,theme:(themeInfo(r.theme)?.k)||r.theme,links:r.links.map(k=>({...k})),done:{}}))});});
+  if(!res.length){showToast('No encontré grados para aplicar');return;}previewImport(res);};
+ if(window.PLAN_AJUSTADO)return go();const s=document.createElement('script');s.src='plan-ajustado.js';s.onload=go;s.onerror=()=>showToast('No se pudo cargar el plan ajustado');document.head.appendChild(s);};
+(()=>{const o=window.openImportModal;if(typeof o!=='function')return;window.openImportModal=function(){o.apply(this,arguments);
+ const b=document.getElementById('modal-body');if(!b)return;const d=document.createElement('div');d.className='im-opt';
+ d.innerHTML='<div class="im-t">✨ Plan ajustado del segundo semestre (todos los grados)</div><div class="cx-muted">Reordena lo pendiente y agrega las actividades que faltan (Sheets, IA, variables, video…). Conserva tus ✓, notas y enlaces. Verás una vista previa antes de aplicar, y la app guarda un respaldo.</div><button class="cx-btn primary" style="margin-top:8px" onclick="applyPlanAjustado()">Ver plan ajustado</button>';
+ b.insertBefore(d,b.firstChild);};})();
+
 /* Duplicar clase: copia justo debajo (mismo tema en varias sesiones: Kodable por habilidades, robótica…). Corre los números siguientes. */
 window.dupLesson=function(id){const g=curGrade();const l=g?.lessons?.[id];if(!l)return;
  const m=/^(.*?)\s*\((\d+)\)\s*$/.exec(l.title||'');const base=m?m[1]:(l.title||'Clase');let mx=1;lessonsOf(g).forEach(x=>{const q=/^(.*?)\s*\((\d+)\)\s*$/.exec(x.title||'');if(x.title===base)mx=Math.max(mx,1);else if(q&&q[1]===base)mx=Math.max(mx,+q[2]);});const title=`${base} (${mx+1})`;
