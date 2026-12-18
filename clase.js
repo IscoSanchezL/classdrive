@@ -180,7 +180,7 @@ function renderStage(){const l=C.l,g=C.g,t=themeOf(l),u=unitIB(g,t.k),L=lessonIB
    ${C.i<C.list.length-1?`<button class="cl-go" onclick="CDClase.go(1)">Siguiente clase ${I('play')}</button>`:''}`);return;}
  const src=projSources(lessonToProj(l));const cur=src.find(x=>x.id===C.res)||src[0];C.res=cur?cur.id:null;
  if(src.length){tabs.innerHTML=src.map(s=>`<button class="${s.id===C.res?'on':''}" onclick="CDClase.res('${escA(s.id)}')">${E(s.title)}</button>`).join('')+
-  `<span class="sp"></span><button onclick="CDClase.old()" title="Abrir esta clase con el visor de siempre">Visor anterior</button>`+
+  `<span class="sp"></span><button onclick="CDClase.dock()" title="Abre el recurso en una ventana al lado derecho; la clase queda a la izquierda. Sirve cuando el sitio no se deja incrustar.">${I('panel')} Ventana acoplada</button><button onclick="CDClase.old()" title="Abrir esta clase con el visor de siempre">Visor anterior</button>`+
   (cur&&cur.url?`<a class="b" href="${escA(cur.type==='canva'?canvaOpenUrl(cur.url):cur.url)}" target="_blank" rel="noopener">Abrir en otra pestaña ${I('ext')}</a>`:'');}
  if(!cur){st.innerHTML=pane(`<div class="cl-eyebrow"><span class="cl-chip a">Desarrollo</span></div><h1 class="cl-h1" style="font-size:clamp(26px,3.6vw,48px)">${E(l.title||'')}</h1>${P.des?`<div class="cl-goal-t">${E(P.des)}</div>`:''}<div class="cl-v">Esta clase no tiene presentación ni recursos. Agrégalos en la ficha de la clase.</div>`);}
  else if(cur.type==='link'||(cur.type==='canva'&&!canvaOk(cur.url))){st.innerHTML=pane(`<h1 class="cl-h1" style="font-size:clamp(26px,3.6vw,48px)">${E(cur.title)}</h1>${P.des?`<div class="cl-goal-t">${E(P.des)}</div>`:''}<a class="cl-go" href="${escA(cur.url)}" target="_blank" rel="noopener">Abrir ${I('ext')}</a><div class="cl-v">Este sitio no se puede mostrar dentro de la página; se abre en una pestaña nueva.</div>`);}
@@ -219,7 +219,10 @@ function ibSave(){const l=C.l,g=C.g,t=themeOf(l);const v=id=>($(id).value||'').t
  g.ib=g.ib||{};g.ib[t.k]={central:v('ib-c'),lines:v('ib-l'),concepts:v('ib-k'),atl:v('ib-a'),profile:v('ib-p')};
  l.ib={criteria:v('ib-cr'),question:v('ib-q'),concept:v('ib-lk'),atl:v('ib-la')};
  saveState();$('cl-ibm').remove();render();showToast('Datos IB guardados');}
-window.CDClase={old:()=>{const id=C.l.id;close();if(typeof OLD==='function')OLD(id);},open,close,go,jump,phase:setPhase,res:id=>{C.res=id;renderStage();},timer,
+window.CDClase={dock:()=>{const src=projSources(lessonToProj(C.l));const cur=src.find(x=>x.id===C.res)||src[0];if(!cur||!cur.url){showToast('Esta clase no tiene recurso para abrir');return;}
+  const url=cur.type==='canva'?canvaOpenUrl(cur.url):cur.url;const sw=screen.availWidth||innerWidth,sh=screen.availHeight||innerHeight,ox=screen.availLeft||0,oy=screen.availTop||0;
+  const w=Math.round(sw*.62),h=sh;const win=window.open(url,'cd-acople',`popup=yes,width=${w},height=${h},left=${ox+sw-w},top=${oy}`);
+  if(!win){showToast('El navegador bloqueó la ventana: permite las ventanas emergentes para este sitio');return;}try{win.focus();}catch(e){}},old:()=>{const id=C.l.id;close();if(typeof OLD==='function')OLD(id);},open,close,go,jump,phase:setPhase,res:id=>{C.res=id;renderStage();},timer,
  toggleObj:()=>{C.ibOpen=!C.ibOpen;renderObj();},ib:()=>{C.ibOpen=false;renderObj();ibModal();},ibSave,
  rail:()=>{C.rail=!C.rail;renderRail();renderBot();},theme:()=>{toggleTheme();wm();renderBot();},
  full:()=>{const el=$('clase');if(document.fullscreenElement)document.exitFullscreen?.();else el.requestFullscreen?.().catch(()=>{});},
