@@ -8483,6 +8483,74 @@ body.light .cl-ibc{background:#fff}
 .cl-ibc textarea{min-height:58px;resize:vertical}.cl-ibc option{color:#000}
 .cl-ibc .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cl-ibc .acts{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}
 .cl-ibc hr{border:0;border-top:1px solid var(--br);margin:16px 0 0}
+/* ── Visual 2: jerarquía clara, menos cajas, color del grado como acento ── */
+#clase{background:radial-gradient(1200px 500px at 85% -10%,color-mix(in srgb,var(--gc) 9%,transparent),transparent 60%),var(--bg,#0e1218)}
+body.light #clase{background:radial-gradient(1200px 500px at 85% -10%,color-mix(in srgb,var(--gc) 10%,transparent),transparent 60%),#f4f6f9}
+.cl-stage{border:1px solid var(--br);border-top:3px solid var(--gc);border-bottom:1px solid var(--br);box-shadow:0 1px 0 rgba(255,255,255,.02),0 18px 40px -24px rgba(0,0,0,.45)}
+body.light .cl-stage{box-shadow:0 18px 40px -26px rgba(20,30,50,.25)}
+.cl-pane{padding:clamp(22px,3.2vw,48px) clamp(22px,3.6vw,56px)}
+.cl-hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,.9fr);gap:clamp(18px,2.6vw,40px);align-items:start;width:100%}
+.cl-main{display:flex;flex-direction:column;gap:16px;min-width:0}
+.cl-h1{letter-spacing:-1.8px}
+.cl-goal{font-size:11px;letter-spacing:1.6px;color:var(--tm)}
+.cl-objc{padding:18px 20px 16px;border-radius:14px;background:color-mix(in srgb,var(--gc) 9%,var(--s2));border:1px solid color-mix(in srgb,var(--gc) 30%,var(--br));position:relative;overflow:hidden}
+.cl-objc:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--gc)}
+.cl-objt{font:800 clamp(19px,2.1vw,29px) var(--font-d,sans-serif);line-height:1.22;color:var(--tp);margin-top:6px;letter-spacing:-.4px}
+.cl-crit{display:flex;gap:9px;align-items:flex-start;margin-top:12px;padding-top:12px;border-top:1px dashed color-mix(in srgb,var(--gc) 35%,var(--br));font-size:14px;line-height:1.45;color:var(--ts)}
+.cl-crit .i{flex:none;margin-top:2px;color:var(--gr,#3ecf8e)}
+.cl-note{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:12px;background:var(--s2);border:1px solid var(--br)}
+.cl-note>.i{flex:none;font-size:20px;color:#e8a23a;margin-top:1px}
+.cl-note small{display:block;font:800 10.5px var(--font-b);letter-spacing:1.3px;text-transform:uppercase;color:var(--tm);margin-bottom:4px}
+.cl-note span{font:600 clamp(14px,1.35vw,17px)/1.45 var(--font-b);color:var(--tp)}
+.cl-go{box-shadow:0 10px 24px -12px var(--ac);transition:transform .15s,box-shadow .15s}.cl-go:hover{transform:translateY(-1px)}
+.cl-ibp{border-radius:14px;background:var(--s2);border:1px solid var(--br);padding:6px 0;min-width:0}
+.cl-ibh{display:flex;align-items:center;gap:8px;padding:12px 18px 10px;font:800 11px var(--font-b);letter-spacing:1.3px;text-transform:uppercase;color:var(--tm)}
+.cl-ibh .i{color:var(--gc)}.cl-ibh b{margin-left:auto;font:700 11px var(--font-b);letter-spacing:0;text-transform:none;color:var(--ts)}
+.cl-ibs{padding:12px 18px;border-top:1px solid var(--br)}
+.cl-ibs .cl-k{margin:0 0 7px}
+.cl-central{font:700 15px/1.45 var(--font-b);color:var(--tp)}
+.cl-lines{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;counter-reset:ln}
+.cl-lines li{display:flex;gap:9px;font-size:13.5px;line-height:1.4;color:var(--ts);counter-increment:ln}
+.cl-lines li:before{content:counter(ln);flex:none;width:19px;height:19px;border-radius:50%;display:grid;place-items:center;font:800 10px var(--font-b);background:color-mix(in srgb,var(--gc) 18%,var(--s3));color:var(--tp)}
+.cl-tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+.cl-tri>div{padding:12px 14px;border-left:1px solid var(--br)}.cl-tri>div:first-child{border-left:0;padding-left:18px}
+.cl-tri .cl-chip{font-size:12px;padding:3px 8px}
+.cl-edit{display:flex;justify-content:flex-end;padding:8px 14px 6px;border-top:1px solid var(--br)}
+.cl-edit button{display:inline-flex;gap:6px;align-items:center;padding:6px 10px;border-radius:8px;border:0;background:transparent;color:var(--ts);font:700 12px var(--font-b);cursor:pointer}.cl-edit button:hover{background:var(--s3);color:var(--tp)}
+/* Cierre */
+.cl-faces{gap:10px;flex-wrap:wrap}
+.cl-faces button{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:104px;padding:14px 12px 11px;font-size:34px;border-radius:12px;background:var(--s2)}
+.cl-faces button small{font:700 12px var(--font-b);color:var(--ts)}
+.cl-faces button.on small{color:var(--tp)}
+.cl-side{display:flex;flex-direction:column;gap:12px;min-width:0}
+.cl-box{border-radius:14px;background:var(--s2);border:1px solid var(--br);padding:16px 18px}
+.cl-box .cl-k{margin:0 0 10px}
+.cl-secs button{padding:11px 18px;font-size:15px;border-radius:10px}
+.cl-refl{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px}
+.cl-refl li{display:flex;gap:10px;font-size:14.5px;line-height:1.4;color:var(--tp)}
+.cl-refl li .i{flex:none;color:var(--gc);margin-top:2px}
+/* Ruta */
+.cl-prog{padding:0 15px 12px}.cl-prog div{height:5px;border-radius:9px;background:var(--s3);overflow:hidden}.cl-prog div i{display:block;height:100%;background:var(--gr,#3ecf8e);border-radius:9px}
+.cl-prog small{display:block;margin-top:6px;font:700 11.5px var(--font-b);color:var(--ts)}
+.cl-step i .i{width:12px;height:12px}
+.cl-step.ok i{background:color-mix(in srgb,var(--gr,#3ecf8e) 22%,transparent);color:var(--gr,#3ecf8e);border:1px solid color-mix(in srgb,var(--gr,#3ecf8e) 55%,transparent)}
+.cl-step.ok span{color:var(--ts)}
+.cl-step.cur i{background:var(--gc);color:#fff;border:0}
+/* Barra inferior agrupada */
+.cl-grp{display:flex;align-items:center;gap:2px;padding:3px;border-radius:10px;background:var(--s2);border:1px solid var(--br)}
+.cl-grp .cl-b{border:0;background:transparent;padding:8px 11px}.cl-grp .cl-b:hover{background:var(--s3)}
+.cl-grp .cl-b.on{background:color-mix(in srgb,var(--gc) 22%,transparent);color:var(--tp)}
+.cl-tm{padding-left:9px}.cl-tm>.i{color:var(--tm);margin-right:2px}
+.cl-time{min-width:0;font-size:18px;padding:0 10px}.cl-time:empty{display:none}
+.cl-exit{border-color:color-mix(in srgb,#e5484d 40%,var(--br))!important}.cl-exit:hover{background:color-mix(in srgb,#e5484d 14%,var(--s2))!important}
+/* Aviso de Canva compacto */
+.cl-cvw{left:50%;right:auto;transform:translateX(-50%);bottom:16px;width:min(860px,calc(100% - 32px));flex-wrap:nowrap;gap:10px;padding:8px 8px 8px 14px;border-radius:12px;border-color:color-mix(in srgb,#e8a23a 55%,var(--br))}
+.cl-cvw>.i{flex:none;color:#e8a23a;font-size:17px}
+.cl-cvw>span{flex:none;max-width:300px;line-height:1.35}
+.cl-cvw input{min-width:160px}
+.cl-cvw button.g{background:transparent;color:var(--ts);border-color:var(--br)}.cl-cvw button.g:hover{color:var(--tp);background:var(--s3)}
+.cl-cvw[style*="static"]{transform:none;width:auto;max-width:760px;flex-wrap:wrap}
+@media (max-width:1180px){.cl-hero{grid-template-columns:1fr}.cl-cvw{flex-wrap:wrap}.cl-cvw>span{max-width:none;flex:1 1 100%}}
 @media (max-width:1000px){.cl-rail{display:none}.cl-obj{width:50vw}}`;document.head.appendChild(s);}
 function build(){if($('clase'))return;css();const d=document.createElement('div');d.id='clase';d.setAttribute('role','dialog');d.setAttribute('aria-label','Clase');
  d.innerHTML=`<div class="cl-bg"><i></i><i></i><i></i></div><img class="cl-wm" id="cl-wm" src="assets/logo-classdrive-dark.svg" alt="">
@@ -8522,29 +8590,41 @@ function renderObj(){const l=C.l,g=C.g,t=themeOf(l),u=unitIB(g,t.k),L=lessonIB(l
    <div style="margin-top:14px"><button class="cl-b" onclick="CDClase.ib()">${I('pen')} Datos IB</button></div></div>`;}
 function renderRail(){const l=C.l;const r=$('cl-rail');r.classList.toggle('off',!C.rail);
  const same=C.list.filter(x=>normTxt(x.theme)===normTxt(l.theme));const doneAny=x=>groups().some(gp=>isDone(x,gp.id));
+ const nd=same.filter(doneAny).length;$('cl-rail').querySelector('.cl-prog')||$('cl-rail').querySelector('h4').insertAdjacentHTML('afterend','<div class="cl-prog"></div>');
+ $('cl-rail').querySelector('.cl-prog').innerHTML=`<div><i style="width:${same.length?Math.round(nd*100/same.length):0}%"></i></div><small>${nd} de ${same.length} clases dadas</small>`;
  $('cl-path').innerHTML=same.map(x=>`<button class="cl-step${x.id===l.id?' cur':''}${doneAny(x)?' ok':''}" onclick="CDClase.jump('${escA(x.id)}')"><i>${doneAny(x)?I('check'):(x.n||'')}</i><span>${E(x.title||'Sin tema')}</span></button>`).join('');
  const cur=$('cl-path').querySelector('.cur');if(cur)cur.scrollIntoView({block:'center'});}
+function cap(s){s=String(s||'').trim();const i=s.search(/[A-Za-zÁÉÍÓÚÑáéíóúñ]/);return i<0?s:s.slice(0,i)+s.charAt(i).toUpperCase()+s.slice(i+1);}
 function pane(h){return`<div class="cl-pane">${h}</div>`;}
 function renderStage(){const l=C.l,g=C.g,t=themeOf(l),u=unitIB(g,t.k),L=lessonIB(l),P=parts(l.desc);const st=$('cl-stage'),tabs=$('cl-tabs');tabs.innerHTML='';
  if(C.phase===0){
-  const tile=(k,v)=>v?`<div class="cl-tile"><div class="cl-k">${k}</div>${v}</div>`:'';
-  const q=(P.ini&&/\?/.test(P.ini))?P.ini:(L.question||P.ini);
-  st.innerHTML=pane(`<div class="cl-eyebrow"><span class="cl-chip a">${E(t.k||'Unidad')}</span><span class="cl-chip">${E(l.period||'')}</span>${l.n?`<span class="cl-chip">Clase ${l.n}</span>`:''}</div>
+  const lines=String(u.lines||'').split(/\s*[·\n;]\s*/).map(x=>x.trim()).filter(Boolean);
+  const q=(l.ib&&l.ib.question)?l.ib.question:'';
+  const mini=(k,v)=>`<div><div class="cl-k">${k}</div>${v?chips(v,k==='Concepto'?'a':''):`<span class="cl-add" onclick="CDClase.ib()">${I('plus')} Agregar</span>`}</div>`;
+  st.innerHTML=pane(`<div class="cl-hero"><div class="cl-main">
+   <div class="cl-eyebrow"><span class="cl-chip a">${E(t.k||'Unidad')}</span>${l.period?`<span class="cl-chip">${E(l.period)}</span>`:''}${l.n?`<span class="cl-chip">Clase ${l.n}</span>`:''}</div>
    <h1 class="cl-h1">${E(l.title||'Sin tema')}</h1>
-   <div><div class="cl-goal">Hoy aprendemos a</div><div class="cl-goal-t">${E(l.objective||'(escribe el objetivo en la planeación)')}</div></div>
-   <div class="cl-grid">${tile('Unidad de indagación',u.central?`<div class="cl-v">${E(u.central)}</div>`:'')}${tile('Líneas de indagación',u.lines?chips(u.lines):'')}
-    ${tile('Concepto clave',L.concept?chips(L.concept,'a'):'')}${tile('Enfoque de aprendizaje',L.atl?chips(L.atl):'')}${tile('Perfil',L.profile?chips(L.profile):'')}${tile('Criterio de éxito',L.criteria?`<div class="cl-v">${E(L.criteria)}</div>`:'')}</div>
-   ${q?`<div class="cl-q">${I('bulb')}<span>${E(q)}</span></div>`:''}
-   <button class="cl-go" onclick="CDClase.phase(1)">Comenzar la clase ${I('play')}</button>`);return;}
- if(C.phase===2){const ok=gid=>isDone(l,gid);
-  st.innerHTML=pane(`<div class="cl-eyebrow"><span class="cl-chip a">Cierre</span></div><h1 class="cl-h1" style="font-size:clamp(26px,3.6vw,48px)">¿Lo logramos?</h1>
-   <div class="cl-goal-t">${E(l.objective||'')}</div>
-   <div class="cl-faces">${['f1','f2','f3','f4'].map(f=>`<button onclick="this.parentNode.querySelectorAll('button').forEach(b=>b.classList.remove('on'));this.classList.add('on')">${I(f)}</button>`).join('')}</div>
-   ${P.cie?`<div class="cl-q">${I('bulb')}<span>${E(P.cie)}</span></div>`:''}
-   <div class="cl-grid"><div class="cl-tile"><div class="cl-k">Reflexión (PYP)</div><div class="cl-v">¿Qué aprendimos hoy? · ¿Qué habilidad usamos y cómo nos ayudó? · ¿Qué podemos hacer con lo que aprendimos?</div></div>
-    ${u.central?`<div class="cl-tile"><div class="cl-k">Conexión con la unidad · ${E(t.k)}</div><div class="cl-v">${E(u.central)}</div></div>`:''}</div>
-   <div><div class="cl-goal" style="margin-bottom:8px">Marcar como dada</div><div class="cl-secs">${groups().map(gp=>`<button class="${ok(gp.id)?'ok':''}" onclick="CDClase.done('${escA(gp.id)}')">${ok(gp.id)?I('check')+' ':''}${E(gp.name)}</button>`).join('')}</div></div>
-   ${C.i<C.list.length-1?`<button class="cl-go" onclick="CDClase.go(1)">Siguiente clase ${I('play')}</button>`:''}`);return;}
+   <div class="cl-objc"><div class="cl-goal">Hoy aprendemos a</div><div class="cl-objt">${E(l.objective||'Escribe el objetivo en la planeación')}</div>
+    ${L.criteria?`<div class="cl-crit">${I('check')}<span>${E(L.criteria)}</span></div>`:''}</div>
+   ${q?`<div class="cl-note">${I('bulb')}<div><small>Pregunta de apertura</small><span>${E(q)}</span></div></div>`:''}
+   ${P.ini?`<div class="cl-note">${I('play')}<div><small>Para empezar</small><span>${E(cap(P.ini))}</span></div></div>`:''}
+   <button class="cl-go" onclick="CDClase.phase(1)">Comenzar la clase ${I('play')}</button></div>
+  <aside class="cl-ibp"><div class="cl-ibh">${I('spark')} Marco IB<b>${E(t.k||'')}</b></div>
+   <div class="cl-ibs"><div class="cl-k">Idea central</div>${u.central?`<div class="cl-central">${E(u.central)}</div>`:`<span class="cl-add" onclick="CDClase.ib()">${I('plus')} Agregar</span>`}</div>
+   ${lines.length?`<div class="cl-ibs"><div class="cl-k">Líneas de indagación</div><ol class="cl-lines">${lines.map(x=>`<li>${E(x)}</li>`).join('')}</ol></div>`:''}
+   <div class="cl-ibs" style="padding:0"><div class="cl-tri">${mini('Concepto',L.concept)}${mini('Enfoque',L.atl)}${mini('Perfil',L.profile)}</div></div>
+   <div class="cl-edit"><button onclick="CDClase.ib()">${I('pen')} Editar datos IB</button></div></aside></div>`);return;}
+ if(C.phase===2){const ok=gid=>isDone(l,gid);const F=[['f1','Todavía no'],['f2','Casi'],['f3','Lo logré'],['f4','Puedo enseñarlo']];
+  st.innerHTML=pane(`<div class="cl-hero"><div class="cl-main">
+   <div class="cl-eyebrow"><span class="cl-chip a">Cierre</span></div><h1 class="cl-h1">¿Lo logramos?</h1>
+   <div class="cl-objc"><div class="cl-goal">Hoy aprendimos a</div><div class="cl-objt">${E(l.objective||l.title||'')}</div>${L.criteria?`<div class="cl-crit">${I('check')}<span>${E(L.criteria)}</span></div>`:''}</div>
+   <div class="cl-faces">${F.map(([f,t])=>`<button onclick="this.parentNode.querySelectorAll('button').forEach(b=>b.classList.remove('on'));this.classList.add('on')">${I(f)}<small>${t}</small></button>`).join('')}</div>
+   ${P.cie?`<div class="cl-note">${I('bulb')}<div><small>Pregunta de cierre</small><span>${E(cap(P.cie))}</span></div></div>`:''}</div>
+  <aside class="cl-side">
+   <div class="cl-box"><div class="cl-k">Marcar como dada</div><div class="cl-secs">${groups().map(gp=>`<button class="${ok(gp.id)?'ok':''}" onclick="CDClase.done('${escA(gp.id)}')">${ok(gp.id)?I('check')+' ':''}${E(gp.name)}</button>`).join('')}</div></div>
+   <div class="cl-box"><div class="cl-k">Reflexión PYP</div><ul class="cl-refl"><li>${I('bulb')}¿Qué aprendimos hoy?</li><li>${I('spark')}¿Qué habilidad usamos y cómo nos ayudó?</li><li>${I('target')}¿Qué podemos hacer con lo que aprendimos?</li></ul></div>
+   ${u.central?`<div class="cl-box"><div class="cl-k">Conexión con la unidad · ${E(t.k)}</div><div class="cl-central" style="font-weight:600;color:var(--ts)">${E(u.central)}</div></div>`:''}
+   ${C.i<C.list.length-1?`<button class="cl-go" onclick="CDClase.go(1)">Siguiente clase ${I('play')}</button>`:''}</aside></div>`);return;}
  const src=projSources(lessonToProj(l));const cur=src.find(x=>x.id===C.res)||src[0];C.res=cur?cur.id:null;
  if(src.length){tabs.innerHTML=src.map(s=>`<button class="${s.id===C.res?'on':''}" onclick="CDClase.res('${escA(s.id)}')">${E(s.title)}</button>`).join('')+
   `<span class="sp"></span><button onclick="CDClase.dock()" title="Abre el recurso en una ventana al lado derecho; la clase queda a la izquierda. Sirve cuando el sitio no se deja incrustar.">${I('panel')} Ventana acoplada</button><button onclick="CDClase.old()" title="Abrir esta clase con el visor de siempre">Visor anterior</button>`+
@@ -8552,23 +8632,20 @@ function renderStage(){const l=C.l,g=C.g,t=themeOf(l),u=unitIB(g,t.k),L=lessonIB
  if(!cur){st.innerHTML=pane(`<div class="cl-eyebrow"><span class="cl-chip a">Desarrollo</span></div><h1 class="cl-h1" style="font-size:clamp(26px,3.6vw,48px)">${E(l.title||'')}</h1>${P.des?`<div class="cl-goal-t">${E(P.des)}</div>`:''}<div class="cl-v">Esta clase no tiene presentación ni recursos. Agrégalos en la ficha de la clase.</div>`);}
  else if(cur.type==='link'||noEmbed(cur)||(cur.type==='canva'&&!canvaOk(cur.url))){st.innerHTML=pane(`<h1 class="cl-h1" style="font-size:clamp(26px,3.6vw,48px)">${E(cur.title)}</h1>${P.des?`<div class="cl-goal-t">${E(P.des)}</div>`:''}<a class="cl-go" href="${escA(cur.url)}" target="_blank" rel="noopener">Abrir ${I('ext')}</a><div class="cl-v">${cur.type==='canva'?'Este enlace de Canva es corto (canva.link) o no es de un diseño, y no se puede mostrar dentro. Pega aquí el enlace de <b>Compartir → Más → Insertar</b> y queda guardado en esta clase:':'Este sitio no se puede mostrar dentro de la página; se abre en una pestaña nueva.'}</div>${cur.type==='canva'?`<div class="cl-cvw" style="position:static"><input id="cl-cvw-in" placeholder="https://www.canva.com/design/…/view?embed"><button onclick="CDClase.fixCanva()">Guardar</button><button onclick="CDClase.dock()">Ventana acoplada</button></div>`:''}`);}
  else if(cur.type==='image'){st.innerHTML=`<img src="${escA(cur.url)}" alt="${escA(cur.title)}">`;}
- else{st.innerHTML=`<iframe src="${escA(buildEmbedUrl(cur.url,cur.type))}" ${embedSandbox(cur)}allowfullscreen allow="fullscreen;autoplay;encrypted-media"></iframe>`+(canvaEdit(cur)?`<div class="cl-cvw" id="cl-cvw"><b>Este enlace de Canva es de edición.</b> Canva puede bloquearlo aquí (error 403). Pega el enlace de <b>Compartir → Más → Insertar</b>:
-   <input id="cl-cvw-in" placeholder="https://www.canva.com/design/…/view?embed"><button onclick="CDClase.fixCanva()">Guardar</button><button onclick="CDClase.dock()">Ventana acoplada</button><button class="x" onclick="this.parentNode.remove()" title="Ocultar">${I('x')}</button></div>`:'');}}
+ else{st.innerHTML=`<iframe src="${escA(buildEmbedUrl(cur.url,cur.type))}" ${embedSandbox(cur)}allowfullscreen allow="fullscreen;autoplay;encrypted-media"></iframe>`+(canvaEdit(cur)?`<div class="cl-cvw" id="cl-cvw">${I('bulb')}<span><b>¿Error 403?</b> Es un enlace de edición. Pega el de <b>Compartir → Ver todo → Insertar</b>.</span>
+   <input id="cl-cvw-in" placeholder="Enlace de Insertar de Canva"><button onclick="CDClase.fixCanva()">Guardar</button><button class="g" onclick="CDClase.dock()">${I('panel')} Ventana</button><button class="x" onclick="this.parentNode.remove()" title="Ocultar">${I('x')}</button></div>`:'');}}
 function canvaEdit(r){return r&&(r.type==='canva'||/canva\.com\/design\//i.test(r.url||''))&&/canva\.com\/design\/[^?#]*\/edit/i.test(r.url||'');}
 function noEmbed(r){const u=(r.url||'').toLowerCase();return /drive\.google\.com\/(drive|folderview|corp)|drive\.google\.com\/open\?|docs\.google\.com\/forms|accounts\.google\.com/.test(u)||/^https?:\/\/drive\.google\.com\/?$/.test(u);}
 window.addEventListener('beforeunload',e=>{const d=document.getElementById('clase');if(d&&d.classList.contains('show')){e.preventDefault();e.returnValue='';}});
 function renderBot(){const ph=['Apertura','Desarrollo','Cierre'];const light=document.body.classList.contains('light');
- $('cl-bot').innerHTML=`<button class="cl-b" onclick="CDClase.go(-1)" ${C.i===0?'disabled':''} title="Clase anterior">${I('left')}</button>
-  <div class="cl-ph">${ph.map((p,i)=>`<button class="${C.phase===i?'on':''}" onclick="CDClase.phase(${i})">${p}</button>`).join('')}</div>
-  <button class="cl-b" onclick="CDClase.go(1)" ${C.i>=C.list.length-1?'disabled':''} title="Siguiente clase">${I('right')}</button>
+ $('cl-bot').innerHTML=`<div class="cl-grp"><button class="cl-b" onclick="CDClase.go(-1)" ${C.i===0?'disabled':''} title="Clase anterior">${I('left')}</button>
+  <div class="cl-ph" style="border:0;background:transparent;padding:0">${ph.map((p,i)=>`<button class="${C.phase===i?'on':''}" onclick="CDClase.phase(${i})">${p}</button>`).join('')}</div>
+  <button class="cl-b" onclick="CDClase.go(1)" ${C.i>=C.list.length-1?'disabled':''} title="Siguiente clase">${I('right')}</button></div>
   <span class="cl-sp"></span>
-  <button class="cl-b" onclick="CDClase.timer(5)">5′</button><button class="cl-b" onclick="CDClase.timer(10)">10′</button><button class="cl-b" onclick="CDClase.timer(15)">15′</button><span class="cl-time" id="cl-time">${C.t?'':'—'}</span>
-  <button class="cl-b" onclick="toggleAnotar()" title="Congelar y dibujar (Alt+D)">${I('pen')} Anotar</button>
-  <button class="cl-b" onclick="toggleLaser()" title="Láser (Alt+L)">${I('laser')} Láser</button>
-  <button class="cl-b ${C.rail?'on':''}" onclick="CDClase.rail()" title="Ruta de la unidad">${I('panel')}</button>
-  <button class="cl-b" onclick="CDClase.theme()" title="Modo ${light?'oscuro':'claro'}">${I(light?'moon':'sun')}</button>
-  <button class="cl-b" onclick="CDClase.full()" title="Pantalla completa">${I('full')}</button>
-  <button class="cl-b" onclick="CDClase.close()">${I('x')} Salir</button>`;}
+  <div class="cl-grp cl-tm" title="Temporizador"><i class="i i-timer"></i><button class="cl-b" onclick="CDClase.timer(5)">5′</button><button class="cl-b" onclick="CDClase.timer(10)">10′</button><button class="cl-b" onclick="CDClase.timer(15)">15′</button><span class="cl-time" id="cl-time"></span></div>
+  <div class="cl-grp"><button class="cl-b" onclick="toggleAnotar()" title="Congelar y dibujar (Alt+D)">${I('pen')} Anotar</button><button class="cl-b" onclick="toggleLaser()" title="Láser (Alt+L)">${I('laser')} Láser</button></div>
+  <div class="cl-grp"><button class="cl-b ${C.rail?'on':''}" onclick="CDClase.rail()" title="Ruta de la unidad">${I('panel')}</button><button class="cl-b" onclick="CDClase.theme()" title="Modo ${light?'oscuro':'claro'}">${I(light?'moon':'sun')}</button><button class="cl-b" onclick="CDClase.full()" title="Pantalla completa">${I('full')}</button></div>
+  <button class="cl-b cl-exit" onclick="CDClase.close()">${I('x')} Salir</button>`;}
 function stopT(){clearInterval(C.ti);C.t=null;}
 function timer(min){stopT();C.t=Date.now()+min*60000;const tick=()=>{const el=$('cl-time');if(!el){stopT();return;}const s=Math.max(0,Math.round((C.t-Date.now())/1000));
   el.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');el.className='cl-time'+(s===0?' end':s<=60?' low':'');if(s===0)clearInterval(C.ti);};tick();C.ti=setInterval(tick,500);}
