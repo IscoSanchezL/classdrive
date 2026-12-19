@@ -4785,6 +4785,7 @@ function canvaEmbed(raw){
 function canvaOk(raw){return /canva\.com\/design\//i.test(canvaEmbed(raw));}
 function canvaOpenUrl(raw){const e=canvaEmbed(raw);return /canva\.com\/design\//.test(e)?e.replace('?embed',''):String(raw||'').trim();}
 
+function embedSandbox(r){return(r&&(r.type==='canva'||/canva\.(com|link)/i.test(r.url||'')))?'':'sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-presentation allow-downloads allow-modals" ';}
 function buildEmbedUrl(url,type){
   if(!url)return url;
   if(type==='canva'||/canva\.com\/design\//i.test(url))return canvaEmbed(url);
@@ -5124,7 +5125,7 @@ function aulaToggleRes(i){
   if(r.type==='link'){window.open(r.url,'_blank','noopener');return;}
   if(r.type==='image'){box.innerHTML=`<img src="${escA(r.url)}" alt="${escA(r.title)}">`;return;}
   if(r.type==='html'&&!/^https?:/i.test(r.url)){box.innerHTML=`<iframe srcdoc="${escA(r.url)}" sandbox="allow-scripts allow-same-origin"></iframe>`;return;}
-  box.innerHTML=`<iframe src="${escA(buildEmbedUrl(r.url,r.type))}" allowfullscreen allow="fullscreen;autoplay;encrypted-media"></iframe>`;
+  box.innerHTML=`<iframe src="${escA(buildEmbedUrl(r.url,r.type))}" ${embedSandbox(r)}allowfullscreen allow="fullscreen;autoplay;encrypted-media"></iframe>`;
 }
 function aulaMark(code,clsId){
   const f=aulaFind(code);if(!f)return;const set=aulaDone(f.grp);
@@ -5620,7 +5621,7 @@ function renderProject(){
   }else if(cur.type==='link'||(cur.type==='canva'&&!canvaOk(cur.url))){
     st.innerHTML=`<div class="pj-card"><div class="pj-card-m"></div><div class="pj-card-t">${escH(cur.title)}</div>${c.objective?`<div class="pj-card-o">${escH(c.objective)}</div>`:''}<a class="pj-open" href="${escA(cur.type==='canva'?canvaOpenUrl(cur.url):cur.url)}" target="_blank" rel="noopener">Abrir actividad ↗</a></div>`;
   }else if(cur.type==='image'){st.innerHTML=`<img src="${escA(cur.url)}" alt="${escA(cur.title)}">`;}
-  else{st.innerHTML=`<iframe src="${escA(buildEmbedUrl(cur.url,cur.type))}" allowfullscreen allow="fullscreen;autoplay;encrypted-media"></iframe>`;}
+  else{st.innerHTML=`<iframe src="${escA(buildEmbedUrl(cur.url,cur.type))}" ${embedSandbox(cur)}allowfullscreen allow="fullscreen;autoplay;encrypted-media"></iframe>`;}
   document.getElementById('pj-prev').disabled=proj.i===0;
   document.getElementById('pj-next').disabled=proj.i>=proj.list.length-1;
 }
@@ -5884,7 +5885,7 @@ async function saveToDB(){
     const chk=await sb.from('user_data').select(window._revCol?'rev':'state').eq('user_email',email).single();
     if(!chk.error){
       const remoteRev=window._revCol?(chk.data?.rev||0):(chk.data?.state?._rev||0);
-      if(remoteRev&&window._baseRev&&remoteRev>window._baseRev){window._saving=false;return onConflict();}
+      if(remoteRev&&window._baseRev&&remoteRev>window._baseRev&&remoteRev!==window._pendingRev){window._saving=false;return onConflict();}
       if(!window._revCol){const rl=stateLessons(chk.data?.state),ll=stateLessons(state);
         if(rl>5&&ll<rl*0.5&&!window._allowShrink){window._saving=false;return onShrink(rl,ll);}}
     }else if(/rev/.test(chk.error.message||'')&&chk.error.code!=='PGRST116'){window._revCol=false;}
@@ -5895,6 +5896,7 @@ async function saveToDB(){
         theme:localStorage.getItem('cd-theme')||'dark',accent:localStorage.getItem('cd-accent')||'#6366f1',
         aiProvider:localStorage.getItem('cd-ai-provider')||'claude'}};
     if(window._revCol)row.rev=rev;
+    window._pendingRev=rev;
     let{error}=await sb.from('user_data').upsert(row,{onConflict:'user_email'});
     if(error&&/rev/.test(error.message||'')){window._revCol=false;delete row.rev;({error}=await sb.from('user_data').upsert(row,{onConflict:'user_email'}));}
     if(error)throw error;
@@ -5909,7 +5911,9 @@ async function onConflict(){
   window._loadOK=false;
   dataBanner('Tus datos cambiaron en otra ventana o dispositivo. Cargando la versión más reciente para no perder nada…','info');
   await loadFromSB();fixState();
-  if(document.getElementById('grade-view')?.style.display==='block')renderGradePlan();else if(document.getElementById('grp-view')?.style.display==='flex')renderGroupView();else showWelcome();
+  const enClase=!!document.querySelector('#clase.show,#proj.show');
+  if(document.getElementById('grade-view')?.style.display==='block')renderGradePlan();else if(document.getElementById('grp-view')?.style.display==='flex')renderGroupView();else if(!enClase)showWelcome();
+  if(window.CDClase&&CDClase.sync)CDClase.sync();
   renderSidebar();setTimeout(()=>dataBanner(''),2500);
   showToast('Se cargó la versión más reciente. Repite tu último cambio si no aparece.');
 }
@@ -5917,11 +5921,11 @@ function onShrink(remote,local){
   dataBanner(`⚠ Este guardado dejaría ${local} clases donde la nube tiene ${remote}. Lo bloqueé para proteger tu planeación.
     <button onclick="location.reload()">Recargar (recomendado)</button><button onclick="window._allowShrink=true;dataBanner('');saveToDB()">Guardar de todas formas</button>`);
 }
-try{new BroadcastChannel('classdrive').onmessage=e=>{if(e.data?.rev&&e.data.rev>window._baseRev&&window._loadOK)onConflict();};}catch(e){}
+try{new BroadcastChannel('classdrive').onmessage=e=>{if(e.data?.rev&&e.data.rev>window._baseRev&&e.data.rev!==window._pendingRev&&!window._saving&&window._loadOK)onConflict();};}catch(e){}
 document.addEventListener('visibilitychange',async()=>{
   if(document.visibilityState!=='visible'||!window._loadOK||!sb||!window.currentUser?.email)return;
   try{const r=await sb.from('user_data').select(window._revCol?'rev':'state').eq('user_email',window.currentUser.email).single();
-    const rr=window._revCol?(r.data?.rev||0):(r.data?.state?._rev||0);if(rr&&rr>window._baseRev)onConflict();}catch(e){}
+    const rr=window._revCol?(r.data?.rev||0):(r.data?.state?._rev||0);if(rr&&rr>window._baseRev&&rr!==window._pendingRev&&!window._saving)onConflict();}catch(e){}
 });
 
 /* ── Respaldos ──
@@ -8445,6 +8449,7 @@ body.light .cl-card{background:#fff;box-shadow:0 12px 32px rgba(15,35,54,.18)}
 .cl-tabs .sp{flex:1}
 .cl-stage{flex:1;min-height:0;border-radius:12px;overflow:hidden;position:relative;background:var(--s2);border:1px solid var(--br);border-top:2px solid color-mix(in srgb,var(--gc) 80%,transparent);border-bottom:2px solid color-mix(in srgb,var(--gc) 80%,transparent)}
 .cl-stage iframe{width:100%;height:100%;border:0;display:block;background:#fff}
+.cl-cvw{position:absolute;left:12px;right:12px;bottom:12px;z-index:3;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;border-radius:10px;background:var(--s1,#121821);border:1px solid color-mix(in srgb,#e8a23a 60%,transparent);color:var(--tp);font-size:12.5px;box-shadow:0 6px 24px rgba(0,0,0,.35)}.cl-cvw input{flex:1;min-width:220px;padding:7px 10px;border-radius:8px;border:1px solid var(--br);background:var(--s2);color:var(--tp);font-size:12.5px}.cl-cvw button{padding:7px 11px;border-radius:8px;border:1px solid var(--br);background:var(--ac);color:#fff;font-weight:700;font-size:12px;cursor:pointer}.cl-cvw button.x{background:transparent;color:var(--ts);padding:6px}
 .cl-stage>img{width:100%;height:100%;object-fit:contain}
 .cl-pane{position:absolute;inset:0;overflow:auto;padding:clamp(18px,3vw,44px);display:flex;flex-direction:column;gap:14px}
 .cl-pane>:first-child{margin-top:auto}.cl-pane>:last-child{margin-bottom:auto}
@@ -8486,7 +8491,7 @@ function build(){if($('clase'))return;css();const d=document.createElement('div'
   <div class="cl-stagewrap"><div class="cl-tabs" id="cl-tabs"></div><div class="cl-stage" id="cl-stage"></div></div></div>
  <div class="cl-bot" id="cl-bot"></div>`;document.body.appendChild(d);
  document.addEventListener('keydown',e=>{if(!d.classList.contains('show'))return;const t=(e.target.tagName||'');if(/INPUT|TEXTAREA|SELECT/.test(t))return;
-  if(e.key==='Escape'){if(document.body.classList.contains('laser-on')||$('anotar-cv')||$('cl-ibm'))return;close();}
+  if(e.key==='Escape'){return;}
   else if(e.key==='ArrowRight'&&!e.altKey&&!$('anotar-cv')){go(1);}else if(e.key==='ArrowLeft'&&!$('anotar-cv')){go(-1);}});}
 function themeOf(l){return themeInfo(l.theme)||{k:l.theme||'',c:'#35b8d8'};}
 function groups(){return sortedGroups(C.g);}
@@ -8545,9 +8550,11 @@ function renderStage(){const l=C.l,g=C.g,t=themeOf(l),u=unitIB(g,t.k),L=lessonIB
   `<span class="sp"></span><button onclick="CDClase.dock()" title="Abre el recurso en una ventana al lado derecho; la clase queda a la izquierda. Sirve cuando el sitio no se deja incrustar.">${I('panel')} Ventana acoplada</button><button onclick="CDClase.old()" title="Abrir esta clase con el visor de siempre">Visor anterior</button>`+
   (cur&&cur.url?`<a class="b" href="${escA(cur.type==='canva'?canvaOpenUrl(cur.url):cur.url)}" target="_blank" rel="noopener">Abrir en otra pestaña ${I('ext')}</a>`:'');}
  if(!cur){st.innerHTML=pane(`<div class="cl-eyebrow"><span class="cl-chip a">Desarrollo</span></div><h1 class="cl-h1" style="font-size:clamp(26px,3.6vw,48px)">${E(l.title||'')}</h1>${P.des?`<div class="cl-goal-t">${E(P.des)}</div>`:''}<div class="cl-v">Esta clase no tiene presentación ni recursos. Agrégalos en la ficha de la clase.</div>`);}
- else if(cur.type==='link'||noEmbed(cur)||(cur.type==='canva'&&!canvaOk(cur.url))){st.innerHTML=pane(`<h1 class="cl-h1" style="font-size:clamp(26px,3.6vw,48px)">${E(cur.title)}</h1>${P.des?`<div class="cl-goal-t">${E(P.des)}</div>`:''}<a class="cl-go" href="${escA(cur.url)}" target="_blank" rel="noopener">Abrir ${I('ext')}</a><div class="cl-v">Este sitio no se puede mostrar dentro de la página; se abre en una pestaña nueva.</div>`);}
+ else if(cur.type==='link'||noEmbed(cur)||(cur.type==='canva'&&!canvaOk(cur.url))){st.innerHTML=pane(`<h1 class="cl-h1" style="font-size:clamp(26px,3.6vw,48px)">${E(cur.title)}</h1>${P.des?`<div class="cl-goal-t">${E(P.des)}</div>`:''}<a class="cl-go" href="${escA(cur.url)}" target="_blank" rel="noopener">Abrir ${I('ext')}</a><div class="cl-v">${cur.type==='canva'?'Este enlace de Canva es corto (canva.link) o no es de un diseño, y no se puede mostrar dentro. Pega aquí el enlace de <b>Compartir → Más → Insertar</b> y queda guardado en esta clase:':'Este sitio no se puede mostrar dentro de la página; se abre en una pestaña nueva.'}</div>${cur.type==='canva'?`<div class="cl-cvw" style="position:static"><input id="cl-cvw-in" placeholder="https://www.canva.com/design/…/view?embed"><button onclick="CDClase.fixCanva()">Guardar</button><button onclick="CDClase.dock()">Ventana acoplada</button></div>`:''}`);}
  else if(cur.type==='image'){st.innerHTML=`<img src="${escA(cur.url)}" alt="${escA(cur.title)}">`;}
- else{st.innerHTML=`<iframe src="${escA(buildEmbedUrl(cur.url,cur.type))}" allowfullscreen allow="fullscreen;autoplay;encrypted-media"></iframe>`;}}
+ else{st.innerHTML=`<iframe src="${escA(buildEmbedUrl(cur.url,cur.type))}" ${embedSandbox(cur)}allowfullscreen allow="fullscreen;autoplay;encrypted-media"></iframe>`+(canvaEdit(cur)?`<div class="cl-cvw" id="cl-cvw"><b>Este enlace de Canva es de edición.</b> Canva puede bloquearlo aquí (error 403). Pega el enlace de <b>Compartir → Más → Insertar</b>:
+   <input id="cl-cvw-in" placeholder="https://www.canva.com/design/…/view?embed"><button onclick="CDClase.fixCanva()">Guardar</button><button onclick="CDClase.dock()">Ventana acoplada</button><button class="x" onclick="this.parentNode.remove()" title="Ocultar">${I('x')}</button></div>`:'');}}
+function canvaEdit(r){return r&&(r.type==='canva'||/canva\.com\/design\//i.test(r.url||''))&&/canva\.com\/design\/[^?#]*\/edit/i.test(r.url||'');}
 function noEmbed(r){const u=(r.url||'').toLowerCase();return /drive\.google\.com\/(drive|folderview|corp)|drive\.google\.com\/open\?|docs\.google\.com\/forms|accounts\.google\.com/.test(u)||/^https?:\/\/drive\.google\.com\/?$/.test(u);}
 window.addEventListener('beforeunload',e=>{const d=document.getElementById('clase');if(d&&d.classList.contains('show')){e.preventDefault();e.returnValue='';}});
 function renderBot(){const ph=['Apertura','Desarrollo','Cierre'];const light=document.body.classList.contains('light');
@@ -8590,6 +8597,12 @@ window.CDClase={dock:()=>{const src=projSources(lessonToProj(C.l));const cur=src
  toggleObj:()=>{C.ibOpen=!C.ibOpen;renderObj();},ib:()=>{C.ibOpen=false;renderObj();ibModal();},ibSave,
  rail:()=>{C.rail=!C.rail;renderRail();renderBot();},theme:()=>{toggleTheme();wm();renderBot();},
  full:()=>{const el=$('clase');if(document.fullscreenElement)document.exitFullscreen?.();else el.requestFullscreen?.().catch(()=>{});},
+ fixCanva:()=>{let v=($('cl-cvw-in')?.value||'').trim();{const s=v.match(/src=["']([^"']+)["']/i);if(s)v=s[1].replace(/&amp;/g,'&');}if(!/canva\.com\/design\//i.test(v)){showToast('Pega un enlace de Canva (Compartir → Más → Insertar)');return;}
+  if(/\/edit/i.test(v.split('?')[0])){showToast('Ese también es de edición. Usa Compartir → Más → Insertar');return;}
+  const l=C.g.lessons[C.l.id];if(!l)return;
+  if(C.res==='__canva')l.canvaUrl=v;else{const m=/^k(\d+)$/.exec(C.res||'');if(m&&l.links&&l.links[+m[1]])l.links[+m[1]].url=v;else l.canvaUrl=v;}
+  C.l=l;saveState();renderStage();showToast('Enlace de Canva actualizado');},
+ sync:()=>{const d=$('clase');if(!d||!d.classList.contains('show')||!C.g)return;const g=state.grades[C.g.id];if(!g)return;C.g=g;C.list=lessonsOf(g);const l=g.lessons[C.l.id];if(l){C.l=l;C.i=Math.max(0,C.list.findIndex(x=>x.id===l.id));}renderRail();renderObj();renderBot();if(C.phase!==1)renderStage();},
  done:gid=>{setDone(C.l.id,gid,!isDone(C.l,gid));C.l=C.g.lessons[C.l.id];C.list=lessonsOf(C.g);renderStage();renderRail();}};
 window.openProjectLesson=open;
 /* Duplicar clase: copia justo debajo (mismo tema en varias sesiones: Kodable por habilidades, robótica…). Corre los números siguientes. */
