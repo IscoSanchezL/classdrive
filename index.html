@@ -8449,6 +8449,7 @@ body.light .cl-card{background:#fff;box-shadow:0 12px 32px rgba(15,35,54,.18)}
 .cl-tabs .sp{flex:1}
 .cl-stage{flex:1;min-height:0;border-radius:12px;overflow:hidden;position:relative;background:var(--s2);border:1px solid var(--br);border-top:2px solid color-mix(in srgb,var(--gc) 80%,transparent);border-bottom:2px solid color-mix(in srgb,var(--gc) 80%,transparent)}
 .cl-stage iframe{width:100%;height:100%;border:0;display:block;background:#fff}
+.cl-cvw{position:absolute;left:12px;right:12px;bottom:12px;z-index:3;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;border-radius:10px;background:var(--s1,#121821);border:1px solid color-mix(in srgb,#e8a23a 60%,transparent);color:var(--tp);font-size:12.5px;box-shadow:0 6px 24px rgba(0,0,0,.35)}.cl-cvw input{flex:1;min-width:220px;padding:7px 10px;border-radius:8px;border:1px solid var(--br);background:var(--s2);color:var(--tp);font-size:12.5px}.cl-cvw button{padding:7px 11px;border-radius:8px;border:1px solid var(--br);background:var(--ac);color:#fff;font-weight:700;font-size:12px;cursor:pointer}.cl-cvw button.x{background:transparent;color:var(--ts);padding:6px}
 .cl-stage>img{width:100%;height:100%;object-fit:contain}
 .cl-pane{position:absolute;inset:0;overflow:auto;padding:clamp(18px,3vw,44px);display:flex;flex-direction:column;gap:14px}
 .cl-pane>:first-child{margin-top:auto}.cl-pane>:last-child{margin-bottom:auto}
@@ -8551,7 +8552,9 @@ function renderStage(){const l=C.l,g=C.g,t=themeOf(l),u=unitIB(g,t.k),L=lessonIB
  if(!cur){st.innerHTML=pane(`<div class="cl-eyebrow"><span class="cl-chip a">Desarrollo</span></div><h1 class="cl-h1" style="font-size:clamp(26px,3.6vw,48px)">${E(l.title||'')}</h1>${P.des?`<div class="cl-goal-t">${E(P.des)}</div>`:''}<div class="cl-v">Esta clase no tiene presentación ni recursos. Agrégalos en la ficha de la clase.</div>`);}
  else if(cur.type==='link'||noEmbed(cur)||(cur.type==='canva'&&!canvaOk(cur.url))){st.innerHTML=pane(`<h1 class="cl-h1" style="font-size:clamp(26px,3.6vw,48px)">${E(cur.title)}</h1>${P.des?`<div class="cl-goal-t">${E(P.des)}</div>`:''}<a class="cl-go" href="${escA(cur.url)}" target="_blank" rel="noopener">Abrir ${I('ext')}</a><div class="cl-v">Este sitio no se puede mostrar dentro de la página; se abre en una pestaña nueva.</div>`);}
  else if(cur.type==='image'){st.innerHTML=`<img src="${escA(cur.url)}" alt="${escA(cur.title)}">`;}
- else{st.innerHTML=`<iframe src="${escA(buildEmbedUrl(cur.url,cur.type))}" ${embedSandbox(cur)}allowfullscreen allow="fullscreen;autoplay;encrypted-media"></iframe>`;}}
+ else{st.innerHTML=`<iframe src="${escA(buildEmbedUrl(cur.url,cur.type))}" ${embedSandbox(cur)}allowfullscreen allow="fullscreen;autoplay;encrypted-media"></iframe>`+(canvaEdit(cur)?`<div class="cl-cvw" id="cl-cvw"><b>Este enlace de Canva es de edición.</b> Canva puede bloquearlo aquí (error 403). Pega el enlace de <b>Compartir → Más → Insertar</b>:
+   <input id="cl-cvw-in" placeholder="https://www.canva.com/design/…/view?embed"><button onclick="CDClase.fixCanva()">Guardar</button><button onclick="CDClase.dock()">Ventana acoplada</button><button class="x" onclick="this.parentNode.remove()" title="Ocultar">${I('x')}</button></div>`:'');}}
+function canvaEdit(r){return r&&(r.type==='canva'||/canva\.com\/design\//i.test(r.url||''))&&/canva\.com\/design\/[^?#]*\/edit/i.test(r.url||'');}
 function noEmbed(r){const u=(r.url||'').toLowerCase();return /drive\.google\.com\/(drive|folderview|corp)|drive\.google\.com\/open\?|docs\.google\.com\/forms|accounts\.google\.com/.test(u)||/^https?:\/\/drive\.google\.com\/?$/.test(u);}
 window.addEventListener('beforeunload',e=>{const d=document.getElementById('clase');if(d&&d.classList.contains('show')){e.preventDefault();e.returnValue='';}});
 function renderBot(){const ph=['Apertura','Desarrollo','Cierre'];const light=document.body.classList.contains('light');
@@ -8594,6 +8597,11 @@ window.CDClase={dock:()=>{const src=projSources(lessonToProj(C.l));const cur=src
  toggleObj:()=>{C.ibOpen=!C.ibOpen;renderObj();},ib:()=>{C.ibOpen=false;renderObj();ibModal();},ibSave,
  rail:()=>{C.rail=!C.rail;renderRail();renderBot();},theme:()=>{toggleTheme();wm();renderBot();},
  full:()=>{const el=$('clase');if(document.fullscreenElement)document.exitFullscreen?.();else el.requestFullscreen?.().catch(()=>{});},
+ fixCanva:()=>{const v=($('cl-cvw-in')?.value||'').trim();if(!/canva\.com\/design\//i.test(v)){showToast('Pega un enlace de Canva (Compartir → Más → Insertar)');return;}
+  if(/\/edit/i.test(v.split('?')[0])){showToast('Ese también es de edición. Usa Compartir → Más → Insertar');return;}
+  const l=C.g.lessons[C.l.id];if(!l)return;
+  if(C.res==='__canva')l.canvaUrl=v;else{const m=/^k(\d+)$/.exec(C.res||'');if(m&&l.links&&l.links[+m[1]])l.links[+m[1]].url=v;else l.canvaUrl=v;}
+  C.l=l;saveState();renderStage();showToast('Enlace de Canva actualizado');},
  sync:()=>{const d=$('clase');if(!d||!d.classList.contains('show')||!C.g)return;const g=state.grades[C.g.id];if(!g)return;C.g=g;C.list=lessonsOf(g);const l=g.lessons[C.l.id];if(l){C.l=l;C.i=Math.max(0,C.list.findIndex(x=>x.id===l.id));}renderRail();renderObj();renderBot();if(C.phase!==1)renderStage();},
  done:gid=>{setDone(C.l.id,gid,!isDone(C.l,gid));C.l=C.g.lessons[C.l.id];C.list=lessonsOf(C.g);renderStage();renderRail();}};
 window.openProjectLesson=open;
