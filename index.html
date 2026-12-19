@@ -5532,7 +5532,7 @@ function renderProject(){
   }else if(cur.type==='link'||(cur.type==='canva'&&!canvaOk(cur.url))){
     st.innerHTML=`<div class="pj-card"><div class="pj-card-m"></div><div class="pj-card-t">${escH(cur.title)}</div>${c.objective?`<div class="pj-card-o">${escH(c.objective)}</div>`:''}<a class="pj-open" href="${escA(cur.type==='canva'?canvaOpenUrl(cur.url):cur.url)}" target="_blank" rel="noopener">Abrir actividad ↗</a></div>`;
   }else if(cur.type==='image'){st.innerHTML=`<img src="${escA(cur.url)}" alt="${escA(cur.title)}">`;}
-  else{st.innerHTML=`<iframe src="${escA(buildEmbedUrl(cur.url,cur.type))}" allowfullscreen allow="fullscreen;autoplay;encrypted-media"></iframe>`;}
+  else{st.innerHTML=`<iframe src="${escA(buildEmbedUrl(cur.url,cur.type))}" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-presentation allow-downloads" allowfullscreen allow="fullscreen;autoplay;encrypted-media"></iframe>`;}
   document.getElementById('pj-prev').disabled=proj.i===0;
   document.getElementById('pj-next').disabled=proj.i>=proj.list.length-1;
 }
