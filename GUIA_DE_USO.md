@@ -148,16 +148,16 @@ Entra a un salón y abre la pestaña **Progreso** (o pulsa **Evaluar** junto a l
 
 **En cada clase (Evaluar clase)**
 1. Elige la clase y revisa **qué vas a observar**: una sola cosa. Viene con el objetivo de la planeación y puedes cambiarla.
-2. Marca solo las excepciones: **◐ Con ayuda**, **○ Todavía no** o **– Ausente**.
-3. Pulsa **Los que faltan: lo logran solos** únicamente si de verdad los observaste. Si no viste a alguien, déjalo sin marcar: la app te lo recordará.
+2. Marca el nivel de cada estudiante, según la escala de 1 a 7: **○ Evidencia insuficiente** (1–2), **▲ Emergente** (3), **✓ Competente** (4–5) o **★ Dominio** (6–7). Quien no vino es **– Ausente** y no cuenta en su contra. En **Qué significa cada nivel** está la descripción completa.
+3. Para ir rápido, marca primero a los demás y pulsa **Los que faltan: Competente**, únicamente si de verdad los observaste. Si no viste a alguien, déjalo sin marcar: la app te lo recordará.
 4. Con el lápiz añades una nota corta. Abajo anotas qué funcionó y qué cambiar; lo segundo aparece al evaluar la clase siguiente.
 
-**Avance:** quién necesita apoyo (dos «todavía no» en sus últimas tres evidencias), a quién has observado poco y la tendencia de cada uno (sus últimas 3 evidencias frente a las anteriores, desde 4 evidencias).
+**Avance:** quién necesita apoyo (dos «Evidencia insuficiente» en sus últimos tres registros), a quién has observado poco y la tendencia de cada uno (sus últimos 3 registros frente a los anteriores, desde 4 registros).
 
 **Reportes:** individual, del grupo, o el grupo con todos los individuales. Se filtran por periodo, admiten tu comentario y salen a PDF o Excel. Tus notas de clase no se incluyen salvo que marques la casilla: revísalas antes de compartir. El reporte de grupo tiene los nombres de todos, así que no es para enviar a familias.
 
 **Importante**
-- No es una nota: describe lo observado.
+- Registras un nivel, no un número: el rango (4–5, por ejemplo) es una referencia. No reemplaza el reporte oficial de notas.
 - No lo abras en la pantalla que proyectas. Úsalo en tu celular o tableta.
 - Solo tú ves estos datos. No están en el portal de estudiantes, ni los ve el administrador, ni entran en **Exportar** o **Respaldos**: usa **Estudiantes → Descargar copia**.
 - Cada año académico tiene su propio progreso: al activar un año nuevo, los salones empiezan sin estudiantes; si vuelves a un año guardado, ahí sigue lo de ese año.

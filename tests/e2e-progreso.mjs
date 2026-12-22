@@ -55,15 +55,15 @@ t('agrega 5 estudiantes', await p.locator('.pg-ed').count() === 5);
 await p.click('[data-v=eval]'); t('propone la primera clase y su objetivo', await p.inputValue('[data-i=crit]') === 'Coloca y mueve figuras en el plano');
 t('los nombres no ejecutan HTML', await p.locator('.pg-name b').count() === 0);
 await mark(p, 'Ana', 1); await mark(p, 'Beto', 0); await p.click('[data-a=fill]');
-t('completar los que faltan respeta lo ya marcado', await p.locator('.pg-lv .lv-a.on').count() === 3 && await p.locator('.pg-lv .lv-n.on').count() === 1);
+t('completar los que faltan respeta lo ya marcado', await p.locator('.pg-lv .lv-p.on').count() === 3 && await p.locator('.pg-lv .lv-i.on').count() === 1);
 await p.click('[data-a=undo]'); t('deshacer', await p.locator('.pg-lv .on').count() === 2); await p.click('[data-a=fill]');
 await row(p, 'Ana').locator('[data-a=note]').click(); await row(p, 'Ana').locator('.pg-note').fill('Confunde "mover" y girar');
 await p.fill('[data-i=next]', 'Repasar mover y girar'); await p.click('[data-a=done]'); await saved(p);
 t('marcar como dada actualiza la planeación', await p.evaluate(() => !!lessonsOf(state.grades.g5)[0].done.g5A));
-await shot(p, 'evaluar');
+await p.click('.pg-help summary'); await p.waitForTimeout(150); await p.locator('.pg-help').scrollIntoViewIfNeeded(); t('explica los cuatro niveles', await p.locator('.pg-scale > div').count() === 4 && await p.locator('.pg-scale > div').first().isVisible()); await p.locator('.pg-row').last().scrollIntoViewIfNeeded(); await shot(p, 'evaluar'); await p.click('.pg-help summary');
 const go = async (n) => { const v = await p.locator('[data-c=lesson] option').nth(n).getAttribute('value'); await p.selectOption('[data-c=lesson]', v); };
 await go(1); t('muestra lo anotado en la clase anterior', /Repasar mover/.test(await p.textContent('.pg-prev')));
-for (const [i, m] of [[1, [1, 3, 3, 2, 3]], [2, [2, 3, 1, 1, 3]], [3, [3, 3, 1, 1, 2]], [4, [3, 2, 3, 1, 3]]]) { await go(i); const n = ['Ana', 'Beto', 'Carla', 'Diego', 'Eva']; for (let k = 0; k < 5; k++) await mark(p, n[k], m[k]); }
+for (const [i, m] of [[1, [1, 3, 3, 2, 3]], [2, [2, 3, 1, 1, 3]], [3, [3, 3, 1, 1, 2]], [4, [4, 2, 3, 1, 4]]]) { await go(i); const n = ['Ana', 'Beto', 'Carla', 'Diego', 'Eva']; for (let k = 0; k < 5; k++) await mark(p, n[k], m[k]); }
 t('la nota no se arrastra a clases posteriores', await p.locator('.pg-prev').count() === 0);
 await saved(p); t('al terminar no quedan nombres en el navegador', await p.evaluate(() => !Object.keys(localStorage).some((k) => k.startsWith('cd-prog-'))));
 await p.click('[data-v=group]');
@@ -72,7 +72,7 @@ t('avance: Ana avanza', /Avanza/.test(await p.locator('.pg-t tr', { hasText: 'An
 
 await p.locator('.pg-t tr', { hasText: 'Ana' }).locator('[data-a=report]').click();
 let txt = await p.textContent('.pg-page');
-t('reporte individual: conteo correcto', /5 de 5 clases/.test(txt) && /sin ayuda en 2 clases y con ayuda en 1 clase/.test(txt) && /En 2 clases todavía/.test(txt), txt.slice(0, 400));
+t('reporte individual: conteo correcto', /5 de 5 clases/.test(txt) && /Dominio en 1 clase, Competente en 1 clase, Emergente en 1 clase, Evidencia insuficiente en 2 clases/.test(txt), txt.slice(0, 400));
 t('reporte individual: no aparece ningún otro estudiante', !/Beto|Carla|Diego|Eva/.test(txt));
 t('las notas privadas no salen por defecto', !/Confunde/.test(txt));
 await p.check('[data-c=notes]'); t('las notas salen si las pide', /Confunde/.test(await p.textContent('.pg-page')));
@@ -80,7 +80,7 @@ await p.uncheck('[data-c=notes]'); await p.click('.pg-cm'); await p.keyboard.typ
 if (SHOTS) await p.pdf({ path: path.join(SHOTS, 'individual.pdf'), format: 'Letter' });
 await p.selectOption('[data-c=rper]', 'P2'); t('filtro por periodo', /2 de 2 clases/.test(await p.textContent('.pg-page')));
 await p.selectOption('[data-c=rper]', ''); t('el comentario se conserva', /entusiasmo/.test(await p.textContent('.pg-cm')));
-await p.selectOption('[data-c=k]', 'group'); txt = await p.textContent('.pg-page'); t('reporte de grupo', /5 estudiantes, 5 clases/.test(txt) && /24 evidencias/.test(txt), txt.slice(0, 300)); await shot(p, 'grupo');
+await p.selectOption('[data-c=k]', 'group'); txt = await p.textContent('.pg-page'); t('reporte de grupo', /5 estudiantes, 5 clases/.test(txt) && /24 observaciones/.test(txt), txt.slice(0, 300)); await shot(p, 'grupo');
 await p.selectOption('[data-c=k]', 'full'); t('grupo + individuales: 6 hojas', await p.locator('.pg-page').count() === 6);
 const pdf = await p.pdf({ format: 'Letter', ...(SHOTS ? { path: path.join(SHOTS, 'completo.pdf') } : {}) });
 t('el PDF tiene una hoja por reporte', (pdf.toString('latin1').match(/\/Type\s*\/Page\b/g) || []).length === 6, (pdf.toString('latin1').match(/\/Type\s*\/Page\b/g) || []).length);
@@ -93,21 +93,21 @@ t('el portal público, la planeación y los respaldos no llevan nombres', await 
 const c = await session(ME, { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
 await c.evaluate(() => pgOpen('g5', 'g5A', lessonsOf(state.grades.g5)[4].id)); await c.waitForSelector('.pg-row');
 t('celular: ve lo guardado en el computador', await c.locator('.pg-lv .on').count() === 5);
-t('celular: no se desborda a lo ancho', await c.evaluate(() => document.getElementById('pg').scrollWidth <= document.getElementById('pg').clientWidth + 1 && document.getElementById('pg').getBoundingClientRect().right <= innerWidth)); await shot(c, 'celular');
+t('celular: no se desborda a lo ancho', await c.evaluate(() => document.getElementById('pg').scrollWidth <= document.getElementById('pg').clientWidth + 1 && document.getElementById('pg').getBoundingClientRect().right <= innerWidth)); await c.locator('.pg-row').first().scrollIntoViewIfNeeded(); await c.evaluate(() => document.querySelector('.pg-row').scrollIntoView()); await shot(c, 'celular');
 t('celular: el menú empieza cerrado', !(await c.isVisible('#sidebar'))); await c.click('#mb-btn'); await c.waitForTimeout(300); await c.locator('.grp-row', { hasText: '5°A' }).click(); await c.waitForTimeout(300);
 t('celular: el menú abre un salón y se cierra', !(await c.isVisible('#sidebar')) && await c.isVisible('#cls-list2')); await shot(c, 'celular-clases');
 await c.click('#tab-btn-progress'); await c.waitForSelector('.pg-row'); await c.selectOption('[data-c=lesson]', { index: 4 });
 await p.click('[data-v=eval]'); await go(4); await Promise.all([mark(p, 'Diego', 3), mark(c, 'Eva', 1)]); await saved(p); await saved(c);
 await p.reload(); await p.waitForFunction(() => window._loadOK === true); await p.waitForTimeout(700);
 await p.evaluate(() => pgOpen('g5', 'g5A', lessonsOf(state.grades.g5)[4].id)); await p.waitForSelector('.pg-row');
-t('los dos registros simultáneos se conservan', await row(p, 'Diego').locator('.lv-a.on').count() === 1 && await row(p, 'Eva').locator('.lv-n.on').count() === 1);
+t('los dos registros simultáneos se conservan', await row(p, 'Diego').locator('.lv-p.on').count() === 1 && await row(p, 'Eva').locator('.lv-i.on').count() === 1);
 
 // Sin conexión
 await c.evaluate(() => window.__net(false)); await mark(c, 'Ana', 2);
 t('sin conexión: queda en el equipo', await c.evaluate(() => Object.keys(localStorage).some((k) => k.startsWith('cd-prog-'))));
 await c.waitForTimeout(1500); await c.reload(); await c.waitForFunction(() => window._loadOK === true); await c.waitForTimeout(700);
 await c.evaluate(() => pgOpen('g5', 'g5A', lessonsOf(state.grades.g5)[4].id)); await c.waitForSelector('.pg-row'); await saved(c);
-t('al volver la conexión se sube lo pendiente', await row(c, 'Ana').locator('.lv-h.on').count() === 1 && await c.evaluate(() => !Object.keys(localStorage).some((k) => k.startsWith('cd-prog-'))));
+t('al volver la conexión se sube lo pendiente', await row(c, 'Ana').locator('.lv-e.on').count() === 1 && await c.evaluate(() => !Object.keys(localStorage).some((k) => k.startsWith('cd-prog-'))));
 
 // Copia, vaciar y restaurar
 await p.click('[data-v=list]'); [dl] = await Promise.all([p.waitForEvent('download'), p.click('[data-a=clear]')]); const copia = await dl.path();
@@ -127,7 +127,7 @@ t('volver al año anterior: siguen los 5 y sus marcas', await p.locator('.pg-row
 // Inglés, tema claro, botones de entrada
 await p.evaluate(() => { selectGroup('g5', 'g5A'); }); t('la lista de clases ofrece Evaluar', await p.locator('#cls-list2 button', { hasText: 'Evaluar' }).count() >= 1);
 await p.locator('#cls-list2 button', { hasText: 'Evaluar' }).first().click(); await p.waitForSelector('.pg-row');
-await p.evaluate(() => { setTheme('light'); I18N.set('en'); }); await p.waitForTimeout(400); t('inglés', /On their own/.test(await p.textContent('#pg'))); await shot(p, 'claro');
+await p.evaluate(() => { setTheme('light'); I18N.set('en'); }); await p.waitForTimeout(400); t('inglés', /Proficient/.test(await p.textContent('#pg'))); await shot(p, 'claro');
 
 // El administrador también usa sus salones; y con reglas sin publicar el aviso es claro
 const a = await session('franksanlo@gmail.com'); await a.evaluate(() => { newLesson(state.grades.g1, { title: 'Ratón', period: 'P1' }); pgOpen('g1', 'g1A'); }); await a.waitForSelector('#pg-names'); t('cuenta administradora: puede registrar su progreso', true);
