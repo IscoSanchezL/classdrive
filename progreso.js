@@ -153,7 +153,7 @@
     if (!V.lid || !lessonLive(V.lid)) V.lid = defaultLesson();
     const l = lessonLive(V.lid), m = o.d.lessons[V.lid] || {}, done = !!(l.done && l.done[o.gid]);
     const ok = new Set(C.evaluated(o.d).map((x) => x.id));
-    const prev = ls.filter((x) => x.n < l.n && o.d.reflect[x.id] && o.d.reflect[x.id].next).pop();
+    const before = ls.filter((x) => x.n < l.n && ok.has(x.id)).pop(), prev = before && (o.d.reflect[before.id] || {}).next ? before : null;   // solo la última clase evaluada
     const r = o.d.reflect[V.lid] || {};
     return `<div class="pg-card pg-les">
         <label class="pg-f"><span>${T('Clase', 'Class')}</span><select class="cx-inp" data-c="lesson">${ls.map((x) => `<option value="${H(x.id)}"${x.id === V.lid ? ' selected' : ''}>${ok.has(x.id) ? '✓ ' : ''}${x.n}. ${H(x.title || T('Sin tema', 'No topic'))}${x.period ? ' · ' + H(x.period) : ''}</option>`).join('')}</select></label>

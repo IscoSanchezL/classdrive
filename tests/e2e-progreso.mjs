@@ -63,6 +63,7 @@ await shot(p, 'evaluar');
 const go = async (n) => { const v = await p.locator('[data-c=lesson] option').nth(n).getAttribute('value'); await p.selectOption('[data-c=lesson]', v); };
 await go(1); t('muestra lo anotado en la clase anterior', /Repasar mover/.test(await p.textContent('.pg-prev')));
 for (const [i, m] of [[1, [1, 3, 3, 2, 3]], [2, [2, 3, 1, 1, 3]], [3, [3, 3, 1, 1, 2]], [4, [3, 2, 3, 1, 3]]]) { await go(i); const n = ['Ana', 'Beto', 'Carla', 'Diego', 'Eva']; for (let k = 0; k < 5; k++) await mark(p, n[k], m[k]); }
+t('la nota no se arrastra a clases posteriores', await p.locator('.pg-prev').count() === 0);
 await saved(p); t('al terminar no quedan nombres en el navegador', await p.evaluate(() => !Object.keys(localStorage).some((k) => k.startsWith('cd-prog-'))));
 await p.click('[data-v=group]');
 t('avance: Diego necesita apoyo', /Diego/.test(await p.locator('.pg-card', { hasText: 'Necesitan apoyo' }).textContent()));
