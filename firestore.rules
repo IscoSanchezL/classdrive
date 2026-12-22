@@ -73,9 +73,9 @@ service cloud.firestore {
         && request.resource.data.data is string && request.resource.data.data.size() < 900000;
     }
 
-    // Resultados de actividades: solo se pueden crear
+    // Resultados de actividades: solo se pueden crear, con sesión verificada y un documento de tamaño acotado
     match /resultados/{id} {
-      allow create: if true;
+      allow create: if mi() != '' && request.resource.data.keys().size() <= 30;
     }
   }
 }
