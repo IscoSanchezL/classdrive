@@ -64,6 +64,15 @@ service cloud.firestore {
       allow create, update, delete: if mi() != '' && (id == mi() || esAdmin());
     }
 
+    // Progreso por estudiante (datos de menores de edad): SOLO el profesor dueño, ni siquiera el
+    // administrador ni el personal con consola. Un documento por salón.
+    match /progreso/{correo}/grupos/{grupo} {
+      allow read, delete: if mi() != '' && correo == mi();
+      allow create, update: if mi() != '' && correo == mi()
+        && request.resource.data.keys().hasOnly(['data', 'grupo', 'updated_at'])
+        && request.resource.data.data is string && request.resource.data.data.size() < 900000;
+    }
+
     // Resultados de actividades: solo se pueden crear
     match /resultados/{id} {
       allow create: if true;
