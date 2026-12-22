@@ -32,7 +32,7 @@ test('lista pegada: numeración, viñetas, tabuladores, vacíos y repetidos', ()
 });
 test('resumen: ausencias y sin marcar no cuentan como evidencia', () => {
   const s = C.summary(base([{ a: 3 }, { a: 0, b: 2 }, { b: 3 }, { a: 1 }]), 'a');
-  assert.deepEqual([s.evaluated, s.seen, s.alone, s.help, s.notyet, s.absent, s.unmarked], [4, 2, 1, 0, 1, 1, 1]);
+  assert.deepEqual([s.evaluated, s.seen, s.c[3], s.c[2], s.c[1], s.absent, s.unmarked], [4, 2, 1, 0, 1, 1, 1]);
   assert.equal(s.few, true); assert.equal(s.trend, 'few');
 });
 test('una clase donde solo hay ausentes no es una clase evaluada', () => assert.equal(C.evaluated(base([{ a: 0, b: 0 }])).length, 0));
@@ -44,10 +44,13 @@ test('apoyo: dos «todavía no» en las últimas tres evidencias', () => {
   const su = (v) => C.summary(base(v.map((l) => ({ a: l }))), 'a').support;
   assert.equal(su([3, 1, 1]), true); assert.equal(su([1, 1, 3, 3]), false); assert.equal(su([1, 0, 1]), true); assert.equal(su([1]), false);
 });
+test('niveles: Competente y Dominio son logro; Emergente e insuficiente, por practicar', () => {
+  const s = C.summary(base([{ a: 4 }, { a: 3 }, { a: 2 }, { a: 1 }]), 'a'); assert.deepEqual(s.strong.map((l) => l.id), ['l0', 'l1']); assert.deepEqual(s.work.map((l) => l.id), ['l2', 'l3']);
+});
 test('periodos y grupo', () => {
   const d = base([{ a: 3, b: 1 }, { a: 3 }, { b: 0, a: 2 }, { a: 1 }]);
   assert.deepEqual(C.periods(d), ['P1', 'P2']); assert.equal(C.summary(d, 'a', 'P2').evaluated, 1);
-  const g = C.group(d, 'P1'); assert.equal(g.lessons.length, 3); assert.deepEqual([g.lessons[0].alone, g.lessons[0].notyet, g.lessons[2].absent], [1, 1, 1]);
+  const g = C.group(d, 'P1'); assert.equal(g.lessons.length, 3); assert.deepEqual([g.lessons[0].c[3], g.lessons[0].c[1], g.lessons[2].c[0]], [1, 1, 1]);
 });
 test('copia: se rechazan archivos ajenos o alterados', () => {
   assert.equal(C.validBackup(base([{ a: 3 }])), true); assert.equal(C.validBackup({ grades: {} }), false); assert.equal(C.validBackup(null), false);

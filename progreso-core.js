@@ -3,14 +3,14 @@
    Un documento por salón:
    { v, cleared, students:{id:{n,name,del,t}},
      lessons:{idClase:{title,n,period,theme,crit,date,t}},      copia corta de la clase: el reporte sobrevive si cambia la planeación
-     marks:{idClase:{idEst:{l,note,t}}},                        l: 3 solo · 2 con ayuda · 1 todavía no · 0 ausente · null sin marcar
+     marks:{idClase:{idEst:{l,note,t}}},                        l: 4 dominio · 3 competente · 2 emergente · 1 evidencia insuficiente · 0 ausente · null sin marcar
      reflect:{idClase:{ok,next,t}}, comments:{'idEst|periodo':{x,t}} }
 
    Cada dato lleva su hora (t). Al unir dos copias gana, dato por dato, la más reciente: así el celular
    y el computador pueden registrar a la vez sin pisarse. */
 (function (root) {
   'use strict';
-  var ABSENT = 0, NOTYET = 1, HELP = 2, ALONE = 3, MIN_EVID = 3;
+  var ABSENT = 0, INSUF = 1, EMERG = 2, PROF = 3, MASTER = 4, MIN_EVID = 3;
 
   function empty() { return { v: 1, cleared: 0, students: {}, lessons: {}, marks: {}, reflect: {}, comments: {} }; }
   function norm(d) { var e = empty(); if (d && typeof d === 'object') Object.keys(e).forEach(function (k) { if (d[k] != null) e[k] = d[k]; }); return e; }
@@ -51,7 +51,7 @@
     return dict(d) && ['students', 'lessons', 'marks', 'reflect', 'comments'].every(function (k) { return dict(d[k]); }) &&
       each(d.students, function (s, k) { return id.test(k) && typeof s.name === 'string'; }) &&
       each(d.lessons, function (l, k) { return id.test(k); }) && each(d.reflect, function (l, k) { return id.test(k); }) && each(d.comments, function () { return true; }) &&
-      each(d.marks, function (m, k) { return id.test(k) && each(m, function (x, s) { return id.test(s) && (x.l == null || [0, 1, 2, 3].indexOf(x.l) >= 0); }); });
+      each(d.marks, function (m, k) { return id.test(k) && each(m, function (x, s) { return id.test(s) && (x.l == null || [0, 1, 2, 3, 4].indexOf(x.l) >= 0); }); });
   }
 
   function students(d) {
@@ -83,7 +83,7 @@
 
   /* Resumen de un estudiante. No es una nota: cuenta niveles y compara lo reciente con lo anterior. */
   function summary(d, sid, period) {
-    var ls = evaluated(d, period), rows = [], c = { 0: 0, 1: 0, 2: 0, 3: 0 };
+    var ls = evaluated(d, period), rows = [], c = { 0: 0, 1: 0, 2: 0, 3: 0, 4: 0 };
     ls.forEach(function (l) {
       var m = d.marks[l.id][sid] || {};
       var lv = m.l == null ? null : m.l; if (lv !== null) c[lv]++;
@@ -94,11 +94,11 @@
     if (v.length >= 4) { var diff = avg(last3) - avg(v.slice(0, -3)); trend = diff >= 0.5 ? 'up' : diff <= -0.5 ? 'down' : 'same'; }
     else if (v.length >= MIN_EVID) trend = 'same';
     return {
-      rows: rows, evaluated: ls.length, seen: ev.length, alone: c[3], help: c[2], notyet: c[1], absent: c[0], unmarked: ls.length - ev.length - c[0],
+      rows: rows, evaluated: ls.length, seen: ev.length, c: c, absent: c[0], unmarked: ls.length - ev.length - c[0],
       trend: trend, few: v.length < MIN_EVID,
-      support: last3.filter(function (x) { return x === NOTYET; }).length >= 2,
-      strong: ev.filter(function (r) { return r.l === ALONE; }).map(function (r) { return r.lesson; }),
-      work: ev.filter(function (r) { return r.l !== ALONE; }).map(function (r) { return r.lesson; })
+      support: last3.filter(function (x) { return x === INSUF; }).length >= 2,
+      strong: ev.filter(function (r) { return r.l >= PROF; }).map(function (r) { return r.lesson; }),
+      work: ev.filter(function (r) { return r.l < PROF; }).map(function (r) { return r.lesson; })
     };
   }
   function group(d, period) {
@@ -106,16 +106,16 @@
     return {
       students: st.map(function (s) { return { s: s, sum: summary(d, s.id, period) }; }),
       lessons: ls.map(function (l) {
-        var c = { 0: 0, 1: 0, 2: 0, 3: 0 };
+        var c = { 0: 0, 1: 0, 2: 0, 3: 0, 4: 0 };
         st.forEach(function (s) { var m = d.marks[l.id][s.id]; if (m && m.l != null) c[m.l]++; });
-        return { lesson: l, alone: c[3], help: c[2], notyet: c[1], absent: c[0], seen: c[1] + c[2] + c[3] };
+        return { lesson: l, c: c, seen: c[1] + c[2] + c[3] + c[4] };
       })
     };
   }
   /* Celda de CSV: comillas y defensa contra fórmulas (=, +, -, @) al abrir en Excel */
   function csvCell(v) { v = String(v == null ? '' : v); if (/^[=+\-@\t\r]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; }
 
-  var api = { ABSENT: ABSENT, NOTYET: NOTYET, HELP: HELP, ALONE: ALONE, MIN_EVID: MIN_EVID, empty: empty, norm: norm, merge: merge, restamp: restamp, validBackup: validBackup,
+  var api = { ABSENT: ABSENT, INSUF: INSUF, EMERG: EMERG, PROF: PROF, MASTER: MASTER, MIN_EVID: MIN_EVID, empty: empty, norm: norm, merge: merge, restamp: restamp, validBackup: validBackup,
     students: students, parseNames: parseNames, evaluated: evaluated, periods: periods, summary: summary, group: group, csvCell: csvCell };
   root.CDProgresoCore = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

@@ -10,15 +10,17 @@
   const T = (es, e) => (en() ? e : es);
   const H = (s) => escH(s == null ? '' : String(s)).replace(/'/g, '&#39;');
   const $ = (s, r) => (r || document).querySelector(s);
+  /* Escala de desempeño 1 a 7 del reporte de notas. d = descripción oficial */
   const LV = [
-    { l: 3, k: 'a', s: '●', n: () => T('Lo logra solo', 'On their own') },
-    { l: 2, k: 'h', s: '◐', n: () => T('Con ayuda', 'With help') },
-    { l: 1, k: 'n', s: '○', n: () => T('Todavía no', 'Not yet') },
-    { l: 0, k: 'x', s: '–', n: () => T('Ausente', 'Absent') }];
-  const lv = (l) => LV.find((x) => x.l === l);
+    { l: 1, k: 'i', s: '○', r: '1–2', n: () => T('Evidencia insuficiente', 'Insufficient evidence'), d: () => T('Todavía no cumple con los objetivos de aprendizaje esperados. Es crítico que desarrolle y evidencie las competencias asociadas para avanzar al siguiente nivel.', 'Does not yet meet the expected learning objectives. It is critical to develop and show the related competencies to move to the next level.') },
+    { l: 2, k: 'e', s: '▲', r: '3', n: () => T('Emergente', 'Emerging'), d: () => T('Cumple parcialmente con los objetivos de aprendizaje esperados con apoyo, pero debe desarrollar autonomía y/o compromiso para avanzar al siguiente nivel.', 'Partially meets the expected learning objectives with support, but needs to develop autonomy and/or commitment to move to the next level.') },
+    { l: 3, k: 'p', s: '✓', r: '4–5', n: () => T('Competente', 'Proficient'), d: () => T('Evidencia cumplimiento con los objetivos de aprendizaje esperados con mínimos errores, pero está preparado para el siguiente nivel.', 'Shows achievement of the expected learning objectives with minimal errors and is ready for the next level.') },
+    { l: 4, k: 'm', s: '★', r: '6–7', n: () => T('Dominio', 'Mastered'), d: () => T('Demuestra compromiso durante todo el proceso y cumple plenamente con los objetivos de aprendizaje esperados.', 'Shows commitment throughout the process and fully meets the expected learning objectives.') }];
+  const ABS = { l: 0, k: 'x', s: '–', r: '', n: () => T('Ausente', 'Absent') };
+  const lv = (l) => (l === 0 ? ABS : LV.find((x) => x.l === l));
   const TREND = {
     up: () => T('↗ Avanza', '↗ Improving'), same: () => T('→ Se mantiene', '→ Steady'),
-    down: () => T('↘ Bajó en las últimas clases', '↘ Lower in recent classes'), few: () => T('Pocas evidencias', 'Little evidence')
+    down: () => T('↘ Bajó en las últimas clases', '↘ Lower in recent classes'), few: () => T('Pocos registros', 'Few records')
   };
   const fdate = (d) => { if (!d) return ''; const x = new Date(d + 'T12:00:00'); return isNaN(x) ? '' : x.toLocaleDateString(I18N.locale(), { day: 'numeric', month: 'short', year: 'numeric' }); };
   const perName = (p) => { const n = periodNum(p); return n ? T('Periodo ', 'Term ') + n : p; };
@@ -163,42 +165,47 @@
         ${prev ? `<div class="pg-prev"><b>${T('Lo que anotaste para hoy', 'Your note for today')}:</b> ${H(o.d.reflect[prev.id].next)}</div>` : ''}
       </div>
       <div class="pg-act"><span id="pg-cnt">${countHtml(st)}</span>
-        <button class="cx-btn" data-a="fill">${T('Los que faltan: lo logran solos', 'Rest: on their own')}</button>
+        <button class="cx-btn" data-a="fill">${T('Los que faltan: Competente', 'Rest: Proficient')}</button>
         ${V.undo && V.undo.lid === V.lid ? `<button class="cx-btn" data-a="undo">${T('Deshacer', 'Undo')}</button>` : ''}
         ${done ? '' : `<button class="cx-btn" data-a="done">${T('✓ Marcar clase como dada', '✓ Mark class as taught')}</button>`}</div>
+      <details class="pg-card pg-help"${V.help ? ' open' : ''}><summary>${T('Qué significa cada nivel', 'What each level means')}</summary>${scaleHtml()}</details>
       <div class="pg-list">${st.map(rowHtml).join('')}</div>
       <div class="pg-card pg-ref"><h4>${T('Para mejorar la próxima clase', 'To improve the next class')}</h4>
         <label class="pg-f"><span>${T('Qué funcionó', 'What worked')}</span><textarea class="cx-inp" rows="2" maxlength="600" data-i="ok">${H(r.ok)}</textarea></label>
         <label class="pg-f"><span>${T('Qué cambiar o retomar', 'What to change or revisit')}</span><textarea class="cx-inp" rows="2" maxlength="600" data-i="next">${H(r.next)}</textarea></label></div>`;
   }
+  const scaleHtml = () => `<div class="pg-scale">${LV.map((x) => `<div class="sc-${x.k}"><b><i>${x.s}</i> ${x.n()}</b><p>${x.d()}</p><span>${x.r}</span></div>`).join('')}</div>`;
   function countHtml(st) {
     const mk = V.cur.d.marks[V.lid] || {}, n = st.filter((s) => mk[s.id] && mk[s.id].l != null).length;
     return `<b>${n}</b> ${T('de', 'of')} ${st.length} ${T('registrados', 'recorded')}`;
   }
+  const lvBtn = (x, m) => `<button class="lv-${x.k}${m.l === x.l ? ' on' : ''}" data-a="mark" data-l="${x.l}" aria-pressed="${m.l === x.l}"${x.d ? ` title="${H(x.d())}"` : ''}><i>${x.s}</i><span>${x.n()}${x.r ? `<small>${x.r}</small>` : ''}</span></button>`;
   function rowHtml(s) {
     const m = (V.cur.d.marks[V.lid] || {})[s.id] || {}, op = V.open[s.id] || m.note;
     return `<div class="pg-row" data-s="${H(s.id)}"><span class="pg-n">${s.n || ''}</span><span class="pg-name">${H(s.name)}</span>
-      <div class="pg-lv" role="group" aria-label="${H(s.name)}">${LV.map((x) => `<button class="lv-${x.k}${m.l === x.l ? ' on' : ''}" data-a="mark" data-l="${x.l}" aria-pressed="${m.l === x.l}"><i>${x.s}</i>${x.n()}</button>`).join('')}</div>
+      <div class="pg-lv" role="group" aria-label="${H(s.name)}">${LV.map((x) => lvBtn(x, m)).join('')}</div>
+      <div class="pg-lv pg-abs">${lvBtn(ABS, m)}</div>
       <button class="pg-nb${m.note ? ' has' : ''}" data-a="note" title="${T('Nota', 'Note')}" aria-label="${T('Nota de', 'Note for')} ${H(s.name)}"><i class="i ic-pen"></i></button>
       ${op ? `<input class="cx-inp pg-note" data-i="note" maxlength="300" value="${H(m.note)}" placeholder="${T('Qué observaste (breve)', 'What you noticed (short)')}">` : ''}</div>`;
   }
 
   const perSel = (d, c) => `<select class="cx-inp pg-per" data-c="${c}" aria-label="${T('Periodo', 'Term')}"><option value="">${T('Todo el año', 'Whole year')}</option>${C.periods(d).map((p) => `<option value="${H(p)}"${V.per === p ? ' selected' : ''}>${H(perName(p))}</option>`).join('')}</select>`;
   function bar(x) {
-    const t = x.seen || 1;
-    return `<span class="pg-bar" role="img" aria-label="${x.alone} ${T('solo', 'alone')}, ${x.help} ${T('con ayuda', 'with help')}, ${x.notyet} ${T('todavía no', 'not yet')}"><i class="b-a" style="width:${x.alone / t * 100}%"></i><i class="b-h" style="width:${x.help / t * 100}%"></i><i class="b-n" style="width:${x.notyet / t * 100}%"></i></span>`;
+    const t = x.seen || 1, a = LV.slice().reverse();
+    return `<span class="pg-bar" role="img" aria-label="${a.map((v) => x.c[v.l] + ' ' + v.n()).join(', ')}">${a.map((v) => `<i class="b-${v.k}" style="width:${x.c[v.l] / t * 100}%"></i>`).join('')}</span>`;
   }
+  const counts = (x) => LV.slice().reverse().map((v) => `<span class="lv-${v.k}">${v.s}</span> ${x.c[v.l]}`).join(' · ');
   function groupHtml() {
     const d = live(), g = C.group(d, V.per);
-    if (!g.lessons.length) return `<div class="pg-act">${perSel(d, 'per')}</div><div class="pg-empty"><h3>${T('Aún no hay evidencias', 'No evidence yet')}</h3><p>${T('Evalúa una clase y aquí verás el avance de cada estudiante.', 'Assess a class and each student’s progress will show here.')}</p></div>`;
+    if (!g.lessons.length) return `<div class="pg-act">${perSel(d, 'per')}</div><div class="pg-empty"><h3>${T('Aún no hay registros', 'No records yet')}</h3><p>${T('Evalúa una clase y aquí verás el avance de cada estudiante.', 'Assess a class and each student’s progress will show here.')}</p></div>`;
     const sup = g.students.filter((x) => x.sum.support), few = g.students.filter((x) => x.sum.few && !x.sum.support);
     const names = (a) => (a.length ? a.map((x) => `<button class="pg-chip" data-a="report" data-k="one" data-s="${H(x.s.id)}">${H(x.s.name)}</button>`).join('') : `<span class="cx-muted">${T('Nadie por ahora', 'No one for now')}</span>`);
     return `<div class="pg-act">${perSel(d, 'per')}<span class="cx-muted">${g.lessons.length} ${g.lessons.length === 1 ? T('clase evaluada', 'class assessed') : T('clases evaluadas', 'classes assessed')}</span></div>
-      <div class="pg-two"><div class="pg-card"><h4>${T('Necesitan apoyo', 'Need support')}</h4><p class="cx-muted">${T('«Todavía no» en 2 de sus últimas 3 evidencias', '“Not yet” in 2 of their last 3 records')}</p>${names(sup)}</div>
-      <div class="pg-card"><h4>${T('Obsérvalos en la próxima clase', 'Watch them next class')}</h4><p class="cx-muted">${T('Tienen menos de 3 evidencias', 'They have fewer than 3 records')}</p>${names(few)}</div></div>
+      <div class="pg-two"><div class="pg-card"><h4>${T('Necesitan apoyo', 'Need support')}</h4><p class="cx-muted">${T('«Evidencia insuficiente» en 2 de sus últimos 3 registros', '“Insufficient evidence” in 2 of their last 3 records')}</p>${names(sup)}</div>
+      <div class="pg-card"><h4>${T('Obsérvalos en la próxima clase', 'Watch them next class')}</h4><p class="cx-muted">${T('Los has observado menos de 3 veces', 'Observed fewer than 3 times')}</p>${names(few)}</div></div>
       <div class="pg-card pg-tw"><table class="pg-t"><thead><tr><th>${T('Estudiante', 'Student')}</th><th>${T('Niveles', 'Levels')}</th><th>${T('Observado', 'Observed')}</th><th>${T('Tendencia', 'Trend')}</th><th></th></tr></thead><tbody>
-      ${g.students.map((x) => `<tr><td><b>${H(x.s.name)}</b></td><td>${x.sum.seen ? bar(x.sum) + `<small>${x.sum.alone} ● · ${x.sum.help} ◐ · ${x.sum.notyet} ○</small>` : '—'}</td><td>${x.sum.seen}/${x.sum.evaluated}</td><td>${TREND[x.sum.trend]()}</td><td><button class="cx-btn" data-a="report" data-k="one" data-s="${H(x.s.id)}">${T('Reporte', 'Report')}</button></td></tr>`).join('')}</tbody></table></div>
-      <p class="cx-muted">● ${LV[0].n()} · ◐ ${LV[1].n()} · ○ ${LV[2].n()}. ${T('No es una nota: resume lo que registraste en clase.', 'Not a grade: it sums up what you recorded in class.')}</p>`;
+      ${g.students.map((x) => `<tr><td><b>${H(x.s.name)}</b></td><td>${x.sum.seen ? bar(x.sum) + `<small>${counts(x.sum)}</small>` : '—'}</td><td>${x.sum.seen}/${x.sum.evaluated}</td><td>${TREND[x.sum.trend]()}</td><td><button class="cx-btn" data-a="report" data-k="one" data-s="${H(x.s.id)}">${T('Reporte', 'Report')}</button></td></tr>`).join('')}</tbody></table></div>
+      <p class="cx-muted">${LV.map((x) => `<span class="lv-${x.k}">${x.s}</span> ${x.n()} (${x.r})`).join(' · ')}</p>`;
   }
   function listHtml(st) {
     return `<div class="pg-card"><h4>${T('Agregar estudiantes', 'Add students')}</h4>
@@ -233,7 +240,7 @@
     fill() {
       const mk = V.cur.d.marks[V.lid] || {}, ids = C.students(V.cur.d).filter((s) => !mk[s.id] || mk[s.id].l == null).map((s) => s.id);
       if (!ids.length) { showToast(T('Ya están todos registrados', 'Everyone is already recorded')); return; }
-      ids.forEach((id) => setMark(id, { l: C.ALONE })); V.undo = { lid: V.lid, ids }; touch(V.cur); render();
+      ids.forEach((id) => setMark(id, { l: C.PROF })); V.undo = { lid: V.lid, ids }; touch(V.cur); render();
     },
     undo() { const u = V.undo; V.undo = null; if (u) { u.ids.forEach((id) => setMark(id, { l: null })); touch(V.cur); } render(); },
     done() { setDone(V.lid, V.cur.gid, true); showToast(T('Marcada como dada ✓', 'Marked as taught ✓')); },
@@ -271,6 +278,7 @@
     const b = e.target.closest('#pg [data-a]'); if (!b || b.disabled || !V.cur) return;
     const r = b.closest('[data-s]'); ACT[b.dataset.a](b, r && r.dataset.s);
   });
+  document.addEventListener('toggle', (e) => { if (e.target.classList && e.target.classList.contains('pg-help')) V.help = e.target.open; }, true);
   document.addEventListener('change', (e) => {
     const el = e.target; if (!el.closest || !el.closest('#pg') || !V.cur) return;
     if (el.id === 'pg-file') { restoreFile(el); return; }
@@ -323,8 +331,8 @@
     },
     prev() { step(-1); }, next() { step(1); },
     csv() {
-      const d = live(), g = C.group(d, V.per), rows = [[T('N.º', 'No.'), T('Estudiante', 'Student'), ...g.lessons.map((x) => x.lesson.n + '. ' + x.lesson.title), LV[0].n(), LV[1].n(), LV[2].n(), LV[3].n(), T('Tendencia', 'Trend')]];
-      g.students.forEach((x) => rows.push([x.s.n, x.s.name, ...x.sum.rows.map((r) => (r.l == null ? '' : lv(r.l).n())), x.sum.alone, x.sum.help, x.sum.notyet, x.sum.absent, TREND[x.sum.trend]().replace(/^\W+/, '')]));
+      const d = live(), g = C.group(d, V.per), rows = [[T('N.º', 'No.'), T('Estudiante', 'Student'), ...g.lessons.map((x) => x.lesson.n + '. ' + x.lesson.title), ...LV.map((x) => x.n()), ABS.n(), T('Tendencia', 'Trend')]];
+      g.students.forEach((x) => rows.push([x.s.n, x.s.name, ...x.sum.rows.map((r) => (r.l == null ? '' : lv(r.l).n())), ...LV.map((v) => x.sum.c[v.l]), x.sum.absent, TREND[x.sum.trend]().replace(/^\W+/, '')]));
       save('\ufeff' + rows.map((r) => r.map(C.csvCell).join(en() ? ',' : ';')).join('\r\n'), fileName('.csv'), 'text/csv;charset=utf-8');
     }
   };
@@ -345,33 +353,33 @@
   }
   const head = (t, sub) => `<header><div><small>${H(($('#sb-app-sub') || {}).textContent || '')}</small><h1>${t}</h1><p>${sub}</p></div><div class="pg-hr">${H((window.currentUser && window.currentUser.displayName) || '')}<br>${fdate(todayIso())}</div></header>`;
   const perTxt = () => (V.per ? perName(V.per) : T('Todo el año', 'Whole year')) + ' ' + V.cur.year;
-  const legend = () => `<p class="pg-leg">${LV.map((x) => `<span class="lv-${x.k}">${x.s}</span> ${x.n()}`).join(' &nbsp; ')}. ${T('Describe lo observado en clase; no es una calificación.', 'Describes what was observed in class; it is not a grade.')}</p>`;
+  const legend = () => `<div class="pg-leg"><h2>${T('Escala de desempeño', 'Performance scale')}</h2><table>${LV.map((x) => `<tr><td class="pg-nw"><span class="lv-${x.k}">${x.s}</span> <b>${x.n()}</b></td><td class="pg-nw">${x.r}</td><td>${x.d()}</td></tr>`).join('')}</table><p>– ${ABS.n()}. ${T('Los números indican el rango de la escala de 1 a 7. Este seguimiento de clase no reemplaza el reporte oficial de notas.', 'Numbers show the range on the 1 to 7 scale. This class record does not replace the official grade report.')}</p></div>`;
   const times = (n) => T(n + (n === 1 ? ' clase' : ' clases'), n + (n === 1 ? ' class' : ' classes'));
 
   function onePage(d, s) {
     const x = C.summary(d, s.id, V.per), cm = (d.comments[s.id + '|' + V.per] || {}).x || '', first = String(s.name).split(' ')[0];
     let txt;
-    if (!x.seen) txt = T(`Todavía no hay evidencias registradas de ${first} en este lapso.`, `There are no records for ${first} in this period yet.`);
+    if (!x.seen) txt = T(`Todavía no hay registros de ${first} en este lapso.`, `There are no records for ${first} in this period yet.`);
     else {
-      const parts = [[x.alone, T('sin ayuda', 'independently')], [x.help, T('con ayuda', 'with help')]].filter((p) => p[0]).map((p) => p[1] + T(' en ', ' in ') + times(p[0]));
-      txt = T(`Hay evidencias de ${first} en ${x.seen} de ${times(x.evaluated)} con registro. `, `There are records for ${first} in ${x.seen} of ${times(x.evaluated)} assessed. `)
-        + (parts.length ? T('Alcanzó lo esperado ', 'Met the goal ') + parts.join(T(' y ', ' and ')) + '. ' : '')
-        + (x.notyet ? T(`En ${times(x.notyet)} todavía está en proceso. `, `In ${times(x.notyet)} the goal is still in progress. `) : '')
+      const parts = LV.slice().reverse().filter((v) => x.c[v.l]).map((v) => v.n() + T(' en ', ' in ') + times(x.c[v.l]));
+      txt = T(`Hay registros de ${first} en ${x.seen} de ${times(x.evaluated)} ${x.evaluated === 1 ? 'evaluada' : 'evaluadas'}. `, `There are records for ${first} in ${x.seen} of ${times(x.evaluated)} assessed. `)
+        + T('Nivel de desempeño: ', 'Performance level: ') + parts.join(', ') + '. '
         + (x.absent ? T(`Ausencias en clases evaluadas: ${x.absent}. `, `Absences in assessed classes: ${x.absent}. `) : '')
-        + (x.few ? T('Aún hay pocas evidencias para describir una tendencia.', 'There is not enough evidence yet to describe a trend.') : '');
+        + (x.few ? T('Aún hay pocos registros para describir una tendencia.', 'There are not enough records yet to describe a trend.') : '');
     }
     const li = (a) => a.slice(-4).reverse().map((l) => `<li>${H(l.crit || l.title)}</li>`).join('');
     return `<section class="pg-page">${head(H(s.name), T('Reporte individual de Tecnología', 'Individual Technology report') + ' · ' + H(V.cur.name) + ' · ' + H(perTxt()))}
       <p class="pg-sum">${H(txt)}</p>
-      ${x.seen ? `<div class="pg-kp">${LV.slice(0, 3).map((l) => `<div class="lv-${l.k}"><b>${x[{ a: 'alone', h: 'help', n: 'notyet' }[l.k]]}</b>${l.s} ${l.n()}</div>`).join('')}<div><b class="pg-tr">${TREND[x.trend]()}</b>${T('Últimas 3 evidencias frente a las anteriores', 'Last 3 records compared with earlier ones')}</div></div>
+      ${x.seen ? `<div class="pg-kp">${LV.map((l) => `<div class="sc-${l.k}"><b>${x.c[l.l]}</b>${l.s} ${l.n()}</div>`).join('')}<div><b class="pg-tr">${TREND[x.trend]()}</b>${T('Últimos 3 registros frente a los anteriores', 'Last 3 records compared with earlier ones')}</div></div>
       <div class="pg-cols"><div><h2>${T('Lo que ya logra', 'What they can do')}</h2><ul>${li(x.strong) || `<li>${T('En construcción', 'In progress')}</li>`}</ul></div><div><h2>${T('Para seguir practicando', 'To keep practising')}</h2><ul>${li(x.work) || `<li>${T('Sin pendientes en este lapso', 'Nothing pending in this period')}</li>`}</ul></div></div>
-      <h2>${T('Clase por clase', 'Class by class')}</h2><table class="pg-rt"><thead><tr><th>${T('Fecha', 'Date')}</th><th>${T('Clase y lo que se observó', 'Class and what was observed')}</th><th>${T('Unidad', 'Unit')}</th><th>${T('Nivel', 'Level')}</th></tr></thead><tbody>${x.rows.map((r) => `<tr><td>${fdate(r.lesson.date)}</td><td><b>${r.lesson.n}. ${H(r.lesson.title)}</b>${r.lesson.crit ? `<br>${H(r.lesson.crit)}` : ''}${R.notes && r.note ? `<br><i>${T('Nota', 'Note')}: ${H(r.note)}</i>` : ''}</td><td>${H(window.I18N ? I18N.translate(r.lesson.theme || '') : r.lesson.theme)}</td><td class="pg-nw">${r.l == null ? T('Sin registro', 'No record') : `<span class="lv-${lv(r.l).k}">${lv(r.l).s}</span> ${lv(r.l).n()}`}</td></tr>`).join('')}</tbody></table>` : ''}
+      <h2>${T('Clase por clase', 'Class by class')}</h2><table class="pg-rt"><thead><tr><th>${T('Fecha', 'Date')}</th><th>${T('Clase y lo que se observó', 'Class and what was observed')}</th><th>${T('Unidad', 'Unit')}</th><th>${T('Nivel', 'Level')}</th></tr></thead><tbody>${x.rows.map((r) => `<tr><td>${fdate(r.lesson.date)}</td><td><b>${r.lesson.n}. ${H(r.lesson.title)}</b>${r.lesson.crit ? `<br>${H(r.lesson.crit)}` : ''}${R.notes && r.note ? `<br><i>${T('Nota', 'Note')}: ${H(r.note)}</i>` : ''}</td><td>${H(window.I18N ? I18N.translate(r.lesson.theme || '') : r.lesson.theme)}</td><td class="pg-nw">${r.l == null ? T('Sin registro', 'No record') : `<span class="lv-${lv(r.l).k}">${lv(r.l).s}</span> ${lv(r.l).n()}${lv(r.l).r ? ` (${lv(r.l).r})` : ''}`}</td></tr>`).join('')}</tbody></table>` : ''}
       <h2 class="${cm ? '' : 'pg-noprint'}">${T('Comentario del docente', 'Teacher’s comment')}</h2><div class="pg-cm${cm ? '' : ' pg-noprint'}" contenteditable="true" role="textbox" aria-multiline="true" data-cm="${H(s.id)}" data-ph="${T('Escribe aquí un comentario para este reporte (se guarda solo)…', 'Write a comment for this report (saved automatically)…')}">${H(cm)}</div>${x.seen ? legend() : ''}</section>`;
   }
   function groupPage(d) {
     const g = C.group(d, V.per), by = (f) => g.students.filter((x) => f(x.sum)).map((x) => H(x.s.name)).join(', ') || T('Nadie por ahora', 'No one for now');
-    if (!g.lessons.length) return `<section class="pg-page">${head(H(V.cur.name), T('Reporte del grupo', 'Group report') + ' · ' + H(perTxt()))}<p class="pg-sum">${T('Todavía no hay evidencias registradas en este lapso.', 'There are no records in this period yet.')}</p></section>`;
-    const tot = g.lessons.reduce((a, x) => ({ alone: a.alone + x.alone, help: a.help + x.help, notyet: a.notyet + x.notyet, seen: a.seen + x.seen }), { alone: 0, help: 0, notyet: 0, seen: 0 });
+    if (!g.lessons.length) return `<section class="pg-page">${head(H(V.cur.name), T('Reporte del grupo', 'Group report') + ' · ' + H(perTxt()))}<p class="pg-sum">${T('Todavía no hay registros en este lapso.', 'There are no records in this period yet.')}</p></section>`;
+    const tot = { seen: 0, c: { 1: 0, 2: 0, 3: 0, 4: 0 } };
+    g.lessons.forEach((x) => { tot.seen += x.seen; LV.forEach((v) => { tot.c[v.l] += x.c[v.l]; }); });
     const pct = (n) => Math.round(n * 100 / tot.seen) + ' %';
     let mats = '';
     for (let i = 0; i < g.lessons.length; i += 16) {
@@ -380,10 +388,10 @@
     }
     const refl = g.lessons.map((x) => [x.lesson, d.reflect[x.lesson.id]]).filter((x) => x[1] && (x[1].ok || x[1].next));
     return `<section class="pg-page">${head(H(V.cur.name), T('Reporte del grupo · Tecnología', 'Group report · Technology') + ' · ' + H(perTxt()))}
-      <p class="pg-sum">${T(`${g.students.length} estudiantes, ${times(g.lessons.length)} con registro y ${tot.seen} evidencias.`, `${g.students.length} students, ${times(g.lessons.length)} assessed and ${tot.seen} records.`)}</p>
-      <div class="pg-kp"><div class="lv-a"><b>${pct(tot.alone)}</b>● ${LV[0].n()}</div><div class="lv-h"><b>${pct(tot.help)}</b>◐ ${LV[1].n()}</div><div class="lv-n"><b>${pct(tot.notyet)}</b>○ ${LV[2].n()}</div></div>
-      <div class="pg-cols"><div><h2>${T('Necesitan apoyo', 'Need support')}</h2><p>${by((s) => s.support)}</p></div><div><h2>${T('Con pocas evidencias', 'Little evidence')}</h2><p>${by((s) => s.few)}</p></div></div>
-      <h2>${T('Avance por clase', 'Progress by class')}</h2><table class="pg-rt"><thead><tr><th>N.º</th><th>${T('Clase', 'Class')}</th><th>●</th><th>◐</th><th>○</th><th>–</th><th class="pg-bw"></th></tr></thead><tbody>${g.lessons.map((x) => `<tr><td>${x.lesson.n}</td><td>${H(x.lesson.title)}<br><small>${fdate(x.lesson.date)}</small></td><td>${x.alone}</td><td>${x.help}</td><td>${x.notyet}</td><td>${x.absent}</td><td>${bar(x)}</td></tr>`).join('')}</tbody></table>
+      <p class="pg-sum">${T(`${g.students.length} estudiantes, ${times(g.lessons.length)} con registro y ${tot.seen} observaciones.`, `${g.students.length} students, ${times(g.lessons.length)} assessed and ${tot.seen} records.`)}</p>
+      <div class="pg-kp">${LV.map((v) => `<div class="sc-${v.k}"><b>${pct(tot.c[v.l])}</b>${v.s} ${v.n()}</div>`).join('')}</div>
+      <div class="pg-cols"><div><h2>${T('Necesitan apoyo', 'Need support')}</h2><p>${by((s) => s.support)}</p></div><div><h2>${T('Observados menos de 3 veces', 'Observed fewer than 3 times')}</h2><p>${by((s) => s.few)}</p></div></div>
+      <h2>${T('Avance por clase', 'Progress by class')}</h2><table class="pg-rt"><thead><tr><th>N.º</th><th>${T('Clase', 'Class')}</th>${LV.map((v) => `<th><span class="lv-${v.k}" title="${v.n()}">${v.s}</span></th>`).join('')}<th>–</th><th class="pg-bw"></th></tr></thead><tbody>${g.lessons.map((x) => `<tr><td>${x.lesson.n}</td><td>${H(x.lesson.title)}<br><small>${fdate(x.lesson.date)}</small></td>${LV.map((v) => `<td>${x.c[v.l]}</td>`).join('')}<td>${x.c[0]}</td><td>${bar(x)}</td></tr>`).join('')}</tbody></table>
       <h2>${T('Estudiante por clase', 'Student by class')}</h2>${mats}
       ${R.notes && refl.length ? `<h2>${T('Mis notas de mejora', 'My improvement notes')}</h2><ul>${refl.map(([l, r]) => `<li><b>${l.n}. ${H(l.title)}</b>${r.ok ? ' — ' + T('Funcionó: ', 'Worked: ') + H(r.ok) : ''}${r.next ? ' — ' + T('Cambiar: ', 'Change: ') + H(r.next) : ''}</li>`).join('')}</ul>` : ''}${legend()}</section>`;
   }
