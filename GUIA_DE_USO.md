@@ -141,6 +141,30 @@ En el menú lateral, **🎨 Pizarra**. La barra de arriba tiene todo (pasa el cu
 
 ---
 
+## 7c. Progreso por estudiante y reportes
+Entra a un salón y abre la pestaña **Progreso** (o pulsa **Evaluar** junto a la clase de hoy en el Inicio).
+
+**La primera vez:** en **Estudiantes**, pega la lista del salón, un nombre por línea. Usa nombre e inicial (Ana P.) y no escribas diagnósticos ni datos de salud.
+
+**En cada clase (Evaluar clase)**
+1. Elige la clase y revisa **qué vas a observar**: una sola cosa. Viene con el objetivo de la planeación y puedes cambiarla.
+2. Marca solo las excepciones: **◐ Con ayuda**, **○ Todavía no** o **– Ausente**.
+3. Pulsa **Los que faltan: lo logran solos** únicamente si de verdad los observaste. Si no viste a alguien, déjalo sin marcar: la app te lo recordará.
+4. Con el lápiz añades una nota corta. Abajo anotas qué funcionó y qué cambiar; lo segundo aparece al evaluar la clase siguiente.
+
+**Avance:** quién necesita apoyo (dos «todavía no» en sus últimas tres evidencias), a quién has observado poco y la tendencia de cada uno (sus últimas 3 evidencias frente a las anteriores, desde 4 evidencias).
+
+**Reportes:** individual, del grupo, o el grupo con todos los individuales. Se filtran por periodo, admiten tu comentario y salen a PDF o Excel. Tus notas de clase no se incluyen salvo que marques la casilla: revísalas antes de compartir. El reporte de grupo tiene los nombres de todos, así que no es para enviar a familias.
+
+**Importante**
+- No es una nota: describe lo observado.
+- No lo abras en la pantalla que proyectas. Úsalo en tu celular o tableta.
+- Solo tú ves estos datos. No están en el portal de estudiantes, ni los ve el administrador, ni entran en **Exportar** o **Respaldos**: usa **Estudiantes → Descargar copia**.
+- Cada año académico tiene su propio progreso: al activar un año nuevo, los salones empiezan sin estudiantes; si vuelves a un año guardado, ahí sigue lo de ese año.
+- **Vaciar este salón** borra sus estudiantes y evidencias del año activo; antes descarga una copia.
+
+---
+
 ## 8. Tus datos están a salvo
 - Todo se guarda en la nube automáticamente. Solo tú ves tu planeación.
 - Se hacen **respaldos automáticos dos veces al día** (10:00 y 14:00) mientras trabajas.

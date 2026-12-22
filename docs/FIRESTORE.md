@@ -20,6 +20,7 @@ El login sigue siendo Firebase Authentication (Google).
 | `plataforma` | `1` | configuración general |
 | `aula_publica` | correo | copia pública para estudiantes |
 | `resultados` | id automático | resultados de actividades (solo escritura) |
+| `progreso/{correo}/grupos` | `{año}_{id del salón}` | progreso por estudiante (`data`, texto JSON). Solo lo lee y escribe ese profesor: ni el personal ni el administrador |
 
 ## Seguridad
 `firestore.rules` equivale a `supabase_seguridad.sql`: cada profesor ve y escribe solo lo suyo; el personal con consola
@@ -33,11 +34,18 @@ firebase deploy --only firestore
 ## Pruebas
 ```bash
 node --test tests/cdb.test.mjs        # adaptador, con un Firestore simulado
+node --test tests/progreso.test.mjs   # cálculo del progreso y unión de copias
 ```
 Las reglas se prueban con el emulador (necesita Java): en una carpeta aparte instalar
 `firebase-tools`, `@firebase/rules-unit-testing` y `firebase`, copiar `firestore.rules` y `tests/rules.test.mjs`,
 levantar `firebase emulators:start --only firestore --project demo-classdrive` (puerto 8085) y ejecutar
 `node rules.test.mjs`.
+
+`tests/e2e-progreso.mjs` prueba el progreso en un navegador con la app, el SDK y las reglas reales sobre ese mismo emulador.
+Necesita Playwright y `CD_FB=<carpeta>/node_modules/firebase` (versión 10.12.0).
+
+**Orden al publicar el progreso:** primero las reglas (`firebase deploy --only firestore:rules`), después el sitio.
+El despliegue automático de `main` publica solo el sitio, no las reglas.
 
 ## Migrar los datos desde Supabase
 1. Publicar reglas e índices (arriba).

@@ -61,7 +61,13 @@ await t('solo admin escribe plataforma', async () => { await assertFails(setDoc(
 await t('estudiante (sin sesión) lee el aula pública', () => assertSucceeds(getDoc(doc(anon(), 'aula_publica/ana@x.com'))));
 await t('profesor escribe SOLO su aula', async () => { await assertSucceeds(setDoc(doc(user('ana@x.com'), 'aula_publica/ana@x.com'), { data: '{}' })); await assertFails(setDoc(doc(user('ana@x.com'), 'aula_publica/bob@x.com'), { data: '{}' })); });
 await t('sin sesión NO escribe el aula', () => assertFails(setDoc(doc(anon(), 'aula_publica/ana@x.com'), { data: '{}' })));
-await t('resultados: se puede crear, no leer', async () => { await assertSucceeds(setDoc(doc(anon(), 'resultados/x1'), { nombre: 'n' })); await assertFails(getDoc(doc(anon(), 'resultados/x1'))); });
+await t('resultados: se puede crear, no leer', async () => { await assertFails(setDoc(doc(anon(), 'resultados/x0'), { nombre: 'n' })); await assertSucceeds(setDoc(doc(user('ana@x.com'), 'resultados/x1'), { nombre: 'n' })); await assertFails(getDoc(doc(anon(), 'resultados/x1'))); });
+const prog = { data: '{}', grupo: '3°A', updated_at: 't' };
+await t('progreso: el profesor crea, lee, lista y borra lo suyo', async () => { const d = user('ana@x.com'); await assertSucceeds(getDoc(doc(d, 'progreso/ana@x.com/grupos/g3A'))); await assertSucceeds(setDoc(doc(d, 'progreso/ana@x.com/grupos/g3A'), prog)); await assertSucceeds(getDocs(collection(d, 'progreso/ana@x.com/grupos'))); await assertSucceeds(setDoc(doc(d, 'progreso/ana@x.com/grupos/g3B'), prog)); await assertSucceeds(deleteDoc(doc(d, 'progreso/ana@x.com/grupos/g3B'))); });
+for (const [q, d] of [['otro profesor', user('bob@x.com')], ['personal', user('coord@x.com')], ['rol admin', user('adm@x.com')], ['administrador general', user(ADMIN)], ['sin sesión', anon()]])
+  await t('progreso: ' + q + ' NO lee, escribe ni borra lo de otro', async () => { const r = doc(d, 'progreso/ana@x.com/grupos/g3A'); await assertFails(getDoc(r)); await assertFails(setDoc(r, prog)); await assertFails(deleteDoc(r)); await assertFails(getDocs(collection(d, 'progreso/ana@x.com/grupos'))); });
+await t('progreso: rechaza campos extra y datos que no son texto', async () => { const r = doc(user('ana@x.com'), 'progreso/ana@x.com/grupos/g3A'); await assertFails(setDoc(r, { ...prog, x: 1 })); await assertFails(setDoc(r, { ...prog, data: {} })); });
+await t('progreso: correo no verificado NO entra', () => assertFails(getDoc(doc(env.authenticatedContext('u', { email: 'ana@x.com', email_verified: false }).firestore(), 'progreso/ana@x.com/grupos/g3A'))));
 await t('colecciones no declaradas están cerradas', () => assertFails(getDoc(doc(user(ADMIN), 'otra/cosa'))));
 
 console.log(`\n${ok} correctas, ${bad} con fallo`);

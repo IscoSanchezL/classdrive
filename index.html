@@ -1824,12 +1824,14 @@ table.cdp-mx{border-collapse:collapse;width:100%;min-width:860px;font-size:12.5p
             <button class="grp-tab active" id="tab-btn-classes" onclick="switchTab('classes',this)">Clases<span class="grp-tab-cnt" id="tab-cnt-classes">0</span></button>
             <button class="grp-tab" id="tab-btn-calendar" onclick="switchTab('calendar',this)">Calendario</button>
             <button class="grp-tab" id="tab-btn-wb" onclick="switchTab('wb',this)">Pizarra</button>
+            <button class="grp-tab" id="tab-btn-progress" onclick="switchTab('progress',this)">Progreso</button>
           </div>
           <div class="grp-panel show" id="panel-classes">
             <div id="cls-list2"></div>
           </div>
           <div class="grp-panel" id="panel-calendar"><div id="cal-section"></div></div>
           <div class="grp-panel" id="panel-wb"><div id="wb-inline"></div></div>
+          <div class="grp-panel" id="panel-progress"></div>
         </div>
         <!-- PLANEACIÓN DEL GRADO -->
         <div id="grade-view"></div>
@@ -2047,10 +2049,10 @@ window.toggleAnotar=toggle;
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import{getAuth,GoogleAuthProvider,signInWithPopup,signInWithRedirect,getRedirectResult,signOut,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-import{getFirestore,doc,collection,getDoc,getDocs,setDoc,addDoc,updateDoc,deleteDoc,query,where,orderBy,limit,writeBatch}from"https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import{getFirestore,doc,collection,getDoc,getDocs,setDoc,addDoc,updateDoc,deleteDoc,query,where,orderBy,limit,writeBatch,runTransaction}from"https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 const app=initializeApp({apiKey:"AIzaSyCUIMsOJ628tz80fMEQXxWe8_fmRjzYf-A",authDomain:(/^classdrive-981c2\.(web\.app|firebaseapp\.com)$/.test(location.hostname)?location.hostname:"classdrive-981c2.firebaseapp.com"),projectId:"classdrive-981c2",storageBucket:"classdrive-981c2.firebasestorage.app",messagingSenderId:"296658855074",appId:"1:296658855074:web:025f4c3c8a69fe4ba323fb"});
 const auth=getAuth(app);const provider=new GoogleAuthProvider();
-window.cdFS={db:getFirestore(app),doc,collection,getDoc,getDocs,setDoc,addDoc,updateDoc,deleteDoc,query,where,orderBy,limit,writeBatch,me:()=>String(auth.currentUser?.email||'').toLowerCase()};
+window.cdFS={db:getFirestore(app),doc,collection,getDoc,getDocs,setDoc,addDoc,updateDoc,deleteDoc,query,where,orderBy,limit,writeBatch,runTransaction,me:()=>String(auth.currentUser?.email||'').toLowerCase()};
 window.cdGetToken=async()=>auth.currentUser?auth.currentUser.getIdToken():null;window.cdSignOut=()=>signOut(auth);
 provider.setCustomParameters({prompt:'select_account'});
 document.getElementById('google-btn').addEventListener('click',async()=>{
@@ -8799,5 +8801,9 @@ window.CDAnios.seccion=function(){
 };
 })();
 </script>
+<!-- PROGRESO POR ESTUDIANTE Y REPORTES -->
+<link rel="stylesheet" href="progreso.css">
+<script src="progreso-core.js"></script>
+<script src="progreso.js"></script>
 </body>
 </html>
