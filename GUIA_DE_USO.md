@@ -160,7 +160,8 @@ Entra a un salón y abre la pestaña **Progreso** (o pulsa **Evaluar** junto a l
 - No es una nota: describe lo observado.
 - No lo abras en la pantalla que proyectas. Úsalo en tu celular o tableta.
 - Solo tú ves estos datos. No están en el portal de estudiantes, ni los ve el administrador, ni entran en **Exportar** o **Respaldos**: usa **Estudiantes → Descargar copia**.
-- Al cambiar de año, **Vaciar para un nuevo año** descarga una copia y deja el salón en cero.
+- Cada año académico tiene su propio progreso: al activar un año nuevo, los salones empiezan sin estudiantes; si vuelves a un año guardado, ahí sigue lo de ese año.
+- **Vaciar este salón** borra sus estudiantes y evidencias del año activo; antes descarga una copia.
 
 ---
 

@@ -1,5 +1,5 @@
 /* Class Drive · Progreso por estudiante (pestaña «Progreso» de cada salón) y reportes individuales y de grupo.
-   - Los datos van en Firestore: progreso/{correo del profesor}/grupos/{id del salón}. Solo ese profesor los lee (firestore.rules).
+   - Los datos van en Firestore: progreso/{correo del profesor}/grupos/{año}_{id del salón}. Solo ese profesor los lee (firestore.rules).
      No están en la planeación (state), así que no salen en el portal de estudiantes, en los respaldos ni en la consola.
    - Cada guardado es una transacción que une dato por dato (progreso-core.js): se puede usar el celular y el computador a la vez.
    - Si no hay conexión, lo pendiente queda en este navegador y se borra de él en cuanto llega a la nube. */
@@ -27,15 +27,16 @@
   const docs = {};
   const V = { cur: null, view: 'eval', lid: null, per: '', open: {}, undo: null };
   const me = () => String((window.currentUser && window.currentUser.email) || '').toLowerCase();
-  const pendKey = (o) => 'cd-prog-' + o.email + '|' + o.gid;
-  const ref = (o) => cdFS.doc(cdFS.db, 'progreso', o.email, 'grupos', o.gid);
+  const year = () => state.year || '2026-2027';   // mismo valor inicial que «Años académicos»; los salones conservan su id al cambiar de año
+  const pendKey = (o) => 'cd-prog-' + o.email + '|' + o.year + '|' + o.gid;
+  const ref = (o) => cdFS.doc(cdFS.db, 'progreso', o.email, 'grupos', o.year + '_' + o.gid);
   const readPend = (o) => { try { return JSON.parse(localStorage.getItem(pendKey(o)) || 'null'); } catch (e) { return null; } };
   const parse = (snap) => (snap.exists() ? C.norm(JSON.parse(snap.data().data)) : C.empty());
   const errKind = (e) => (/permission-denied/.test(String(e && e.code)) ? 'perm' : 'net');
 
-  function getDocFor(gid, name) {
-    const email = me(), key = email + '|' + gid;
-    return docs[key] || (docs[key] = { email, gid, name, d: null, ver: 0, dirty: false, saving: false, err: '', tm: 0 });
+  function getDocFor(gid, name, y) {
+    y = y || year(); const email = me(), key = email + '|' + y + '|' + gid;
+    return docs[key] || (docs[key] = { email, gid, year: y, name, d: null, ver: 0, dirty: false, saving: false, err: '', tm: 0 });
   }
   async function load(o) {
     if (o.loading) return; o.loading = true;
@@ -76,7 +77,7 @@
   function syncPending() {
     if (!me() || !window.cdFS) return; const pre = 'cd-prog-' + me() + '|';
     Object.keys(localStorage).filter((k) => k.startsWith(pre)).forEach((k) => {
-      const o = getDocFor(k.slice(pre.length), ''); if (!o.name) o.name = nameOf(o.gid);
+      const [y, ...id] = k.slice(pre.length).split('|'), o = getDocFor(id.join('|'), '', y); if (!o.name) o.name = nameOf(o.gid);
       if (!o.d) load(o); else if (o.dirty) push(o);
     });
   }
@@ -205,7 +206,7 @@
         <textarea class="cx-inp" id="pg-names" rows="5" placeholder="Ana P.&#10;Juan M.&#10;Sofía R."></textarea>
         <button class="cx-btn primary" data-a="add">${T('Agregar a la lista', 'Add to list')}</button></div>
       ${st.length ? `<div class="pg-card">${st.map((s) => `<div class="pg-ed" data-s="${H(s.id)}"><input class="cx-inp pg-num" type="number" min="1" max="99" data-c="num" value="${s.n || ''}" aria-label="${T('Número de lista', 'List number')}"><input class="cx-inp" data-c="name" maxlength="80" value="${H(s.name)}" aria-label="${T('Nombre', 'Name')}"><button class="icon-btn danger" data-a="del" title="${T('Quitar', 'Remove')}" aria-label="${T('Quitar a', 'Remove')} ${H(s.name)}">✕</button></div>`).join('')}</div>
-      <div class="pg-act"><button class="cx-btn" data-a="backup">${T('Descargar copia', 'Download copy')}</button><button class="cx-btn" data-a="restore">${T('Restaurar copia', 'Restore copy')}</button><button class="cx-btn pg-danger" data-a="clear">${T('Vaciar para un nuevo año', 'Clear for a new year')}</button></div>`
+      <div class="pg-act"><button class="cx-btn" data-a="backup">${T('Descargar copia', 'Download copy')}</button><button class="cx-btn" data-a="restore">${T('Restaurar copia', 'Restore copy')}</button><button class="cx-btn pg-danger" data-a="clear">${T('Vaciar este salón', 'Clear this class')}</button></div>`
       : `<div class="pg-act"><button class="cx-btn" data-a="restore">${T('Restaurar copia', 'Restore copy')}</button></div>`}<input type="file" id="pg-file" accept=".json,application/json" hidden>`;
   }
 
@@ -256,7 +257,7 @@
       downloadCopy(); const t = now(); V.cur.d = C.empty(); V.cur.d.cleared = t; touch(V.cur); render();
     }
   };
-  const fileName = (x) => 'progreso-' + String(V.cur.name).replace(/[^\p{L}\p{N}]+/gu, '') + '-' + todayIso() + x;
+  const fileName = (x) => 'progreso-' + String(V.cur.name).replace(/[^\p{L}\p{N}]+/gu, '') + '-' + V.cur.year + '-' + todayIso() + x;
   function save(txt, name, type) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }
   function downloadCopy() { save(JSON.stringify(V.cur.d), fileName('.json'), 'application/json'); }
   async function restoreFile(inp) {
@@ -343,7 +344,7 @@
       <div class="pg-pages">${pages.join('')}</div>`;
   }
   const head = (t, sub) => `<header><div><small>${H(($('#sb-app-sub') || {}).textContent || '')}</small><h1>${t}</h1><p>${sub}</p></div><div class="pg-hr">${H((window.currentUser && window.currentUser.displayName) || '')}<br>${fdate(todayIso())}</div></header>`;
-  const perTxt = () => (V.per ? perName(V.per) : T('Todo el año', 'Whole year'));
+  const perTxt = () => (V.per ? perName(V.per) : T('Todo el año', 'Whole year')) + ' ' + V.cur.year;
   const legend = () => `<p class="pg-leg">${LV.map((x) => `<span class="lv-${x.k}">${x.s}</span> ${x.n()}`).join(' &nbsp; ')}. ${T('Describe lo observado en clase; no es una calificación.', 'Describes what was observed in class; it is not a grade.')}</p>`;
   const times = (n) => T(n + (n === 1 ? ' clase' : ' clases'), n + (n === 1 ? ' class' : ' classes'));
 

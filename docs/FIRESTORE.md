@@ -20,7 +20,7 @@ El login sigue siendo Firebase Authentication (Google).
 | `plataforma` | `1` | configuración general |
 | `aula_publica` | correo | copia pública para estudiantes |
 | `resultados` | id automático | resultados de actividades (solo escritura) |
-| `progreso/{correo}/grupos` | id del salón | progreso por estudiante (`data`, texto JSON). Solo lo lee y escribe ese profesor: ni el personal ni el administrador |
+| `progreso/{correo}/grupos` | `{año}_{id del salón}` | progreso por estudiante (`data`, texto JSON). Solo lo lee y escribe ese profesor: ni el personal ni el administrador |
 
 ## Seguridad
 `firestore.rules` equivale a `supabase_seguridad.sql`: cada profesor ve y escribe solo lo suyo; el personal con consola

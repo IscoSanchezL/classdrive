@@ -29,9 +29,10 @@ async function session(email, opt = {}) {
       let db;export function getFirestore(a){if(!db){db=F.getFirestore(a);F.connectFirestoreEmulator(db,'127.0.0.1',8085,{mockUserToken:{sub:${JSON.stringify(email)},email:${JSON.stringify(email)},email_verified:true}});window.__net=(on)=>on?F.enableNetwork(db):F.disableNetwork(db);}return db;}`);
     if (/real-firestore\.js/.test(u)) return js(readFileSync(path.join(FB, 'firebase-firestore.js'), 'utf8'));
     if (/firebase-app\.js/.test(u)) return js(readFileSync(path.join(FB, 'firebase-app.js'), 'utf8'));
+    if (/supabase-js/.test(u)) return js('window.supabase={createClient(){return{}}};');   // sin esto la app espera 8 s en cada carga
     return r.abort();
   });
-  const p = await ctx.newPage();
+  const p = await ctx.newPage(); p.setDefaultTimeout(8000);
   p.on('pageerror', (e) => errors.push(e.message)); p.on('dialog', (d) => d.accept());
   await p.goto(URL0); await p.waitForFunction(() => window._loadOK === true, null, { timeout: 20000 }); await p.waitForTimeout(700);
   return p;
@@ -114,6 +115,14 @@ t('vaciar deja el salón en cero', await p.locator('.pg-ed').count() === 0); awa
 await p.setInputFiles('#pg-file', { name: 'x.json', mimeType: 'application/json', buffer: Buffer.from('{"grades":{}}') }); await p.waitForTimeout(200); t('rechaza un archivo ajeno', await p.locator('.pg-ed').count() === 0);
 await p.setInputFiles('#pg-file', { name: 'c.json', mimeType: 'application/json', buffer: readFileSync(copia) }); await p.waitForSelector('.pg-ed'); t('restaurar trae los 5', await p.locator('.pg-ed').count() === 5); await saved(p);
 await p.evaluate(() => selectGroup('g5', 'g5B')); await p.click('#tab-btn-progress'); await p.waitForSelector('#pg-names'); t('otro salón está vacío', await p.locator('.pg-ed').count() === 0);
+
+// Años académicos: los salones conservan su id, el progreso no se mezcla
+await c.context().close(); await p.reload(); await p.waitForFunction(() => window._loadOK === true); await p.waitForTimeout(700); // una sola sesión: con dos, la app recarga la versión más nueva
+await p.evaluate(() => CDAnios.go('2027-2028')); await p.evaluate(() => selectGroup('g5', 'g5A')); await p.click('#tab-btn-progress'); await p.waitForSelector('#pg-names');
+t('año nuevo: el salón empieza sin estudiantes', await p.locator('.pg-ed').count() === 0);
+await p.fill('#pg-names', 'Nuevo Z.'); await p.click('[data-a=add]'); await saved(p);
+await p.evaluate(() => CDAnios.go('2026-2027')); await p.evaluate(() => selectGroup('g5', 'g5A')); await p.click('#tab-btn-progress'); await p.waitForSelector('.pg-row');
+t('volver al año anterior: siguen los 5 y sus marcas', await p.locator('.pg-row').count() === 5 && !/Nuevo Z/.test(await p.textContent('#pg')) && await p.evaluate(() => /5/.test(document.querySelector('#pg [data-v=list]').textContent)));
 
 // Inglés, tema claro, botones de entrada
 await p.evaluate(() => { selectGroup('g5', 'g5A'); }); t('la lista de clases ofrece Evaluar', await p.locator('#cls-list2 button', { hasText: 'Evaluar' }).count() >= 1);
