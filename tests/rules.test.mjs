@@ -58,8 +58,10 @@ await t('personal lista todos los respaldos', () => assertSucceeds(getDocs(colle
 
 await t('cualquiera lee plataforma', () => assertSucceeds(getDoc(doc(anon(), 'plataforma/1'))));
 await t('solo admin escribe plataforma', async () => { await assertFails(setDoc(doc(user('ana@x.com'), 'plataforma/1'), { config: '{}' })); await assertSucceeds(setDoc(doc(user(ADMIN), 'plataforma/1'), { config: '{"a":1}' })); });
-await t('estudiante (sin sesión) lee el aula pública', () => assertSucceeds(getDoc(doc(anon(), 'aula_publica/ana@x.com'))));
-await t('profesor escribe SOLO su aula', async () => { await assertSucceeds(setDoc(doc(user('ana@x.com'), 'aula_publica/ana@x.com'), { data: '{}' })); await assertFails(setDoc(doc(user('ana@x.com'), 'aula_publica/bob@x.com'), { data: '{}' })); });
+await t('el aula retirada ya no se lee sin sesión', () => assertFails(getDoc(doc(anon(), 'aula_publica/ana@x.com'))));
+await t('ni el propio profesor la lee', () => assertFails(getDoc(doc(user('ana@x.com'), 'aula_publica/ana@x.com'))));
+await t('nadie vuelve a escribir el aula', () => assertFails(setDoc(doc(user('ana@x.com'), 'aula_publica/ana@x.com'), { data: '{}' })));
+await t('el profesor borra SOLO su copia', async () => { await assertFails(deleteDoc(doc(user('ana@x.com'), 'aula_publica/bob@x.com'))); await assertSucceeds(deleteDoc(doc(user('ana@x.com'), 'aula_publica/ana@x.com'))); });
 await t('sin sesión NO escribe el aula', () => assertFails(setDoc(doc(anon(), 'aula_publica/ana@x.com'), { data: '{}' })));
 await t('resultados: se puede crear, no leer', async () => { await assertFails(setDoc(doc(anon(), 'resultados/x0'), { nombre: 'n' })); await assertSucceeds(setDoc(doc(user('ana@x.com'), 'resultados/x1'), { nombre: 'n' })); await assertFails(getDoc(doc(anon(), 'resultados/x1'))); });
 const prog = { data: '{}', grupo: '3°A', updated_at: 't' };
