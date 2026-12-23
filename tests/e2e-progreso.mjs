@@ -87,7 +87,7 @@ t('el PDF tiene una hoja por reporte', (pdf.toString('latin1').match(/\/Type\s*\
 let [dl] = await Promise.all([p.waitForEvent('download'), p.click('[data-r=csv]')]); t('CSV con todos', readFileSync(await dl.path(), 'utf8').split('\r\n').length === 6);
 await p.keyboard.press('Escape'); await p.click('#pg [data-v=group]'); t('Escape cierra el reporte', !(await p.isVisible('#pg-rep'))); await saved(p);
 
-t('el portal público, la planeación y los respaldos no llevan nombres', await p.evaluate(async () => { await publishSnapshot(); const f = cdFS, a = await f.getDoc(f.doc(f.db, 'aula_publica', 'profe@x.com')), u = await f.getDoc(f.doc(f.db, 'user_data', 'profe@x.com')); return !/Carla/.test(JSON.stringify([a.data() || '', u.data(), state, sanitizeForStudents(state, {})])); }));
+t('la planeación y los respaldos no llevan nombres', await p.evaluate(async () => { const f = cdFS, u = await f.getDoc(f.doc(f.db, 'user_data', 'profe@x.com')); return !/Carla/.test(JSON.stringify([u.data(), state])); }));
 
 // Celular a la vez que el computador
 const c = await session(ME, { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });

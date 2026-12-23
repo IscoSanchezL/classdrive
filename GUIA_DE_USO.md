@@ -1,6 +1,6 @@
 # Class Drive — Guía de uso para profesores
 
-Class Drive es tu planeación de Tecnología (IB PYP) en un solo lugar: planeas por grado, marcas lo que ya diste en cada salón, ves tu calendario y compartes lo que quieras con tus estudiantes.
+Class Drive es tu planeación de Tecnología (IB PYP) en un solo lugar, solo para ti como profesor: planeas por grado, marcas lo que ya diste en cada salón, ves tu calendario y das la clase en pantalla.
 
 **Dirección:** https://classdrive.iscosanchez.com
 
@@ -55,7 +55,6 @@ Pulsa **📋 Planeación** en la tarjeta de un grado. Verás una tabla con una f
 ## 4. La ficha de la clase (botón ↗)
 Se abre un panel a la derecha con todo lo de esa clase:
 - **Dada en** — qué salones ya la dieron.
-- **Mostrar a estudiantes aunque no se haya dado** — para que aparezca en el portal de estudiantes antes de darla.
 - **Presentación de Canva** — pega el enlace y se muestra dentro de la ficha.
 - **Planeación de clase (solo tú la ves)** — enlace a tu documento.
 - **Recursos** — juegos, actividades, documentos o videos, con **＋ Agregar**.
@@ -72,7 +71,7 @@ En el menú lateral, **📅 Calendario**:
 - En cada día ves el **Día N** del ciclo; los días sin clases salen marcados.
 - **⚙ Ciclo y horario** — ver la sección siguiente.
 
-También hay un calendario por salón: entra a un salón (botón 3°A, 3°B… en la tarjeta del grado) y abre su pestaña de calendario.
+Las fechas por salón se ponen con **Programar fechas** (en la planeación del grado) o en la ficha de cada clase (**Fecha por salón** y **Recorrer**).
 
 ---
 
@@ -90,15 +89,15 @@ Después de esto, **Inicio** y **Calendario** muestran tus sesiones con su hora.
 
 ## 7. Otras herramientas
 - **☀️ / 🌙** (arriba a la derecha) — tema claro u oscuro.
-- **🔍 Buscar** (o **Ctrl + K**) — encuentra clases y recursos en todo lo tuyo.
+- **Buscar** (cuadro del menú lateral o **Ctrl + K**) — encuentra clases y recursos en todo lo tuyo.
 - **⏱ Cronómetro** — botón flotante abajo a la derecha, para controlar el tiempo en clase.
 - **🔴 Puntero láser** — en la barra superior (o la tecla **L**; **Alt + L** funciona en cualquier pantalla). El cursor se vuelve un punto rojo con estela para señalar al presentar o navegar; los clics siguen funcionando (sobre una presentación incrustada de Google, mantén **Shift** pulsada para hacer clic o pasar de diapositiva). **Esc** o el mismo botón lo apagan.
 - **🕒 Mi día (en el Inicio)** — lo que te toca hoy hora por hora, con el tema de cada clase planeada, y un vistazo al día siguiente.
 - **🕒 Horario** — tu horario de clases de los 6 días, con las horas de 1°–3° y 4°–6°. La columna del día de hoy se resalta sola (según el ciclo de Calendario → ⚙ Ciclo y horario). Arriba eliges **«Hoy es Día N»** y el ciclo se ajusta solo (la columna de hoy se resalta). Toca una casilla para cambiar su texto o color; **↺ Restablecer** vuelve al horario original.
 - **🎨 Pizarra** — pizarra interactiva para la clase (ver la sección 7b).
-- **🗑 Papelera** — recupera lo que borraste por error.
-- **⬇ Exportar / ⬆ Importar** — baja o sube un archivo con tu planeación.
-- **🎒 Portal de estudiantes** (en Inicio) — enlace para que tus estudiantes vean las clases que decidas mostrarles. Cada grupo tiene además su **código de acceso** y un enlace directo, que ves dentro del salón.
+- **Papelera** (en **Ajustes**) — recupera las clases de la planeación y los salones que borraste; la clase vuelve a su número.
+- **Exportar copia / Abrir copia o Excel** (en **Ajustes**) — baja o sube un archivo con tu planeación.
+- **Temporizador** — botón del reloj en la barra superior; mientras corre muestra los minutos que quedan.
 
 ---
 
@@ -159,7 +158,7 @@ Entra a un salón y abre la pestaña **Progreso** (o pulsa **Evaluar** junto a l
 **Importante**
 - Registras un nivel, no un número: el rango (4–5, por ejemplo) es una referencia. No reemplaza el reporte oficial de notas.
 - No lo abras en la pantalla que proyectas. Úsalo en tu celular o tableta.
-- Solo tú ves estos datos. No están en el portal de estudiantes, ni los ve el administrador, ni entran en **Exportar** o **Respaldos**: usa **Estudiantes → Descargar copia**.
+- Solo tú ves estos datos. No los ve el administrador, ni entran en **Exportar** o **Respaldos**: usa **Estudiantes → Descargar copia**.
 - Cada año académico tiene su propio progreso: al activar un año nuevo, los salones empiezan sin estudiantes; si vuelves a un año guardado, ahí sigue lo de ese año.
 - **Vaciar este salón** borra sus estudiantes y evidencias del año activo; antes descarga una copia.
 
@@ -168,7 +167,7 @@ Entra a un salón y abre la pestaña **Progreso** (o pulsa **Evaluar** junto a l
 ## 8. Tus datos están a salvo
 - Todo se guarda en la nube automáticamente. Solo tú ves tu planeación.
 - Se hacen **respaldos automáticos dos veces al día** (10:00 y 14:00) mientras trabajas.
-- Si necesitas volver atrás: **🛟 Respaldos**, en el pie del menú lateral. Restaurar reemplaza lo actual, pero antes se guarda una copia de lo que tenías.
+- Si necesitas volver atrás: **Ajustes → Respaldos**. Restaurar reemplaza lo actual, pero antes se guarda una copia de lo que tenías.
 
 ---
 

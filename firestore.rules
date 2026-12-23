@@ -58,10 +58,10 @@ service cloud.firestore {
       allow write: if esAdmin();
     }
 
-    // Portal de estudiantes: lectura pública; cada profesor escribe SOLO el suyo
+    // Portal de estudiantes (retirado): nadie lee ni escribe; cada profesor solo puede borrar la copia que le quedó
     match /aula_publica/{id} {
-      allow read: if true;
-      allow create, update, delete: if mi() != '' && (id == mi() || esAdmin());
+      allow read, create, update: if false;
+      allow delete: if mi() != '' && (id == mi() || esAdmin());
     }
 
     // Progreso por estudiante (datos de menores de edad): SOLO el profesor dueño, ni siquiera el
