@@ -1295,6 +1295,29 @@ table.cdp-mx{border-collapse:collapse;width:100%;min-width:860px;font-size:12.5p
 @media(min-width:760px){#wlc-dashboard .bn-it{flex-wrap:nowrap!important}#wlc-dashboard .bn-it .bn-les{flex:1 1 auto!important;min-width:0}#wlc-dashboard .bn-it .bn-done{flex-shrink:0;white-space:nowrap}#wlc-dashboard .bn-it .bn-done:not(.pg-ev){margin-left:auto}#wlc-dashboard .bn-it .bn-t,#wlc-dashboard .bn-it .bn-chip{flex-shrink:0}}
 .ld-title{resize:none;overflow:hidden;field-sizing:content;min-height:1.3em;line-height:1.25;display:block}
 .wb-tool .i,.wb-pop-row .i{width:18px;height:18px}
+.modal.rt-wide{max-width:980px!important;width:min(980px,96vw)!important}
+.rt-cfg{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin-bottom:14px}
+.rt-cfg label{display:flex;flex-direction:column;gap:4px;font:600 11px var(--font-b);color:var(--t3);text-transform:uppercase;letter-spacing:.04em}
+.rt-cfg input{padding:6px 8px;border:1px solid var(--br);border-radius:6px;background:var(--s2);color:var(--t1);font:500 13px var(--font-b);text-transform:none}
+.rt-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin-bottom:12px}
+.rt-card{display:flex;flex-direction:column;gap:3px;text-align:left;padding:11px 13px;border:1px solid var(--br);border-left:4px solid var(--br);border-radius:8px;background:var(--s2);color:var(--t2);font:500 12px var(--font-b);cursor:pointer}
+.rt-card b{font-size:14px;color:var(--t1)}
+.rt-card.on{outline:2px solid var(--ac,#3b82f6);outline-offset:-1px}
+.rt-card.ok{border-left-color:#1f8f5f}.rt-card.warn{border-left-color:#c58a1a}.rt-card.bad{border-left-color:#c2410c}
+.rt-verdict{padding:10px 13px;border-radius:8px;font:600 13px var(--font-b);margin-bottom:10px}
+.rt-verdict.ok{background:rgba(31,143,95,.14);color:#1f8f5f}.rt-verdict.warn{background:rgba(197,138,26,.15);color:#9a6a0e}.rt-verdict.bad{background:rgba(194,65,12,.14);color:#c2410c}
+body:not(.light) .rt-verdict.ok{color:#5fd3a0}body:not(.light) .rt-verdict.warn{color:#f0c060}body:not(.light) .rt-verdict.bad{color:#ff9a6b}
+.rt-help{padding:10px 13px;border:1px solid var(--br);border-radius:8px;font:500 12.5px/1.5 var(--font-b);color:var(--t2);margin-bottom:12px}
+.rt-wrap{max-height:46vh;overflow:auto;border:1px solid var(--br);border-radius:8px}
+.rt-t{width:100%;border-collapse:collapse;font:500 12.5px var(--font-b)}
+.rt-t th{position:sticky;top:0;background:var(--s2);text-align:left;padding:8px 10px;font:700 11px var(--font-b);color:var(--t3);text-transform:uppercase;letter-spacing:.04em}
+.rt-t td{padding:7px 10px;border-top:1px solid var(--br);color:var(--t1)}
+.rt-n,.rt-p{width:44px;color:var(--t3)!important}.rt-d{white-space:nowrap;width:130px}.rt-s{width:170px}
+.rt-pill{display:inline-block;margin-top:3px;padding:2px 7px;border-radius:999px;font:700 10.5px var(--font-b);white-space:nowrap}
+.rt-pill.late,.rt-pill.bad{background:rgba(194,65,12,.15);color:#c2410c}.rt-pill.warn{background:rgba(197,138,26,.16);color:#9a6a0e}
+body:not(.light) .rt-pill.late,body:not(.light) .rt-pill.bad{color:#ff9a6b}body:not(.light) .rt-pill.warn{color:#f0c060}
+td.pl-p .rt-pill{display:block;width:max-content}
+i.rt-lbl{color:#c2410c;font-weight:700}body:not(.light) i.rt-lbl{color:#ff9a6b}
 </style>
 </head>
 <body>
@@ -5488,10 +5511,12 @@ function renderCalendarGeneral(){
 const SCHED_TIMES=[[['07:55','08:50'],['09:20','10:15'],['10:20','11:15'],['11:20','12:15'],['13:00','13:55'],['14:00','14:50']],
   [['07:55','08:50'],['08:55','09:50'],['10:20','11:15'],['11:20','12:15'],['12:20','13:15'],['14:00','14:50']]];
 const SCHED_HOL=['2026-10-12','2026-11-02','2026-11-16','2026-12-08','2026-12-25'];
+const SCHED_HOL27=['2027-01-11','2027-03-22/2027-03-26','2027-05-10','2027-05-31','2027-06-07'];
 function schedCfg(){const s=state.sched||{};
   const anchors=(Array.isArray(s.anchors)&&s.anchors.length)?s.anchors:[{d:s.anchor||'2026-09-28',n:s.anchorDay||2}];
   if(Array.isArray(s.skip)&&!s.vac1){s.skip=s.skip.concat(['2026-12-11/2027-01-10']);s.vac1=1;}
-  return{anchors,len:s.len||6,skip:Array.isArray(s.skip)?s.skip:SCHED_HOL.concat(['2026-12-11/2027-01-10']),times:s.times||SCHED_TIMES,grid:s.grid||{}};}
+  if(Array.isArray(s.skip)&&!s.hol27){s.skip=s.skip.concat(SCHED_HOL27.filter(k=>!s.skip.includes(k)));s.hol27=1;}
+  return{anchors,len:s.len||6,skip:Array.isArray(s.skip)?s.skip:SCHED_HOL.concat(['2026-12-11/2027-01-10'],SCHED_HOL27),times:s.times||SCHED_TIMES,grid:s.grid||{}};}
 function schedOff(iso,skip){return (skip||[]).some(k=>{if(k===iso)return true;const i=k.indexOf('/');return i>0&&iso>=k.slice(0,i)&&iso<=k.slice(i+1);});}
 function schedIsSchool(iso,cfg){const w=new Date(iso+'T12:00:00').getDay();return w>0&&w<6&&!schedOff(iso,cfg.skip);}
 function cycleDay(iso,cfg){cfg=cfg||schedCfg();if(!schedIsSchool(iso,cfg))return 0;
@@ -5520,7 +5545,7 @@ function sesCard(s,iso){let r=schedLesson(s.g,s.x,iso);
   return`<div class="cg-ses${done?' ok':''}${cur?' now':''}" style="--gc:${t.c}" data-g="${escA(s.g.id)}"${l?` onclick="event.stopPropagation();cgOpenLesson('${escA(s.g.id)}','${escA(l.id)}')"`:''}>
     <div class="cg-st">${s.start}–${s.end} · P${s.p}${cur?' · ahora':''}</div>
     <div class="cg-sn">${t.m} ${escH(s.label)}</div>
-    <div class="cg-sl">${l?`${r.kind==='next'?'<i>Siguiente:</i> ':r.kind==='pending'?'<i>Pendiente:</i> ':''}${l.n}. ${escH(l.title||'Sin tema')}`:'<span class="cx-muted">Sin clase planeada</span>'}</div>
+    <div class="cg-sl">${l?`${r.kind==='next'?(window.cdLessonLate&&cdLessonLate(l)?'<i class="rt-lbl">Atrasada:</i> ':'<i>Siguiente:</i> '):r.kind==='pending'?'<i>Pendiente:</i> ':''}${l.n}. ${escH(l.title||'Sin tema')}`:'<span class="cx-muted">Sin clase planeada</span>'}</div>
     ${l?`<button class="cg-sec${done?' ok':''}" onclick="${r.kind==='pending'?`cgToggleDoneOn(event,'${escA(s.g.id)}','${escA(l.id)}','${escA(s.x.id)}','${iso}')`:`cgToggleDone(event,'${escA(s.g.id)}','${escA(l.id)}','${escA(s.x.id)}')`}">${done?'✓ Dada':'Marcar como dada'}</button>`:''}</div>`;}
 /* marcar como dada una sesión pasada: la clase queda registrada en la fecha de esa sesión */
 function cgToggleDoneOn(e,gid,lid,grpId,iso){const l=state.grades[gid]?.lessons?.[lid];if(l&&!l.done?.[grpId]){l.doneAt=l.doneAt||{};l.doneAt[grpId]=iso+'T12:00:00';}cgToggleDone(e,gid,lid,grpId);}
@@ -6255,7 +6280,7 @@ function hzMyDay(){
   const rows=items.map(it=>{
     const sec=hzSection(it.t),cur=nm>=it.start&&nm<it.end,past=nm>=it.end;
     let les='';
-    if(sec){const r=schedLesson(sec.g,sec.x,today),l=r?.l;les=l?`<span class="md-les" onclick="cgOpenLesson('${escA(sec.g.id)}','${escA(l.id)}')">${r.kind==='next'?'<i>Siguiente:</i> ':''}${l.n}. ${escH(l.title||'Sin tema')}</span>`:`<span class="cx-muted">Sin clase planeada</span>`;}
+    if(sec){const r=schedLesson(sec.g,sec.x,today),l=r?.l;les=l?`<span class="md-les" onclick="cgOpenLesson('${escA(sec.g.id)}','${escA(l.id)}')">${r.kind==='next'?(window.cdLessonLate&&cdLessonLate(l)?'<i class="rt-lbl">Atrasada:</i> ':'<i>Siguiente:</i> '):''}${l.n}. ${escH(l.title||'Sin tema')}</span>`:`<span class="cx-muted">Sin clase planeada</span>`;}
     return`<div class="md-row${cur?' now':''}${past?' past':''}"><span class="md-time">${hzFmt(it.start)}–${hzFmt(it.end)}</span><span class="md-tag" style="${it.c?`background:${escA(it.c)};color:#111`:''}">${escH(it.t)}</span>${les}${cur?'<span class="md-now">ahora</span>':''}</div>`;}).join('');
   let k=today,nx=0;for(let i=0;i<10&&!nx;i++){k=isoDay(addDays(new Date(k+'T12:00:00'),1));nx=cycleDay(k);}
   const tom=nx?hzDayItems(nx).map(x=>x.t):[];
@@ -6488,7 +6513,7 @@ function bentoTimeline(iso,isToday){
   return items.map(it=>{
     const sec=hzSection(it.t),cur=isToday&&nm>=it.start&&nm<it.end,past=isToday&&nm>=it.end;
     let les='';
-    if(sec){const r=schedLesson(sec.g,sec.x,iso),l=r?.l;les=l?`<span class="bn-les" onclick="cgOpenLesson('${escA(sec.g.id)}','${escA(l.id)}')">${r.kind==='next'?'<i>Siguiente:</i> ':''}${l.n}. ${escH(l.title||'Sin tema')}</span>`:'<span class="bn-mut">Sin clase planeada</span>';}
+    if(sec){const r=schedLesson(sec.g,sec.x,iso),l=r?.l;les=l?`<span class="bn-les" onclick="cgOpenLesson('${escA(sec.g.id)}','${escA(l.id)}')">${r.kind==='next'?(window.cdLessonLate&&cdLessonLate(l)?'<i class="rt-lbl">Atrasada:</i> ':'<i>Siguiente:</i> '):''}${l.n}. ${escH(l.title||'Sin tema')}</span>`:'<span class="bn-mut">Sin clase planeada</span>';}
     const doneBtn=sec&&(()=>{const r=schedLesson(sec.g,sec.x,iso),l=r?.l;if(!l)return'';const ok=!!l.done?.[sec.x.id];return`<button class="bn-done${ok?' ok':''}" onclick="cgToggleDone(event,'${escA(sec.g.id)}','${escA(l.id)}','${escA(sec.x.id)}')" title="${ok?'Ya la diste. Toca para desmarcar':'Marcar esta clase como dada'}">${ok?'✓ Dada':'Marcar dada'}</button>`;})()||'';
     return`<div class="bn-it${cur?' now':''}${past?' past':''}" style="--c:${escA(it.c||'#cbd5e1')}"><span class="bn-t">${hzFmt(it.start)} – ${hzFmt(it.end)}</span><span class="bn-chip" style="background:${escA(it.c||'var(--s4)')}">${escH(it.t)}</span>${les}${cur?'<span class="bn-now">ahora</span>':''}${doneBtn}</div>`;}).join('');
 }
@@ -7311,5 +7336,96 @@ window.CDAnios.seccion=function(){
 <link rel="stylesheet" href="progreso.css">
 <script src="progreso-core.js"></script>
 <script src="progreso.js"></script>
+<script>
+/* ═══ ruta.js ═══ Ruta hasta fin de año: proyecta lo pendiente de cada salón sobre las sesiones
+   reales del horario (ciclo de 6 días, festivos y vacaciones), con el ritmo real del primer semestre.
+   Marca las clases atrasadas (de un periodo que ya pasó) y las que no alcanzan antes del fin de clases. */
+(function(){
+const PDEF={P2:'2026-10-13',P3:'2027-01-12',P4:'2027-03-29'},ENDDEF='2027-06-11';
+function rcfg(){const s=state.sched||(state.sched={});return{end:s.end||ENDDEF,ps:Object.assign({},PDEF,s.pstart||{})};}
+function pNum(p){const m=/P\s*(\d)/i.exec(p||'');return m?+m[1]:0;}
+function periodOf(iso,ps){return iso>=ps.P4?4:iso>=ps.P3?3:iso>=ps.P2?2:1;}
+function nextSchool(iso,cfg){let d=new Date(iso+'T12:00:00');for(let i=0;i<400;i++){const s=isoDay(d);if(schedIsSchool(s,cfg))return s;d=addDays(d,1);}return iso;}
+/* periodo en curso = el del próximo día de clase (en vacaciones ya cuenta el siguiente) */
+function curPeriod(){const cfg=schedCfg();return periodOf(nextSchool(todayIso(),cfg),rcfg().ps);}
+window.cdCurPeriod=curPeriod;
+window.cdLessonLate=function(l){const p=pNum(l&&l.period);return p>0&&p<curPeriod();};
+/* cuántas veces ve el salón en un Día del ciclo: Ciclo y horario si está lleno; si no, la tabla de Horario (la misma que usa Inicio) */
+const _pd={};
+function perDay(c,xid,cfg){const has=Object.values(cfg.grid||{}).some(d=>Object.values(d||{}).some(Boolean));
+  if(has){const row=cfg.grid?.[c]||{};let n=0;for(let p=1;p<=6;p++)if(row[p]===xid)n++;return n;}
+  const k=c+'|'+xid;if(k in _pd)return _pd[k];
+  return _pd[k]=(typeof hzDayItems==='function'?hzDayItems(c):[]).filter(it=>{const s=hzSection(it.t);return s&&s.x.id===xid;}).length;}
+/* fechas de sesión de un salón entre dos días (incluidos); recorre el ciclo una sola vez */
+function sessDates(xid,from,to,cfg){const out=[];if(!from||!to||from>to)return out;const L=cfg.len||6;
+  let d=new Date(from+'T12:00:00'),c=0;
+  for(let i=0;i<800;i++){const s=isoDay(d);if(s>to)break;
+    if(schedIsSchool(s,cfg)){c=c?(c%L)+1:cycleDay(s,cfg);for(let k=0;k<perDay(c,xid,cfg);k++)out.push(s);}
+    d=addDays(d,1);}
+  return out;}
+function salonData(g,x,cfg,rc){
+  const ls=lessonsOf(g),pend=ls.filter(l=>!l.done?.[x.id]),today=todayIso();
+  const dones=ls.filter(l=>l.done?.[x.id]&&l.doneAt?.[x.id]).map(l=>isoDay(l.doneAt[x.id])).sort();
+  const nDone=ls.filter(l=>l.done?.[x.id]).length;
+  let pace=null,past=0;
+  if(dones.length>=3){past=sessDates(x.id,dones[0],isoDay(addDays(new Date(today+'T12:00:00'),-1)),cfg).length;if(past)pace=Math.min(1,nDone/past);}
+  const fut=sessDates(x.id,today,rc.end,cfg);
+  const real=pace?Math.floor(fut.length*pace):fut.length;
+  return{x,pend,fut,pace,past,nDone,real};}
+function verdict(d){const n=d.pend.length;
+  if(!d.fut.length)return{c:'bad',t:'No hay sesiones de este salón en el horario hasta el fin de clases. Revisa Ciclo y horario.'};
+  if(n<=d.real)return{c:'ok',t:'Alcanza: '+plural(n,'clase pendiente','clases pendientes')+' para unas '+d.real+' sesiones reales.'};
+  if(n<=d.fut.length)return{c:'warn',t:'Justo: solo alcanza si no se pierde ninguna sesión. Al ritmo del primer semestre sobran '+plural(n-d.real,'clase')+'.'};
+  return{c:'bad',t:'No alcanza: '+plural(n,'clase pendiente','clases pendientes')+' y quedan '+plural(d.fut.length,'sesión','sesiones')+' en el horario'+(d.pace?' (unas '+d.real+' al ritmo real)':'')+'. Sobran '+plural(n-(d.pace?d.real:d.fut.length),'clase')+'.'};}
+let SEL=null;
+window.openRuta=function(gid){const g=gid?state.grades[gid]:curGrade();if(!g)return;for(const k in _pd)delete _pd[k];
+  const cfg=schedCfg(),rc=rcfg(),grps=sortedGroups(g);
+  if(!grps.length){showToast('Este grado no tiene salones');return;}
+  const ds=grps.map(x=>salonData(g,x,cfg,rc));
+  if(!SEL||!ds.some(d=>d.x.id===SEL))SEL=ds.slice().sort((a,b)=>b.pend.length-a.pend.length)[0].x.id;
+  const d=ds.find(z=>z.x.id===SEL),cp=curPeriod();
+  const late=d.pend.filter(l=>{const p=pNum(l.period);return p>0&&p<cp;});
+  const row=(l,i)=>{const dt=d.fut[i],ri=d.pace?Math.ceil((i+1)/d.pace)-1:i,p=pNum(l.period),pp=dt?periodOf(dt,rc.ps):0;
+    let st='',cl='';
+    if(p&&p<cp){st='Atrasada · era de P'+p;cl='late';}
+    else if(!dt){st='No alcanza';cl='bad';}
+    else if(ri>=d.fut.length){st='En riesgo';cl='warn';}
+    else if(p&&pp>p){st='Se corre a P'+pp;cl='warn';}
+    return`<tr class="${cl}"><td class="rt-n">${l.n}</td><td>${escH(l.title||'Sin tema')}</td><td class="rt-p">${escH(l.period||'')}</td><td class="rt-d">${dt?dayLbl(dt):'—'}</td><td class="rt-s">${st?`<span class="rt-pill ${cl}">${st}</span>`:''}</td></tr>`;};
+  const card=z=>{const v=verdict(z);return`<button class="rt-card ${v.c}${z.x.id===SEL?' on':''}" onclick="window._rtSel('${escA(z.x.id)}','${escA(g.id)}')">
+    <b>${escH(String(z.x.name).includes(g.number)?z.x.name:g.number+'° '+z.x.name)}</b>
+    <span>${z.pend.length} pendientes</span><span>${z.fut.length} sesiones en el horario</span>
+    <span>${z.pace?'Ritmo real '+Math.round(z.pace*100)+'% (≈ '+z.real+')':'Sin ritmo medido aún'}</span></button>`;};
+  const v=verdict(d);
+  openModal('Ruta hasta fin de año · '+gTheme(g).n,`
+    <div class="rt-cfg"><label>Fin de clases <input type="date" id="rt-end" value="${rc.end}"></label>
+      <label>Empieza P3 <input type="date" id="rt-p3" value="${rc.ps.P3}"></label>
+      <label>Empieza P4 <input type="date" id="rt-p4" value="${rc.ps.P4}"></label>
+      <button class="cx-mini" onclick="window._rtSave('${escA(g.id)}')">Recalcular</button></div>
+    <div class="rt-cards">${ds.map(card).join('')}</div>
+    <div class="rt-verdict ${v.c}">${v.t}</div>
+    ${late.length?`<div class="rt-help"><b>${plural(late.length,'clase atrasada','clases atrasadas')} de periodos que ya pasaron.</b> No se pierden: la app las propone primero como «Siguiente» (en Inicio salen como «Atrasada»), y al marcarlas sigue sola con el orden propuesto. Para recuperar el ritmo sin saltarte el tema, junta dos clases cortas en una sesión o pasa a la Papelera las que no alcanzan (se pueden restaurar en su mismo número).</div>`:''}
+    <div class="rt-wrap"><table class="rt-t"><thead><tr><th>#</th><th>Clase pendiente</th><th>Periodo</th><th>Fecha (horario completo)</th><th>Estado</th></tr></thead>
+    <tbody>${d.pend.map(row).join('')||'<tr><td colspan="5" class="cx-muted">Este salón no tiene clases pendientes.</td></tr>'}</tbody></table></div>
+    <div class="cx-muted" style="margin-top:10px">Las fechas usan tu ciclo de 6 días, los festivos y las vacaciones de Ciclo y horario. «En riesgo» = no alcanza si el ritmo sigue como en el primer semestre (${d.pace?Math.round(d.pace*100)+'% de las sesiones se volvieron clase':'aún sin datos'}).</div>`,()=>{});
+  const m=document.querySelector('#overlay .modal');m&&m.classList.add('rt-wide');const cb=m&&m.querySelector('.modal-actions .btn-c');if(cb)cb.textContent='Cerrar';
+  const b=document.getElementById('modal-save-btn');b.style.display='none';};
+window._rtSel=function(id,gid){SEL=id;openRuta(gid);};
+window._rtSave=function(gid){const s=state.sched||(state.sched={});const e=document.getElementById('rt-end').value,p3=document.getElementById('rt-p3').value,p4=document.getElementById('rt-p4').value;
+  if(e)s.end=e;s.pstart=Object.assign({},s.pstart||{},p3?{P3:p3}:{},p4?{P4:p4}:{});saveState();openRuta(gid);};
+const _cm=window.closeModal;window.closeModal=closeModal=function(){const m=document.querySelector('#overlay .modal');if(m?.classList.contains('rt-wide')){m.classList.remove('rt-wide');const cb=m.querySelector('.modal-actions .btn-c');if(cb)cb.textContent='Cancelar';}return _cm.apply(this,arguments);};
+/* botón en la planeación del grado + marca «Atrasada» en las filas */
+const _rgp=renderGradePlan;
+renderGradePlan=function(){_rgp.apply(this,arguments);
+  const g=curGrade(),v=document.getElementById('grade-view');if(!g||!v)return;
+  const a=v.querySelector('.pl-banner-a');
+  if(a&&!a.querySelector('.pl-ruta')){const b=document.createElement('button');b.className='cx-btn pl-ruta';b.textContent='Ruta hasta fin de año';b.onclick=()=>openRuta(g.id);a.prepend(b);}
+  const grps=sortedGroups(g),cp=curPeriod();
+  v.querySelectorAll('tr.pl-row').forEach(tr=>{const l=g.lessons?.[tr.dataset.id];if(!l)return;const p=pNum(l.period);
+    if(!(p&&p<cp))return;const miss=grps.filter(x=>!l.done?.[x.id]);if(!miss.length)return;
+    const s=document.createElement('div');s.className='rt-pill late';s.textContent='Atrasada'+(miss.length<grps.length?' · '+miss.map(x=>x.name).join(', '):'');
+    s.title='Era de P'+p+' y aún no se da en '+miss.map(x=>x.name).join(', ');tr.querySelector('td.pl-p')?.appendChild(s);});};
+})();
+</script>
 </body>
 </html>
