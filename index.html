@@ -1329,7 +1329,7 @@ i.rt-lbl{color:#c2410c;font-weight:700}body:not(.light) i.rt-lbl{color:#ff9a6b}
 body.nv-on{overflow:hidden}
 #nv{--nb:#f6f7f9;--nc:#ffffff;--nt:#16202c;--nt2:#4b5868;--nt3:#8592a3;--nl:#e4e8ee;--na:#2563eb;--nok:#1f8f5f;
  position:fixed;inset:0;z-index:470;display:flex;flex-direction:column;background:var(--nb);color:var(--nt);font-family:var(--font-b),system-ui,sans-serif}
-#nv.dark{--nb:#0f1620;--nc:#16202c;--nt:#e8edf3;--nt2:#a9b5c4;--nt3:#6f7c8d;--nl:#263241;--na:#5b8def;--nok:#4cc38a}
+body:not(.light) #nv{--nb:#0f1620;--nc:#16202c;--nt:#e8edf3;--nt2:#a9b5c4;--nt3:#6f7c8d;--nl:#263241;--na:#5b8def;--nok:#4cc38a}
 #nv .i{width:16px;height:16px}
 .nv-top{display:flex;align-items:center;gap:18px;height:60px;padding:0 24px;background:var(--nc);border-bottom:1px solid var(--nl);flex-shrink:0}
 .nv-brand{display:flex;align-items:center;gap:8px;font:800 16px var(--font-d,inherit);min-width:170px}.nv-brand img{height:24px}
@@ -1367,7 +1367,7 @@ body.nv-on{overflow:hidden}
 .nv-ck.big.on{color:#fff}
 .nv-tag{display:inline-block;font:700 11px var(--font-b),system-ui,sans-serif;padding:2px 8px;border-radius:99px;vertical-align:2px;white-space:nowrap}
 .nv-tag.late,.nv-tag.bad{background:rgba(194,65,12,.13);color:#c2410c}.nv-tag.warn{background:rgba(197,138,26,.16);color:#9a6a0e}.nv-tag.ok{background:rgba(31,143,95,.13);color:var(--nok)}
-#nv.dark .nv-tag.late,#nv.dark .nv-tag.bad{color:#ff9a6b}#nv.dark .nv-tag.warn{color:#f0c060}
+body:not(.light) .nv-tag.late,body:not(.light) .nv-tag.bad{color:#ff9a6b}body:not(.light) .nv-tag.warn{color:#f0c060}
 .nv-gtabs{display:flex;gap:8px;margin-bottom:22px;flex-wrap:wrap}
 .nv-gt{border:1px solid var(--nl);background:var(--nc);color:var(--nt);font:800 15px var(--font-b),system-ui,sans-serif;padding:9px 18px;border-radius:10px;cursor:pointer;border-bottom:3px solid var(--gc)}
 .nv-gt.on{background:var(--gc);color:#fff;border-color:var(--gc)}
@@ -1403,7 +1403,7 @@ body.nv-on{overflow:hidden}
 .nv-legend{margin:-4px 0 18px}
 .nv-note{margin:-4px 0 18px;padding:10px 14px;border-radius:10px;background:color-mix(in srgb,var(--na) 8%,transparent);border:1px solid color-mix(in srgb,var(--na) 25%,transparent);font-size:13.5px;color:var(--nt2)}
 .nv-cut{padding:10px 16px;font:700 13px var(--font-b),system-ui,sans-serif;color:#c2410c;background:rgba(194,65,12,.08);border-top:2px dashed rgba(194,65,12,.5)}
-#nv.dark .nv-cut{color:#ff9a6b}
+body:not(.light) .nv-cut{color:#ff9a6b}
 .nv-mini{border:1px solid var(--nl);background:var(--nc);color:var(--nt2);font:600 11.5px var(--font-b),system-ui,sans-serif;padding:4px 8px;border-radius:6px;cursor:pointer;white-space:nowrap}.nv-mini:hover{border-color:var(--nt3);color:var(--nt)}
 .nv-tbl.s2 .nv-tr{grid-template-columns:44px 1fr 120px repeat(var(--ns,3),64px)}
 .nv-ck:not(.on) .i{opacity:0}.nv-ck:not(.on):hover .i{opacity:.35;color:var(--nok)}
@@ -1418,75 +1418,6 @@ body.nv-on{overflow:hidden}
  .nv-nav button{padding:8px 10px}.nv-page{padding:20px 14px 60px}.nv-ses{grid-template-columns:52px 1fr;}.nv-ses .nv-sec{grid-column:1}.nv-ses-b{grid-column:2;grid-row:1/3}.nv-ses-a{grid-column:1/3;flex-direction:row}
  #nv.has-det .nv-side{position:fixed;inset:108px 0 0 0;width:auto;z-index:2}.nv-rgrid{grid-template-columns:1fr}.nv-tr{grid-template-columns:34px 1fr repeat(var(--ns,3),44px)}}
 @media print{body.nv-on>*:not(#nv){display:none!important}#nv{position:static;background:#fff;color:#111}.nv-top,.nv-side,.nv-ghead-a{display:none!important}.nv-main{overflow:visible}.nv-rcard{break-inside:avoid}}
-#nv{--nserif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--nb:#f3f1ec;--nc:#fffefb;--nt:#1b2130;--nt2:#4a5263;--nt3:#8b909c;--nl:#e4e0d6;--na:#2f4fb3;--nok:#2c7a57;flex-direction:row}
-#nv.dark{--nb:#12151b;--nc:#1a1e26;--nt:#ece9e2;--nt2:#b3b0a8;--nt3:#7f7d77;--nl:#2a2f39;--na:#8aa2f0;--nok:#5cc492}
-.nv-rail{width:92px;flex-shrink:0;background:var(--nc);border-right:1px solid var(--nl);display:flex;flex-direction:column;align-items:center;padding:18px 0 14px;gap:22px}
-.nv-mark{width:42px;height:42px;border-radius:12px;background:var(--nt);color:var(--nb);display:grid;place-items:center;font:600 16px var(--nserif);letter-spacing:.02em}
-.nv-rail nav{display:flex;flex-direction:column;gap:2px;width:100%}
-.nv-rail button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:11px 4px;border:0;background:none;color:var(--nt3);font:600 11px var(--font-b),system-ui,sans-serif;cursor:pointer;position:relative;width:100%}
-.nv-rail button .i{width:21px;height:21px}.nv-rail button:hover{color:var(--nt2)}
-.nv-rail button.on{color:var(--nt)}.nv-rail button.on::before{content:'';position:absolute;left:0;top:8px;bottom:8px;width:3px;border-radius:0 3px 3px 0;background:var(--na)}
-.nv-rail-b{margin-top:auto;width:100%}
-.nv-wrap{flex:1;display:flex;flex-direction:column;min-width:0}
-#nv .nv-top{height:56px;background:transparent;border-bottom:1px solid var(--nl);padding:0 28px}
-.nv-crumb{font:700 12px var(--font-b),system-ui,sans-serif;color:var(--nt3);letter-spacing:.12em;text-transform:uppercase}
-#nv .nv-tools{margin-left:auto;min-width:0}
-#nv .nv-ghost{background:transparent}
-#nv .nv-h1,#nv .nv-det h2{font-family:var(--nserif);font-weight:500}
-.ag{max-width:1180px;margin:0 auto;padding:34px 36px 80px}
-.ag-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:22px;flex-wrap:wrap}
-.ag-kick{font:700 12px var(--font-b),system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--na)}
-.ag-date{font:500 40px/1.1 var(--nserif);margin:6px 0 0;letter-spacing:-.01em}
-.ag-cycle{display:flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;border:1px solid var(--nl);border-radius:14px;background:var(--nc)}
-.ag-cycle b{width:48px;height:48px;border-radius:11px;background:var(--nt);color:var(--nb);display:grid;place-items:center;font:500 26px var(--nserif)}
-.ag-cycle span{font:600 13px/1.2 var(--font-b),system-ui,sans-serif;color:var(--nt2);max-width:84px}
-.ag-cycle.off b{background:var(--nl);color:var(--nt3)}
-.ag-week{display:flex;gap:8px;align-items:stretch;margin-bottom:28px}
-.ag-nav{flex-shrink:0;border:1px solid var(--nl);background:var(--nc);border-radius:10px;width:36px;font-size:22px;color:var(--nt2);cursor:pointer}
-.ag-day{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 14px;border:1px solid var(--nl);background:var(--nc);border-radius:12px;cursor:pointer;color:var(--nt);text-align:left;font:inherit}
-.ag-day:hover{border-color:var(--nt3)}.ag-day b{font:500 26px/1.1 var(--nserif)}
-.ag-dw{font:700 11px var(--font-b),system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--nt3)}
-.ag-dc{font:600 12.5px var(--font-b),system-ui,sans-serif;color:var(--nt2)}.ag-dn{font-size:11.5px;color:var(--nt3)}
-.ag-day.on{background:var(--nt);color:var(--nb);border-color:var(--nt)}.ag-day.on .ag-dw,.ag-day.on .ag-dc,.ag-day.on .ag-dn{color:inherit;opacity:.78}
-.ag-day.today:not(.on){box-shadow:inset 0 0 0 2px var(--na);border-color:var(--na)}
-.ag-day.off:not(.on),.cal-c.off{background:repeating-linear-gradient(135deg,transparent 0 7px,var(--nl) 7px 8px),var(--nc)}
-.ag-hoy{align-self:center;flex-shrink:0}
-.ag-cols{display:grid;grid-template-columns:minmax(300px,380px) 1fr;gap:28px;align-items:start}
-.ag-line{display:flex;flex-direction:column;gap:2px}
-.ag-it{display:grid;grid-template-columns:52px 4px 1fr;gap:12px;align-items:stretch;padding:12px 12px 12px 8px;border:0;background:none;border-radius:10px;cursor:pointer;text-align:left;color:var(--nt);font:inherit}
-.ag-it:hover{background:var(--nc)}.ag-it.on{background:var(--nc);box-shadow:0 1px 3px rgba(20,20,30,.07),0 0 0 1px var(--nl)}
-.ag-tm{font:700 14px var(--font-b),system-ui,sans-serif;font-variant-numeric:tabular-nums}.ag-tm small{display:block;font-weight:500;font-size:12px;color:var(--nt3)}
-.ag-bar{border-radius:3px;background:var(--gc)}.ag-it.other .ag-bar{background:var(--nl)}
-.ag-tx{min-width:0}.ag-sec{font:700 12.5px var(--font-b),system-ui,sans-serif;color:var(--nt2);letter-spacing:.02em}
-.ag-sec em{font-style:normal;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#fff;background:var(--na);padding:2px 6px;border-radius:4px;margin-left:6px;vertical-align:1px}.ag-sec em.ok{background:var(--nok)}
-#nv.dark .ag-sec em{color:#111}
-.ag-ti{display:block;font:600 15px/1.35 var(--font-b),system-ui,sans-serif;margin-top:3px}
-.ag-it.other .ag-sec{font-weight:600;color:var(--nt3)}.ag-it.past:not(.on){opacity:.5}.ag-it.ok .ag-ti{color:var(--nt3)}
-.ag-det{background:var(--nc);border:1px solid var(--nl);border-radius:16px;padding:28px 32px 30px;box-shadow:0 1px 2px rgba(20,20,30,.04)}
-.ag-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:var(--nt3);font-size:13px}
-.ag-chip{font:800 12.5px var(--font-b),system-ui,sans-serif;padding:4px 10px;border-radius:7px;background:color-mix(in srgb,var(--gc) 24%,transparent);color:var(--nt)}
-.ag-h{font:500 32px/1.15 var(--nserif);margin:14px 0 12px;letter-spacing:-.005em}
-.ag-tags{display:flex;gap:6px;flex-wrap:wrap}
-.ag-obj{margin:22px 0 8px;padding:16px 18px;border-left:3px solid var(--na);background:var(--nb);border-radius:0 10px 10px 0;font:500 17px/1.5 var(--nserif)}
-.ag-obj span{display:block;font:700 11px var(--font-b),system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--nt3);margin-bottom:4px}
-.ag-act{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px;padding-top:20px;border-top:1px solid var(--nl)}
-.cal-nav{display:flex;gap:8px;flex-wrap:wrap}
-.cal-g{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
-.cal-h{font:700 11px var(--font-b),system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--nt3);padding:0 4px 2px}
-.cal-c{min-height:108px;display:flex;flex-direction:column;gap:8px;padding:10px 12px;border:1px solid var(--nl);background:var(--nc);border-radius:12px;text-align:left;cursor:pointer;color:var(--nt);font:inherit;min-width:0}
-.cal-c:hover{border-color:var(--nt3)}.cal-c.out{opacity:.38}.cal-c.today{box-shadow:inset 0 0 0 2px var(--na);border-color:var(--na)}
-.cal-top{display:flex;justify-content:space-between;align-items:center;gap:6px}.cal-top b{font:500 21px var(--nserif)}
-.cal-cd{font:800 11px var(--font-b),system-ui,sans-serif;padding:2px 8px;border-radius:99px;background:var(--nt);color:var(--nb);white-space:nowrap}
-.cal-off{font:700 11px var(--font-b),system-ui,sans-serif;color:#b45309}#nv.dark .cal-off{color:#f0b060}
-.cal-ses{display:flex;flex-wrap:wrap;gap:4px}.cal-ses span{font:700 10.5px var(--font-b),system-ui,sans-serif;padding:2px 6px;border-radius:5px;background:color-mix(in srgb,var(--gc) 24%,transparent)}
-@media(max-width:760px){#nv{flex-direction:column}.nv-rail{order:2;width:auto;flex-direction:row;padding:0;gap:0;border-right:0;border-top:1px solid var(--nl)}
- .nv-mark{display:none}.nv-rail nav{flex-direction:row;flex:1}.nv-rail-b{margin:0;width:auto}.nv-rail button{padding:8px 2px;font-size:10px}.nv-rail button.on::before{left:22%;right:22%;top:0;bottom:auto;width:auto;height:3px;border-radius:0 0 3px 3px}
- #nv .nv-top{padding:0 12px}.ag{padding:18px 14px 30px}.ag-date{font-size:27px}.ag-cols{grid-template-columns:1fr}.ag-week{overflow-x:auto}.ag-day{min-width:86px}
- .ag-det{padding:20px}.ag-h{font-size:25px}.cal-c{min-height:64px;padding:6px 7px}.cal-ses{display:none}.cal-cd{font-size:9.5px;padding:1px 5px}
- #nv.has-det .nv-side{inset:56px 0 62px 0}}
-@media print{.nv-rail{display:none!important}}
-#nv .nv-ck.big .i{opacity:1;color:var(--nt3)}#nv .nv-ck.big.on .i{color:#fff}
-@media(max-width:760px){.ag-head{flex-wrap:nowrap;align-items:center}.ag-cycle{padding:6px;flex-shrink:0}.ag-cycle span{display:none}.ag-cycle b{width:42px;height:42px;font-size:22px}.ag-kick{font-size:11px}}
 </style>
 </head>
 <body>
@@ -7729,7 +7660,7 @@ window.openPuestaAlDia=function(){const sim=run(false),ap=!!state.puestaAlDiaAt,
    otra forma de verla. Tres pantallas: Hoy · Planeación · Resumen (para coordinación). */
 (function(){
 const $=id=>document.getElementById(id);
-const NV={view:'hoy',gid:null,lid:null,exp:{},day:null,si:null,month:null};
+const NV={view:'hoy',gid:null,lid:null,exp:{}};
 const wanted=()=>/^\/nueva\/?$/.test(location.pathname)||localStorage.getItem('cd-vista')==='nueva';
 const secName=(g,x)=>String(x.name).includes(String(g.number))?x.name:g.number+'°'+x.name;
 const isExtra=l=>l.period==='Extra';
@@ -7817,72 +7748,6 @@ function vS2(){const gs=sortedGrades();if(!gs.length)return'<section class="nv-p
     ${extra.length?`<div class="nv-per-h" style="margin-top:26px"><b>Si hay tiempo</b><span class="nv-per-c">${plural(extra.length,'clase')}</span></div>${tbl(extra,'extra')}`:''}
     ${later.length?`<div class="nv-per-h" style="margin-top:26px"><b>Para el próximo año</b><span class="nv-per-c">no se dan este año; siguen en tu planeación</span></div>${tbl(later,'later')}`:''}
   </section>`;}
-/* ── Agenda y calendario (vista nueva) ── */
-const DOW=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'],MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
-let _sc={};
-function sesC(iso){return _sc[iso]||(_sc[iso]=sessions(iso));}
-const toMin=s=>{if(typeof s==='number')return s;const m=String(s||'').match(/(\d+)\s*:\s*(\d+)/);if(!m)return 0;let h=+m[1];if(h<7)h+=12;return h*60+ +m[2];};
-const fmtMin=m=>{let h=Math.floor(m/60);const mm=String(m%60).padStart(2,'0');return (h>12?h-12:h)+':'+mm;};
-function dayItems(iso){const cfg=schedCfg(),c=cycleDay(iso,cfg);if(!c)return[];
-  const has=Object.values(cfg.grid||{}).some(d=>Object.values(d||{}).some(Boolean));
-  if(has)return schedSessions(iso,cfg).map(s=>({a:toMin(s.start),b:toMin(s.end),g:s.g,x:s.x,t:secName(s.g,s.x)}));
-  return hzDayItems(c).map(it=>{const s=hzSection(it.t);return{a:it.start,b:it.end,g:s?.g,x:s?.x,t:s?secName(s.g,s.x):it.t};});}
-function pendList(g,x){const sk=s2skip();return s2Items(g).filter(it=>!it.extra&&!sk[it.id]&&!itDone(it,x));}
-/* clase de una sesión: la dada o fechada ese día; si es hoy o más adelante, la que toca en orden */
-function lessonAt(g,x,iso){const today=todayIso(),r=schedLesson(g,x,iso);
-  if(r&&(r.kind==='plan'||r.kind==='done'))return{l:r.l,kind:r.kind,it:null};
-  if(iso<today)return null;
-  let k=0;const doneToday=lessonsOf(g).some(l=>l.doneAt?.[x.id]&&isoDay(l.doneAt[x.id])===today);
-  for(let d=new Date(today+'T12:00:00');isoDay(d)<iso;d=addDays(d,1)){const di=isoDay(d);if(di===today&&doneToday)continue;
-    k+=sesC(di).filter(s=>s.g.id===g.id&&s.x.id===x.id).length;}
-  const it=pendList(g,x)[k];if(!it)return null;
-  return{l:it.ls.find(z=>!done(z,x))||it.ls[0],kind:iso===today?'next':'proj',it};}
-function weekStart(iso){const d=new Date(iso+'T12:00:00'),w=d.getDay()||7;return isoDay(addDays(d,1-w));}
-function dayLabel(iso){const cfg=schedCfg(),c=cycleDay(iso,cfg),w=new Date(iso+'T12:00:00').getDay();
-  if(c)return{c,txt:'Día '+c};if(w===0||w===6)return{c:0,txt:'Fin de semana'};return{c:0,txt:schedOff(iso,cfg.skip)?'Festivo':'Sin clases',off:true};}
-function vAgenda(){_sc={};const today=todayIso(),now=new Date(),nowM=now.getHours()*60+now.getMinutes();
-  if(!NV.day){let d=today;if(!dayItems(d).some(i=>i.g)||(dayItems(d).filter(i=>i.g).every(i=>i.b<nowM)))d=nextDayWith(today)||today;NV.day=d;NV.si=null;}
-  const iso=NV.day,dl=dayLabel(iso),items=dayItems(iso),isToday=iso===today;
-  const rows=items.map((it,i)=>{const L=it.g?lessonAt(it.g,it.x,iso):null;return{...it,i,L};});
-  if(NV.si==null||!rows[NV.si]){const cand=rows.find(r=>r.g&&(!isToday||r.b>=nowM)&&!(r.L&&done(r.L.l,r.x)))||rows.find(r=>r.g)||rows[0];NV.si=cand?cand.i:null;}
-  const ws=weekStart(iso),week=[0,1,2,3,4].map(k=>isoDay(addDays(new Date(ws+'T12:00:00'),k)));
-  const strip=week.map(d=>{const L=dayLabel(d),n=L.c?dayItems(d).filter(i=>i.g).length:0,dt=new Date(d+'T12:00:00');
-    return`<button class="ag-day${d===iso?' on':''}${d===today?' today':''}${L.off?' off':''}" onclick="CDNueva.day('${d}')"><span class="ag-dw">${DOW[dt.getDay()]}</span><b>${dt.getDate()}</b><span class="ag-dc">${escH(L.txt)}</span>${n?`<span class="ag-dn">${plural(n,'clase')}</span>`:''}</button>`;}).join('');
-  const line=rows.map(r=>{const past=isToday&&r.b<nowM,cur=isToday&&r.a<=nowM&&nowM<r.b,t=r.g?gTheme(r.g):null,ok=r.L&&done(r.L.l,r.x);
-    return`<button class="ag-it${r.i===NV.si?' on':''}${past?' past':''}${cur?' cur':''}${r.g?'':' other'}${ok?' ok':''}" style="--gc:${t?t.c:'transparent'}" onclick="CDNueva.sel(${r.i})">
-      <span class="ag-tm">${fmtMin(r.a)}<small>${fmtMin(r.b)}</small></span><span class="ag-bar"></span>
-      <span class="ag-tx"><span class="ag-sec">${escH(r.t)}${cur?' <em>Ahora</em>':''}${ok?' <em class="ok">Dada</em>':''}</span>${r.g?`<span class="ag-ti">${r.L?escH(r.L.it?.merged?r.L.it.title:(r.L.l.title||'Sin tema')):'Sin clase pendiente'}</span>`:''}</span></button>`;}).join('');
-  const s=rows[NV.si];let det='';
-  if(s&&s.g&&s.L){const g=s.g,l=s.L.l,t=thOf(l),late=window.cdLessonLate&&cdLessonLate(l)&&!done(l,s.x),it=s.L.it;
-    det=`<div class="ag-det"><div class="ag-meta"><span class="ag-chip" style="--gc:${gTheme(g).c}">${escH(s.t)}</span>${fmtMin(s.a)} – ${fmtMin(s.b)} · Clase ${l.n}${l.period&&!isExtra(l)?' · '+escH(l.period):''}${s.L.kind==='proj'?' · <i>según el orden</i>':''}</div>
-      <h2 class="ag-h">${escH(it&&it.merged?it.title:(l.title||'Sin tema'))}</h2>
-      <div class="ag-tags">${t.k?`<span class="nv-unit" style="--uc:${t.c}">${escH(t.k)}</span>`:''}${late?'<span class="nv-tag late">Atrasada</span>':''}${it&&it.merged?'<span class="nv-tag warn">2 en 1</span>':''}</div>
-      ${it&&it.merged?`<div class="nv-muted" style="margin-top:8px">Junta: ${it.ls.map(z=>z.n+'. '+escH(z.title)).join(' · ')}</div>`:''}
-      ${l.objective?`<div class="ag-obj"><span>Objetivo</span>${escH(l.objective)}</div>`:''}
-      ${descBlocks(l.desc)}
-      ${linksOf(l).length?`<div class="nv-step-h" style="margin-top:18px">Recursos</div><div class="nv-links">${linkBtns(l)}</div>`:''}
-      <div class="ag-act">${it&&it.merged?`<button class="nv-ck big${itDone(it,s.x)?' on':''}" onclick="CDNueva.toggleIt('${escA(g.id)}','${escA(it.ls.map(z=>z.id).join(','))}','${escA(s.x.id)}')">${CDI('check')}${itDone(it,s.x)?'Dada':'Marcar dada'}</button>`:check(g,l,s.x,true).replace('</button>',`${done(l,s.x)?'Dada':'Marcar dada'}</button>`)}
-        <button class="nv-pri" onclick="CDNueva.teach('${escA(g.id)}','${escA(l.id)}')">${CDI('play')}Dar la clase</button>
-        <button class="nv-ghost" onclick="CDNueva.go('plan');CDNueva.open('${escA(g.id)}','${escA(l.id)}')">Ver en la planeación</button></div></div>`;}
-  else if(s&&s.g)det=`<div class="ag-det"><div class="ag-meta"><span class="ag-chip" style="--gc:${gTheme(s.g).c}">${escH(s.t)}</span>${fmtMin(s.a)} – ${fmtMin(s.b)}</div><h2 class="ag-h">Sin clase pendiente</h2><p class="nv-muted">Este salón ya dio todo lo planeado.</p></div>`;
-  else if(s)det=`<div class="ag-det"><div class="ag-meta">${fmtMin(s.a)} – ${fmtMin(s.b)}</div><h2 class="ag-h">${escH(s.t)}</h2><p class="nv-muted">Bloque del horario sin clase de Tecnología.</p></div>`;
-  const dt=new Date(iso+'T12:00:00'),title=(isToday?'Hoy, ':'')+longDay(iso).replace(/^\w/,m=>isToday?m.toLowerCase():m);
-  return`<section class="ag"><header class="ag-head"><div><div class="ag-kick">${isToday?'Agenda de hoy':iso>today?'Próximo día de clase':'Día pasado'}</div><h1 class="ag-date">${escH(title)}</h1></div>
-      <div class="ag-cycle${dl.c?'':' off'}"><b>${dl.c||'—'}</b><span>${dl.c?'día del ciclo':escH(dl.txt)}</span></div></header>
-    <div class="ag-week"><button class="ag-nav" onclick="CDNueva.day('${isoDay(addDays(new Date(ws+'T12:00:00'),-7))}')" aria-label="Semana anterior">‹</button>${strip}<button class="ag-nav" onclick="CDNueva.day('${isoDay(addDays(new Date(ws+'T12:00:00'),7))}')" aria-label="Semana siguiente">›</button>${iso!==today?`<button class="nv-ghost ag-hoy" onclick="CDNueva.day(null)">Hoy</button>`:''}</div>
-    <div class="ag-cols"><div class="ag-line">${line||`<div class="nv-empty">${dl.c?'No hay bloques en el horario.':escH(dl.txt)+': no hay clases.'}</div>`}</div><div class="ag-main">${det||'<div class="nv-empty">Elige un bloque del horario.</div>'}</div></div></section>`;}
-function vCal(){_sc={};const today=todayIso();if(!NV.month)NV.month=(NV.day||today).slice(0,7);
-  const [Y,M]=NV.month.split('-').map(Number),first=new Date(Y,M-1,1,12),last=new Date(Y,M,0,12);
-  let d=addDays(first,1-(first.getDay()||7));const cells=[];
-  while(d<=last||cells.length%5){const w=d.getDay();if(w>0&&w<6){const iso=isoDay(d),inM=d.getMonth()===M-1,L=dayLabel(iso),ses=L.c?sesC(iso):[];
-      cells.push(`<button class="cal-c${inM?'':' out'}${iso===today?' today':''}${L.off?' off':''}" onclick="CDNueva.day('${iso}')"><div class="cal-top"><b>${d.getDate()}</b>${L.c?`<span class="cal-cd">Día ${L.c}</span>`:(inM&&L.off?`<span class="cal-off">${escH(L.txt)}</span>`:'')}</div>
-        <div class="cal-ses">${ses.map(s=>`<span style="--gc:${gTheme(s.g).c}">${escH(secName(s.g,s.x))}</span>`).join('')}</div></button>`);}
-    d=addDays(d,1);if(cells.length>35)break;}
-  const pm=new Date(Y,M-2,1),nm=new Date(Y,M,1),key=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0');
-  return`<section class="nv-page cal"><header class="ag-head"><div><div class="ag-kick">Calendario escolar</div><h1 class="ag-date">${MES[M-1].replace(/^\w/,m=>m.toUpperCase())} ${Y}</h1></div>
-    <div class="cal-nav"><button class="nv-ghost" onclick="CDNueva.month('${key(pm)}')">‹ Anterior</button><button class="nv-ghost" onclick="CDNueva.month('${today.slice(0,7)}')">Este mes</button><button class="nv-ghost" onclick="CDNueva.month('${key(nm)}')">Siguiente ›</button></div></header>
-    <div class="cal-g"><div class="cal-h">Lunes</div><div class="cal-h">Martes</div><div class="cal-h">Miércoles</div><div class="cal-h">Jueves</div><div class="cal-h">Viernes</div>${cells.join('')}</div>
-    <p class="nv-muted" style="margin-top:12px">Toca un día para ver su agenda con el horario y las clases que tocan.</p></section>`;}
 /* ── Detalle de la clase (panel lateral) ── */
 function vDetail(){const g=state.grades[NV.gid],l=g?.lessons?.[NV.lid];if(!l)return'';const grps=sortedGroups(g),t=thOf(l);
   return`<aside class="nv-det"><div class="nv-det-top"><span class="nv-muted">${g.number}° · Clase ${l.n}${l.period?' · '+escH(isExtra(l)?'Si hay tiempo':l.period):''}</span><button class="nv-x" onclick="CDNueva.close()" aria-label="Cerrar">×</button></div>
@@ -7908,30 +7773,22 @@ function vRes(){const gs=sortedGrades();let T=0,N=0;
     <div class="nv-muted nv-legend">«Al día»: lo pendiente cabe en las sesiones que quedan al ritmo actual · «Justo»: cabe solo si no se pierden clases · «No alcanza»: hay que ajustar.</div>
     <div class="nv-rgrid">${cards}</div></section>`;}
 function render(){const root=$('nv');if(!root)return;
-  const v=NV.view,body=v==='plan'?vPlan():v==='s2'?vS2():v==='res'?vRes():v==='cal'?vCal():vAgenda();
+  const v=NV.view,body=v==='plan'?vPlan():v==='s2'?vS2():v==='res'?vRes():vHoy();
   root.querySelector('.nv-main').innerHTML=body;root.querySelector('.nv-side').innerHTML=NV.lid?vDetail():'';
   root.classList.toggle('has-det',!!NV.lid);
-  root.querySelectorAll('.nv-rail [data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
-  const T={hoy:'Agenda',cal:'Calendario',plan:'Planeación',s2:'Segundo semestre',res:'Resumen'};const h=root.querySelector('.nv-crumb');if(h)h.textContent=T[v]||'';}
+  root.querySelectorAll('.nv-nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));}
 function build(){if($('nv'))return;const d=document.createElement('div');d.id='nv';
-  const nav=[['hoy','timer','Agenda'],['cal','calendar','Calendario'],['plan','panel','Planeación'],['s2','redo','2.º semestre'],['res','trophy','Resumen']];
-  d.innerHTML=`<aside class="nv-rail"><div class="nv-mark" title="Class Drive">CD</div>
-      <nav>${nav.map(n=>`<button data-v="${n[0]}" onclick="CDNueva.go('${n[0]}')">${CDI(n[1])}<span>${n[2]}</span></button>`).join('')}</nav>
-      <div class="nv-rail-b"><button title="Tema claro u oscuro" onclick="CDNueva.theme()">${CDI('sun')}<span>Tema</span></button></div></aside>
-    <div class="nv-wrap"><header class="nv-top"><div class="nv-crumb"></div><div class="nv-tools">
+  d.innerHTML=`<header class="nv-top"><div class="nv-brand"><img src="logo.png" alt="" onerror="this.remove()"><span>Class Drive</span></div>
+    <nav class="nv-nav"><button data-v="hoy" onclick="CDNueva.go('hoy')">Hoy</button><button data-v="plan" onclick="CDNueva.go('plan')">Planeación</button><button data-v="s2" onclick="CDNueva.go('s2')">Segundo semestre</button><button data-v="res" onclick="CDNueva.go('res')">Resumen</button></nav>
+    <div class="nv-tools"><button class="nv-icon" title="Tema claro u oscuro" onclick="toggleTheme();setTimeout(()=>CDNueva.render(),50)">${CDI('sun')}</button>
       <button class="nv-ghost" onclick="CDNueva.classic()">Vista clásica</button><button class="nv-ghost" onclick="document.getElementById('logout-btn')?.click()">Salir</button></div></header>
-    <div class="nv-body"><main class="nv-main"></main><div class="nv-side"></div></div></div>`;
-  if(localStorage.getItem('cd-nv-theme')==='dark')d.classList.add('dark');
+    <div class="nv-body"><main class="nv-main"></main><div class="nv-side"></div></div>`;
   document.body.appendChild(d);}
 window.CDNueva={render,
   start(){build();document.body.classList.add('nv-on');render();},
   go(v){NV.view=v;NV.lid=null;render();$('nv')?.querySelector('.nv-main')?.scrollTo(0,0);},
   grade(id){NV.gid=id;NV.lid=null;render();},
   per(k,v){NV.exp[k]=!!v;render();},
-  day(iso){NV.day=iso;NV.si=null;NV.view='hoy';NV.lid=null;render();$('nv')?.querySelector('.nv-main')?.scrollTo(0,0);},
-  sel(i){NV.si=i;render();},
-  theme(){const dk=!$('nv').classList.contains('dark');localStorage.setItem('cd-nv-theme',dk?'dark':'light');$('nv').classList.toggle('dark',dk);},
-  month(m){NV.month=m;render();},
   skip(id,v){const y=state.year||'';if(!state.s2||state.s2.year!==y)state.s2={year:y,skip:{}};if(v)state.s2.skip[id]=1;else delete state.s2.skip[id];saveState();render();},
   toggleIt(gid,ids,xid){const g=state.grades[gid];if(!g)return;const ls=ids.split(',').map(i=>g.lessons[i]).filter(Boolean),on=!ls.every(l=>l.done?.[xid]);
     const prev=state.currentGrade;state.currentGrade=gid;ls.forEach(l=>{if(!!l.done?.[xid]!==on)setDone(l.id,xid,on);});
