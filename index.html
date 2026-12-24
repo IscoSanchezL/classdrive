@@ -1401,6 +1401,14 @@ body:not(.light) .nv-tag.late,body:not(.light) .nv-tag.bad{color:#ff9a6b}body:no
 .nv-step-t{font-size:14px;line-height:1.55;color:var(--nt)}
 .nv-det-a{display:flex;gap:8px;margin-top:22px}
 .nv-legend{margin:-4px 0 18px}
+.nv-note{margin:-4px 0 18px;padding:10px 14px;border-radius:10px;background:color-mix(in srgb,var(--na) 8%,transparent);border:1px solid color-mix(in srgb,var(--na) 25%,transparent);font-size:13.5px;color:var(--nt2)}
+.nv-cut{padding:10px 16px;font:700 13px var(--font-b),system-ui,sans-serif;color:#c2410c;background:rgba(194,65,12,.08);border-top:2px dashed rgba(194,65,12,.5)}
+body:not(.light) .nv-cut{color:#ff9a6b}
+.nv-mini{border:1px solid var(--nl);background:var(--nc);color:var(--nt2);font:600 11.5px var(--font-b),system-ui,sans-serif;padding:4px 8px;border-radius:6px;cursor:pointer;white-space:nowrap}.nv-mini:hover{border-color:var(--nt3);color:var(--nt)}
+.nv-tbl.s2 .nv-tr{grid-template-columns:44px 1fr 120px repeat(var(--ns,3),64px)}
+.nv-ck:not(.on) .i{opacity:0}.nv-ck:not(.on):hover .i{opacity:.35;color:var(--nok)}
+.nv-mini{display:inline-flex;align-items:center;gap:5px;opacity:.55}.nv-mini .i{width:13px;height:13px}.nv-tr:hover .nv-mini,.nv-mini:focus{opacity:1}
+@media(max-width:760px){.nv-tbl.s2 .nv-tr{grid-template-columns:28px 1fr 34px repeat(var(--ns,3),40px)}.nv-mini span{display:none}.nv-mini{padding:6px;opacity:.8}}
 .nv-rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(440px,1fr));gap:14px}
 .nv-rcard{background:var(--nc);border:1px solid var(--nl);border-top:4px solid var(--gc);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
 .nv-rcard-h{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:16px}
@@ -7353,7 +7361,7 @@ window.applyPlanAjustado=function(){const go=()=>{const P=window.PLAN_AJUSTADO||
 window.planAjustadoBloque=function(){
  window._paPending=false;
  const b=document.getElementById('modal-body');if(!b)return;
- if(window.openPuestaAlDia){const q=document.createElement('div');q.className='im-opt';
+ if(false){const q=document.createElement('div');q.className='im-opt';
   q.innerHTML='<div class="im-t"><i class="i ic-spark"></i> Ajuste del segundo semestre (todos los grados)</div><div class="cx-muted">'+(state.puestaAlDiaAt?'Ya aplicado. Puedes revisar si falta algo.':'Junta clases afines y corrige el orden para que la planeación quepa en lo que queda del año. Con vista previa y respaldo.')+'</div><button class="cx-btn" style="margin-top:8px" onclick="openPuestaAlDia()">Ver el ajuste</button>';
   b.insertBefore(q,b.firstChild);}
  if(state.planAjustadoAt){const n=document.createElement('div');n.className='cx-muted';n.style.marginBottom='12px';
@@ -7506,7 +7514,7 @@ window.openRuta=function(gid){const g=gid?state.grades[gid]:curGrade();if(!g)ret
       <button class="cx-mini" onclick="window._rtSave('${escA(g.id)}')">Recalcular</button></div>
     <div class="rt-cards">${ds.map(card).join('')}</div>
     <div class="rt-verdict ${v.c}">${v.t}${d.extra?' Además hay '+plural(d.extra,'clase','clases')+' «Si hay tiempo» al final.':''}</div>
-    ${!state.puestaAlDiaAt&&window.openPuestaAlDia?`<div class="rt-help"><b>Ajuste sugerido del segundo semestre:</b> junta clases afines y corrige el orden para que quepa, sin saltarte temas. <button class="cx-mini" onclick="openPuestaAlDia()">Ver el ajuste</button></div>`:''}
+    ${window.CDNueva?`<div class="rt-help"><b>Segundo semestre:</b> lo que falta, ya ordenado y juntando clases afines, sin cambiar tu planeación original. <button class="cx-mini" onclick="closeModal();CDNueva.open2('s2','${escA(g.id)}')">Abrir Segundo semestre</button></div>`:''}${false?`<div class="rt-help"><b>Ajuste sugerido del segundo semestre:</b> junta clases afines y corrige el orden para que quepa, sin saltarte temas. <button class="cx-mini" onclick="openPuestaAlDia()">Ver el ajuste</button></div>`:''}
     ${late.length?`<div class="rt-help"><b>${plural(late.length,'clase atrasada','clases atrasadas')} de periodos que ya pasaron.</b> No se pierden: la app las propone primero como «Siguiente» (en Inicio salen como «Atrasada»), y al marcarlas sigue sola con el orden propuesto. Para recuperar el ritmo sin saltarte el tema, junta dos clases cortas en una sesión o pasa a la Papelera las que no alcanzan (se pueden restaurar en su mismo número).</div>`:''}
     <div class="rt-wrap"><table class="rt-t"><thead><tr><th>#</th><th>Clase pendiente</th><th>Periodo</th><th>Fecha (horario completo)</th><th>Estado</th></tr></thead>
     <tbody>${d.pend.map(row).join('')||'<tr><td colspan="5" class="cx-muted">Este salón no tiene clases pendientes.</td></tr>'}</tbody></table></div>
@@ -7617,6 +7625,17 @@ function run(apply){const out=[];
         if(apply){a.period='Extra';const ls=lessonsOf(g).filter(l=>l.id!==a.id);ls.push(a);ls.forEach((l,j)=>l.n=j+1);}}});
     out.push({g,why:P.why,res,before,after:before-less,ex});});
   return out;}
+/* Segundo semestre (solo vista): el mismo ajuste, sin cambiar la planeación guardada.
+   Devuelve la lista ordenada: cada ítem es una clase o dos clases juntadas. */
+window.cdS2=function(g){const P=PAD[String(parseInt(g.number))]||{ops:[]};let ls=lessonsOf(g).slice();
+  const extra=new Set(ls.filter(l=>l.period==='Extra').map(l=>l.id)),mer={};
+  P.ops.forEach(op=>{const k=op[0];
+    if(k==='move'){const a=find(g,op[1]),b=find(g,op[2]);if(!a||!b||given(a))return;
+      const ia=ls.indexOf(a),ib=ls.indexOf(b);if(ia<ib)return;ls.splice(ia,1);ls.splice(ls.indexOf(b),0,a);}
+    else if(k==='merge'){const a=find(g,op[1][0]),b=find(g,op[1][1]);if(!a||!b||given(a)||given(b))return;mer[a.id]={b,t:op[2]};}
+    else if(k==='extra'){const a=find(g,op[1]);if(a&&!given(a))extra.add(a.id);}});
+  const gone=new Set(Object.values(mer).map(m=>m.b.id));
+  return ls.filter(l=>!gone.has(l.id)).map(l=>{const m=mer[l.id];return{id:l.id,ls:m?[l,m.b]:[l],title:m?m.t:(l.title||'Sin tema'),extra:extra.has(l.id),merged:!!m};});};
 window.openPuestaAlDia=function(){const sim=run(false),ap=!!state.puestaAlDiaAt,any=sim.some(s=>s.res.some(r=>r.ok));
   if(ap)sim.forEach(s=>s.res=s.res.filter(r=>r.ok));
   const html=(ap&&!any)?'':sim.filter(s=>s.res.length).map(s=>`<div class="pad-g"><div class="pad-h"><b>${escH(gTheme(s.g).n)}</b><span>${s.before} → ${s.after} clases por dar${s.ex?' · '+plural(s.ex,'extra')+' «Si hay tiempo»':''}</span></div>
@@ -7666,7 +7685,8 @@ function descBlocks(desc){const d=String(desc||'').trim();if(!d)return'<p class=
 function vHoy(){const today=todayIso();let iso=today,ses=sessions(today),next=false;
   if(!ses.length){iso=nextDayWith(today);ses=iso?sessions(iso):[];next=true;}
   const c=iso?cycleDay(iso):0;
-  const rows=ses.map(s=>{const r=schedLesson(s.g,s.x,iso),l=r?.l,t=gTheme(s.g);
+  const rows=ses.map(s=>{const r=schedLesson(s.g,s.x,iso),t=gTheme(s.g);let l=r?.l;
+    if(r&&r.kind==='next'){const it=s2Next(s.g,s.x);if(it)l=it.ls.find(z=>!done(z,s.x))||it.ls[0];}
     if(!l)return`<div class="nv-ses"><div class="nv-time">${s.start}</div><div class="nv-sec" style="--gc:${t.c}">${escH(secName(s.g,s.x))}</div><div class="nv-ses-b"><div class="nv-muted">Sin clase pendiente en la planeación</div></div></div>`;
     const late=window.cdLessonLate&&cdLessonLate(l)&&!done(l,s.x);
     return`<div class="nv-ses${done(l,s.x)?' ok':''}" onclick="CDNueva.open('${escA(s.g.id)}','${escA(l.id)}')">
@@ -7697,6 +7717,37 @@ function vPlan(){const gs=sortedGrades();if(!gs.length)return'<section class="nv
     <div class="nv-ghead"><div><div class="nv-h1">${escH(gTheme(g).n)}</div><div class="nv-muted">${plural(ls.length,'clase')} · marca con un clic lo que ya diste en cada salón</div></div>
       <div class="nv-ghead-a"><button class="nv-ghost" onclick="openRuta('${escA(g.id)}')">${CDI('calendar')}Ruta hasta fin de año</button></div></div>
     <div class="nv-progs">${prog}</div>${body}</section>`;}
+/* ── Segundo semestre: lo que falta, ya ordenado (no cambia la planeación) ── */
+const s2skip=()=>{const s=state.s2;return s&&s.year===(state.year||'')?(s.skip||{}):{};};
+const itDone=(it,x)=>it.ls.every(l=>done(l,x));
+function s2Items(g){return window.cdS2?cdS2(g):lessonsOf(g).map(l=>({id:l.id,ls:[l],title:l.title||'Sin tema',extra:isExtra(l),merged:false}));}
+function s2Next(g,x){const sk=s2skip();return s2Items(g).find(it=>!it.extra&&!sk[it.id]&&!itDone(it,x));}
+function vS2(){const gs=sortedGrades();if(!gs.length)return'<section class="nv-page"><div class="nv-empty">Aún no hay grados.</div></section>';
+  if(!NV.gid||!state.grades[NV.gid])NV.gid=gs[0].id;const g=state.grades[NV.gid],grps=sortedGroups(g),sk=s2skip();
+  const tabs=gs.map(x=>{const t=gTheme(x);return`<button class="nv-gt${x.id===g.id?' on':''}" style="--gc:${t.c}" onclick="CDNueva.grade('${escA(x.id)}')">${x.number}°</button>`;}).join('');
+  const all=s2Items(g).filter(it=>!grps.every(x=>itDone(it,x)));
+  const main=all.filter(it=>!it.extra&&!sk[it.id]),extra=all.filter(it=>it.extra&&!sk[it.id]),later=all.filter(it=>sk[it.id]);
+  const ru=window.cdRuta?cdRuta(g):[],fut={};grps.forEach(x=>{fut[x.id]=(ru.find(z=>z.x.id===x.id)||{}).fut;});
+  const rank={};grps.forEach(x=>rank[x.id]=0);let cut=-1;
+  main.forEach((it,i)=>{let fits=false,pend=false;grps.forEach(x=>{if(itDone(it,x))return;pend=true;if(fut[x.id]==null||rank[x.id]<fut[x.id])fits=true;rank[x.id]++;});if(pend&&!fits&&cut<0)cut=i;});
+  const row=(it,i,mode)=>{const l=it.ls[0],late=window.cdLessonLate&&it.ls.some(z=>cdLessonLate(z));
+    return`${mode==='main'&&i===cut?`<div class="nv-cut">Hasta aquí alcanza el año. Lo de abajo: si sobra tiempo, o déjalo para el próximo año.</div>`:''}
+    <div class="nv-tr${l.id===NV.lid?' sel':''}" onclick="CDNueva.open('${escA(g.id)}','${escA(l.id)}')"><div class="nv-n">${mode==='main'?i+1:'·'}</div>
+      <div class="nv-cl"><div class="nv-cl-t">${escH(it.title)}${late&&mode==='main'?' <span class="nv-tag late">Atrasada</span>':''}${it.merged?' <span class="nv-tag warn">2 en 1</span>':''}</div>
+        <div class="nv-cl-o">${it.merged?'Junta: '+it.ls.map(z=>z.n+'. '+escH(z.title)).join(' · '):'Clase '+l.n+(l.period&&!isExtra(l)?' · '+escH(l.period):'')}</div></div>
+      <div class="nv-c"><button class="nv-mini" title="${mode==='later'?'Volver a este año':'Dejar para el próximo año'}" onclick="event.stopPropagation();CDNueva.skip('${escA(it.id)}',${mode==='later'?0:1})">${CDI(mode==='later'?'undo':'redo')}<span>${mode==='later'?'Volver':'Próximo año'}</span></button></div>
+      ${grps.map(x=>`<div class="nv-c">${mode==='later'?'':`<button class="nv-ck${itDone(it,x)?' on':''}" title="Marcar dada en ${escA(secName(g,x))}" onclick="event.stopPropagation();CDNueva.toggleIt('${escA(g.id)}','${escA(it.ls.map(z=>z.id).join(','))}','${escA(x.id)}')">${CDI('check')}</button>`}</div>`).join('')}</div>`;};
+  const head=`<div class="nv-tr nv-th"><div>#</div><div>Clase</div><div></div>${grps.map(x=>`<div class="nv-c">${escH(x.name)}</div>`).join('')}</div>`;
+  const tbl=(list,mode)=>`<div class="nv-tbl s2" style="--ns:${grps.length}">${head}${list.map((it,i)=>row(it,i,mode)).join('')}</div>`;
+  const ses=grps.map(x=>fut[x.id]).filter(v=>v!=null),sesTxt=ses.length?(Math.min(...ses)===Math.max(...ses)?Math.min(...ses):Math.min(...ses)+'–'+Math.max(...ses)):'';
+  return`<section class="nv-page"><div class="nv-gtabs">${tabs}</div>
+    <div class="nv-ghead"><div><div class="nv-h1">Segundo semestre · ${escH(gTheme(g).n)}</div>
+      <div class="nv-muted">${plural(main.length,'clase')} por dar${sesTxt!==''?' · quedan '+sesTxt+' sesiones hasta fin de año':''}. Primero lo atrasado y luego el orden normal.</div></div></div>
+    <div class="nv-note">Esta lista es temporal: no cambia tu planeación original, que queda intacta para el próximo año. Lo que marques aquí queda dado en las dos vistas.</div>
+    ${main.length?tbl(main,'main'):'<div class="nv-empty">No queda nada por dar en este grado.</div>'}
+    ${extra.length?`<div class="nv-per-h" style="margin-top:26px"><b>Si hay tiempo</b><span class="nv-per-c">${plural(extra.length,'clase')}</span></div>${tbl(extra,'extra')}`:''}
+    ${later.length?`<div class="nv-per-h" style="margin-top:26px"><b>Para el próximo año</b><span class="nv-per-c">no se dan este año; siguen en tu planeación</span></div>${tbl(later,'later')}`:''}
+  </section>`;}
 /* ── Detalle de la clase (panel lateral) ── */
 function vDetail(){const g=state.grades[NV.gid],l=g?.lessons?.[NV.lid];if(!l)return'';const grps=sortedGroups(g),t=thOf(l);
   return`<aside class="nv-det"><div class="nv-det-top"><span class="nv-muted">${g.number}° · Clase ${l.n}${l.period?' · '+escH(isExtra(l)?'Si hay tiempo':l.period):''}</span><button class="nv-x" onclick="CDNueva.close()" aria-label="Cerrar">×</button></div>
@@ -7722,13 +7773,13 @@ function vRes(){const gs=sortedGrades();let T=0,N=0;
     <div class="nv-muted nv-legend">«Al día»: lo pendiente cabe en las sesiones que quedan al ritmo actual · «Justo»: cabe solo si no se pierden clases · «No alcanza»: hay que ajustar.</div>
     <div class="nv-rgrid">${cards}</div></section>`;}
 function render(){const root=$('nv');if(!root)return;
-  const v=NV.view,body=v==='plan'?vPlan():v==='res'?vRes():vHoy();
+  const v=NV.view,body=v==='plan'?vPlan():v==='s2'?vS2():v==='res'?vRes():vHoy();
   root.querySelector('.nv-main').innerHTML=body;root.querySelector('.nv-side').innerHTML=NV.lid?vDetail():'';
   root.classList.toggle('has-det',!!NV.lid);
   root.querySelectorAll('.nv-nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));}
 function build(){if($('nv'))return;const d=document.createElement('div');d.id='nv';
   d.innerHTML=`<header class="nv-top"><div class="nv-brand"><img src="logo.png" alt="" onerror="this.remove()"><span>Class Drive</span></div>
-    <nav class="nv-nav"><button data-v="hoy" onclick="CDNueva.go('hoy')">Hoy</button><button data-v="plan" onclick="CDNueva.go('plan')">Planeación</button><button data-v="res" onclick="CDNueva.go('res')">Resumen</button></nav>
+    <nav class="nv-nav"><button data-v="hoy" onclick="CDNueva.go('hoy')">Hoy</button><button data-v="plan" onclick="CDNueva.go('plan')">Planeación</button><button data-v="s2" onclick="CDNueva.go('s2')">Segundo semestre</button><button data-v="res" onclick="CDNueva.go('res')">Resumen</button></nav>
     <div class="nv-tools"><button class="nv-icon" title="Tema claro u oscuro" onclick="toggleTheme();setTimeout(()=>CDNueva.render(),50)">${CDI('sun')}</button>
       <button class="nv-ghost" onclick="CDNueva.classic()">Vista clásica</button><button class="nv-ghost" onclick="document.getElementById('logout-btn')?.click()">Salir</button></div></header>
     <div class="nv-body"><main class="nv-main"></main><div class="nv-side"></div></div>`;
@@ -7738,6 +7789,10 @@ window.CDNueva={render,
   go(v){NV.view=v;NV.lid=null;render();$('nv')?.querySelector('.nv-main')?.scrollTo(0,0);},
   grade(id){NV.gid=id;NV.lid=null;render();},
   per(k,v){NV.exp[k]=!!v;render();},
+  skip(id,v){const y=state.year||'';if(!state.s2||state.s2.year!==y)state.s2={year:y,skip:{}};if(v)state.s2.skip[id]=1;else delete state.s2.skip[id];saveState();render();},
+  toggleIt(gid,ids,xid){const g=state.grades[gid];if(!g)return;const ls=ids.split(',').map(i=>g.lessons[i]).filter(Boolean),on=!ls.every(l=>l.done?.[xid]);
+    const prev=state.currentGrade;state.currentGrade=gid;ls.forEach(l=>{if(!!l.done?.[xid]!==on)setDone(l.id,xid,on);});
+    if(prev&&prev!==gid&&!gradeViewOn()&&!grpViewOn())state.currentGrade=prev;render();},
   open(gid,lid){NV.gid=gid;NV.lid=lid;render();},
   close(){NV.lid=null;render();},
   toggle(gid,lid,xid){const g=state.grades[gid],l=g?.lessons?.[lid];if(!l)return;const prev=state.currentGrade;state.currentGrade=gid;
@@ -7745,7 +7800,7 @@ window.CDNueva={render,
   teach(gid,lid){state.currentGrade=gid;if(typeof openProjectLesson==='function')openProjectLesson(lid);},
   edit(gid,lid){this.classic(true);openGradePlan(gid);setTimeout(()=>openLesson(lid),60);},
   classic(keep){if(!keep)localStorage.setItem('cd-vista','clasica');document.body.classList.remove('nv-on');$('nv')?.remove();if(/^\/nueva/.test(location.pathname))history.replaceState(null,'','/');},
-  open2(){localStorage.setItem('cd-vista','nueva');history.replaceState(null,'','/nueva');this.start();}};
+  open2(v,gid){localStorage.setItem('cd-vista','nueva');history.replaceState(null,'','/nueva');if(v)NV.view=v;if(gid)NV.gid=gid;NV.lid=null;this.start();}};
 /* arranque: después de cargar los datos */
 const _boot=bootApp;
 bootApp=function(){const r=_boot.apply(this,arguments);
@@ -7758,7 +7813,8 @@ const _ss=saveState;saveState=function(){const r=_ss.apply(this,arguments);if(do
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('nv-on')&&NV.lid&&!document.querySelector('#overlay.show,#clase.show')){NV.lid=null;render();}});
 /* acceso desde la vista clásica */
 document.addEventListener('DOMContentLoaded',()=>{const tb=document.getElementById('timer-top');
-  if(tb&&!document.getElementById('nv-open')){const b=document.createElement('button');b.id='nv-open';b.className=tb.className;b.title='Vista nueva';b.textContent='Vista nueva';b.style.width='auto';b.style.padding='0 10px';b.onclick=()=>CDNueva.open2();tb.parentNode.insertBefore(b,tb);}});
+  if(tb&&!document.getElementById('nv-open')){const b=document.createElement('button');b.id='nv-open';b.className=tb.className;b.title='Vista nueva';b.textContent='Vista nueva';b.style.width='auto';b.style.padding='0 10px';b.onclick=()=>CDNueva.open2();tb.parentNode.insertBefore(b,tb);
+    const b2=document.createElement('button');b2.id='nv-s2';b2.className=tb.className;b2.title='Lo que falta del año, ya ordenado';b2.textContent='Segundo semestre';b2.style.width='auto';b2.style.padding='0 10px';b2.onclick=()=>CDNueva.open2('s2');tb.parentNode.insertBefore(b2,b);}});
 })();
 </script>
 </body>
