@@ -307,7 +307,8 @@
     let el = document.getElementById('pg-rep');
     if (!el) {
       el = document.createElement('div'); el.id = 'pg-rep'; el.tabIndex = -1; el.setAttribute('data-no-i18n', ''); el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); document.body.appendChild(el);
-      el.addEventListener('click', (e) => { const b = e.target.closest('[data-r]'); if (b) REP[b.dataset.r](); });
+      el.addEventListener('click', (e) => { const f = e.target.closest('[data-flt]'); if (f) return filt(f); const b = e.target.closest('[data-r]'); if (b) REP[b.dataset.r](); });
+      el.addEventListener('keyup', (e) => { const f = e.target.closest('[data-flt]'); if (f && (e.key === 'Enter' || e.key === ' ')) filt(f); });
       el.addEventListener('change', (e) => {
         const c = e.target.dataset.c; if (c === 'k') R.k = e.target.value; else if (c === 's') R.s = e.target.value; else if (c === 'rper') V.per = e.target.value; else if (c === 'notes') R.notes = e.target.checked; else return;
         renderReport();
@@ -336,6 +337,15 @@
       save('\ufeff' + rows.map((r) => r.map(C.csvCell).join(en() ? ',' : ';')).join('\r\n'), fileName('.csv'), 'text/csv;charset=utf-8');
     }
   };
+  /* Clic en un nivel (p. ej. Insuficiente): deja en «Clase por clase» solo las clases con ese nivel; otro clic las muestra todas. */
+  function filt(f) {
+    const pg = f.closest('.pg-page'); if (!pg) return; const v = pg.dataset.f === f.dataset.flt ? '' : f.dataset.flt; pg.dataset.f = v;
+    pg.querySelectorAll('[data-flt]').forEach((b) => { const on = b.dataset.flt === v; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    pg.querySelectorAll('.pg-rt tbody tr').forEach((tr) => tr.classList.toggle('pg-off', !!v && tr.dataset.l !== v));
+    const lb = pg.querySelector('.pg-fltl'), n = v ? (LV.find((x) => String(x.l) === v) || {}) : null;
+    if (lb) lb.innerHTML = v ? ` · ${T('solo', 'only')} ${H(n.n())} <button type="button" class="pg-fltx" data-flt="${H(v)}">${T('Ver todas', 'Show all')}</button>` : '';
+    if (v) { const tb = pg.querySelector('.pg-rt'); if (tb) tb.previousElementSibling.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  }
   function step(n) { const st = C.students(V.cur.d), i = st.findIndex((s) => s.id === R.s); R.s = st[(i + n + st.length) % st.length].id; renderReport(); }
   function renderReport() {
     const el = document.getElementById('pg-rep'), d = live(), st = C.students(d), opt = (v, n, c) => `<option value="${H(v)}"${c ? ' selected' : ''}>${H(n)}</option>`;
@@ -370,9 +380,9 @@
     const li = (a) => a.slice(-4).reverse().map((l) => `<li>${H(l.crit || l.title)}</li>`).join('');
     return `<section class="pg-page">${head(H(s.name), T('Reporte individual de Tecnología', 'Individual Technology report') + ' · ' + H(V.cur.name) + ' · ' + H(perTxt()))}
       <p class="pg-sum">${H(txt)}</p>
-      ${x.seen ? `<div class="pg-kp">${LV.map((l) => `<div class="sc-${l.k}"><b>${x.c[l.l]}</b>${l.s} ${l.n()}</div>`).join('')}<div><b class="pg-tr">${TREND[x.trend]()}</b>${T('Últimos 3 registros frente a los anteriores', 'Last 3 records compared with earlier ones')}</div></div>
+      ${x.seen ? `<div class="pg-kp">${LV.map((l) => x.c[l.l] ? `<div class="sc-${l.k} pg-flt" data-flt="${l.l}" role="button" tabindex="0" aria-pressed="false" title="${T('Ver las clases en ', 'Show the classes in ')}${H(l.n())}"><b>${x.c[l.l]}</b>${l.s} ${l.n()}</div>` : `<div class="sc-${l.k}"><b>0</b>${l.s} ${l.n()}</div>`).join('')}<div><b class="pg-tr">${TREND[x.trend]()}</b>${T('Últimos 3 registros frente a los anteriores', 'Last 3 records compared with earlier ones')}</div></div>
       <div class="pg-cols"><div><h2>${T('Lo que ya logra', 'What they can do')}</h2><ul>${li(x.strong) || `<li>${T('En construcción', 'In progress')}</li>`}</ul></div><div><h2>${T('Para seguir practicando', 'To keep practising')}</h2><ul>${li(x.work) || `<li>${T('Sin pendientes en este lapso', 'Nothing pending in this period')}</li>`}</ul></div></div>
-      <h2>${T('Clase por clase', 'Class by class')}</h2><table class="pg-rt"><thead><tr><th>${T('Fecha', 'Date')}</th><th>${T('Clase y lo que se observó', 'Class and what was observed')}</th><th>${T('Unidad', 'Unit')}</th><th>${T('Nivel', 'Level')}</th></tr></thead><tbody>${x.rows.map((r) => `<tr><td>${fdate(r.lesson.date)}</td><td><b>${r.lesson.n}. ${H(r.lesson.title)}</b>${r.lesson.crit ? `<br>${H(r.lesson.crit)}` : ''}${R.notes && r.note ? `<br><i>${T('Nota', 'Note')}: ${H(r.note)}</i>` : ''}</td><td>${H(window.I18N ? I18N.translate(r.lesson.theme || '') : r.lesson.theme)}</td><td class="pg-nw">${r.l == null ? T('Sin registro', 'No record') : `<span class="lv-${lv(r.l).k}">${lv(r.l).s}</span> ${lv(r.l).n()}${lv(r.l).r ? ` (${lv(r.l).r})` : ''}`}</td></tr>`).join('')}</tbody></table>` : ''}
+      <h2>${T('Clase por clase', 'Class by class')}<span class="pg-fltl pg-noprint"></span></h2><table class="pg-rt"><thead><tr><th>${T('Fecha', 'Date')}</th><th>${T('Clase y lo que se observó', 'Class and what was observed')}</th><th>${T('Unidad', 'Unit')}</th><th>${T('Nivel', 'Level')}</th></tr></thead><tbody>${x.rows.map((r) => `<tr data-l="${r.l == null ? '' : r.l}"><td>${fdate(r.lesson.date)}</td><td><b>${r.lesson.n}. ${H(r.lesson.title)}</b>${r.lesson.crit ? `<br>${H(r.lesson.crit)}` : ''}${R.notes && r.note ? `<br><i>${T('Nota', 'Note')}: ${H(r.note)}</i>` : ''}</td><td>${H(window.I18N ? I18N.translate(r.lesson.theme || '') : r.lesson.theme)}</td><td class="pg-nw">${r.l == null ? T('Sin registro', 'No record') : `<span class="lv-${lv(r.l).k}">${lv(r.l).s}</span> ${lv(r.l).n()}${lv(r.l).r ? ` (${lv(r.l).r})` : ''}`}</td></tr>`).join('')}</tbody></table>` : ''}
       <h2 class="${cm ? '' : 'pg-noprint'}">${T('Comentario del docente', 'Teacher’s comment')}</h2><div class="pg-cm${cm ? '' : ' pg-noprint'}" contenteditable="true" role="textbox" aria-multiline="true" data-cm="${H(s.id)}" data-ph="${T('Escribe aquí un comentario para este reporte (se guarda solo)…', 'Write a comment for this report (saved automatically)…')}">${H(cm)}</div>${x.seen ? legend() : ''}</section>`;
   }
   function groupPage(d) {
