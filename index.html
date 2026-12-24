@@ -7521,9 +7521,7 @@ window.planAjustadoBloque=function(){
   b.insertBefore(q,b.firstChild);}
  if(state.planAjustadoAt){const n=document.createElement('div');n.className='cx-muted';n.style.marginBottom='12px';
   n.textContent='El plan ajustado del segundo semestre ya se aplicó el '+new Date(state.planAjustadoAt).toLocaleDateString(I18N.locale(),{day:'numeric',month:'long'})+'.';b.insertBefore(n,b.firstChild);return;}
- const d=document.createElement('div');d.className='im-opt';
- d.innerHTML='<div class="im-t"><i class="i ic-redo"></i> Segundo semestre (todos los grados)</div><div class="cx-muted">Lo que falta del año, ya ordenado y con las clases afines juntas. Es una vista aparte: tu planeación original no cambia.</div><button class="cx-btn primary" style="margin-top:10px" onclick="closeModal();CDNueva.open2(\'s2\')">Abrir Segundo semestre</button>';
- b.insertBefore(d,b.firstChild);};
+};
 
 })();
 </script>
@@ -7669,7 +7667,7 @@ window.openRuta=function(gid){const g=gid?state.grades[gid]:curGrade();if(!g)ret
       <button class="cx-mini" onclick="window._rtSave('${escA(g.id)}')">Recalcular</button></div>
     <div class="rt-cards">${ds.map(card).join('')}</div>
     <div class="rt-verdict ${v.c}">${v.t}${d.extra?' Además hay '+plural(d.extra,'clase','clases')+' «Si hay tiempo» al final.':''}</div>
-    ${window.CDNueva?`<div class="rt-help"><b>Segundo semestre:</b> lo que falta, ya ordenado y juntando clases afines, sin cambiar tu planeación original. <button class="cx-mini" onclick="closeModal();CDNueva.open2('s2','${escA(g.id)}')">Abrir Segundo semestre</button></div>`:''}${false?`<div class="rt-help"><b>Ajuste sugerido del segundo semestre:</b> junta clases afines y corrige el orden para que quepa, sin saltarte temas. <button class="cx-mini" onclick="openPuestaAlDia()">Ver el ajuste</button></div>`:''}
+    <div class="rt-help"><b>Solo lo que falta:</b> en la planeación del grado, el filtro «Solo lo que falta por dar» oculta lo ya dado y marca hasta dónde alcanza el año. <button class="cx-mini" onclick="closeModal();plFaltaOpen('${escA(g.id)}')">Ver lo que falta</button></div>${false?`<div class="rt-help"><b>Ajuste sugerido del segundo semestre:</b> junta clases afines y corrige el orden para que quepa, sin saltarte temas. <button class="cx-mini" onclick="openPuestaAlDia()">Ver el ajuste</button></div>`:''}
     ${late.length?`<div class="rt-help"><b>${plural(late.length,'clase atrasada','clases atrasadas')} de periodos que ya pasaron.</b> No se pierden: la app las propone primero como «Siguiente» (en Inicio salen como «Atrasada»), y al marcarlas sigue sola con el orden propuesto. Para recuperar el ritmo sin saltarte el tema, junta dos clases cortas en una sesión o pasa a la Papelera las que no alcanzan (se pueden restaurar en su mismo número).</div>`:''}
     <div class="rt-wrap"><table class="rt-t"><thead><tr><th>#</th><th>Clase pendiente</th><th>Periodo</th><th>Fecha (horario completo)</th><th>Estado</th></tr></thead>
     <tbody>${d.pend.map(row).join('')||'<tr><td colspan="5" class="cx-muted">Este salón no tiene clases pendientes.</td></tr>'}</tbody></table></div>
@@ -7928,13 +7926,13 @@ function vRes(){const gs=sortedGrades();let T=0,N=0;
     <div class="nv-muted nv-legend">«Al día»: lo pendiente cabe en las sesiones que quedan al ritmo actual · «Justo»: cabe solo si no se pierden clases · «No alcanza»: hay que ajustar.</div>
     <div class="nv-rgrid">${cards}</div></section>`;}
 function render(){const root=$('nv');if(!root)return;
-  const v=NV.view,body=v==='plan'?vPlan():v==='s2'?vS2():v==='res'?vRes():vHoy();
+  if(NV.view==='s2')NV.view='plan';const v=NV.view,body=v==='plan'?vPlan():v==='s2'?vS2():v==='res'?vRes():vHoy();
   root.querySelector('.nv-main').innerHTML=body;root.querySelector('.nv-side').innerHTML=NV.lid?vDetail():'';
   root.classList.toggle('has-det',!!NV.lid);
   root.querySelectorAll('.nv-nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));}
 function build(){if($('nv'))return;const d=document.createElement('div');d.id='nv';
   d.innerHTML=`<header class="nv-top"><div class="nv-brand"><img src="logo.png" alt="" onerror="this.remove()"><span>Class Drive</span></div>
-    <nav class="nv-nav"><button data-v="hoy" onclick="CDNueva.go('hoy')">Hoy</button><button data-v="plan" onclick="CDNueva.go('plan')">Planeación</button><button data-v="s2" onclick="CDNueva.go('s2')">Segundo semestre</button><button data-v="res" onclick="CDNueva.go('res')">Resumen</button></nav>
+    <nav class="nv-nav"><button data-v="hoy" onclick="CDNueva.go('hoy')">Hoy</button><button data-v="plan" onclick="CDNueva.go('plan')">Planeación</button><button data-v="res" onclick="CDNueva.go('res')">Resumen</button></nav>
     <div class="nv-tools"><button class="nv-icon" title="Tema claro u oscuro" onclick="toggleTheme();setTimeout(()=>CDNueva.render(),50)">${CDI('sun')}</button>
       <button class="nv-ghost" onclick="CDNueva.classic()">Vista clásica</button><button class="nv-ghost" onclick="document.getElementById('logout-btn')?.click()">Salir</button></div></header>
     <div class="nv-body"><main class="nv-main"></main><div class="nv-side"></div></div>`;
@@ -7970,7 +7968,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.class
 document.addEventListener('DOMContentLoaded',()=>{const tb=document.getElementById('timer-top');
   const wb=document.getElementById('wb-nav');
   if(wb&&!document.getElementById('nv-open')){const mk=(id,ic,txt,fn)=>{const d=document.createElement('div');d.className='sb-item';d.id=id;d.innerHTML='<span class="sb-item-icon">'+CDI(ic)+'</span>'+txt;d.onclick=fn;return d;};
-    const a=mk('nv-s2','redo','Segundo semestre',()=>CDNueva.open2('s2')),b=mk('nv-open','spark','Vista nueva',()=>CDNueva.open2());wb.after(a);a.after(b);}});
+    const b=mk('nv-open','spark','Vista nueva',()=>CDNueva.open2());wb.after(b);}});
 })();
 </script>
 <script>
@@ -8065,6 +8063,70 @@ function vac(){const p=$('cg-panel');if(!p||typeof cgMode==='undefined'||cgMode!
   b.innerHTML=`<div class="cg-vac-i">${CDI('calendar')}</div><div><div class="cg-vac-t">Semana sin clases</div><div class="cg-vac-s">Vacaciones o festivos.${nx?` Las clases vuelven el <b>${escH(dayLbl(nx))}</b> · Día ${cycleDay(nx)}.`:''}</div></div>${nx?`<button class="cx-btn primary" onclick="cgOff=${wk};renderCalendarGeneral()">Ir a esa semana</button>`:''}`;
   sc.replaceWith(b);}
 })();
+</script>
+<style id="cd-falta-css">
+#pl-falta-btn.on{background:var(--ac);border-color:var(--ac);color:#fff!important}
+.pl-falta-sum{font:600 12.5px var(--font-b),system-ui,sans-serif;color:var(--ts)}
+tr.pl-cut td{padding:9px 14px!important;font:700 13px var(--font-b),system-ui,sans-serif;color:#c2410c;background:rgba(194,65,12,.07);border-top:2px dashed rgba(194,65,12,.5)!important}
+body:not(.light) tr.pl-cut td{color:#ff9a6b}
+tr.pl-later-h td{padding:16px 14px 8px!important;font:700 13.5px var(--font-b),system-ui,sans-serif;color:var(--tp);background:var(--s2)}
+tr.pl-later-h small{font-weight:500;color:var(--ts);margin-left:8px}
+tr.pl-row.pl-later td{opacity:.75}
+.pl-2en1{display:inline-block;margin:4px 0 0;font:700 11px var(--font-b),system-ui,sans-serif;padding:2px 8px;border-radius:99px;background:rgba(197,138,26,.16);color:#7a5208;cursor:help}
+body:not(.light) .pl-2en1{color:#f0c060}
+.pl-skip{display:inline-flex;align-items:center;gap:4px;margin:4px 6px 0 0;padding:2px 8px;border:1px solid var(--br);border-radius:99px;background:var(--s2);color:var(--ts);font:600 11px var(--font-b),system-ui,sans-serif;cursor:pointer;white-space:nowrap;vertical-align:top}
+.pl-skip:hover{color:var(--tp);border-color:var(--brh)}.pl-skip .i{width:12px;height:12px}
+.pl-2en1{margin-right:6px}
+.pl-falta-empty{padding:28px;text-align:center;color:var(--ts)}
+</style>
+<script>
+/* Filtro «Solo lo que falta por dar» en la planeación de cada grado (reemplaza la vista Segundo semestre).
+   Oculta lo ya dado en todos los salones, marca hasta dónde alcanza el año, señala las clases que se pueden
+   dar juntas (2 en 1) y permite dejar clases para el próximo año. No cambia la planeación. */
+function plFaltaOn(){try{return localStorage.getItem('cd-pl-falta')==='1';}catch(e){return false;}}
+function plToggleFalta(){try{localStorage.setItem('cd-pl-falta',plFaltaOn()?'0':'1');}catch(e){}renderGradePlan();}
+function plFaltaOpen(gid){try{localStorage.setItem('cd-pl-falta','1');}catch(e){}openGradePlan(gid);}
+function plSkipMap(){const s=state.s2;return s&&s.year===(state.year||'')?(s.skip||{}):{};}
+function plSkip(id,v){const y=state.year||'';if(!state.s2||state.s2.year!==y)state.s2={year:y,skip:{}};if(v)state.s2.skip[id]=1;else delete state.s2.skip[id];saveState();renderGradePlan();
+  showToast(v?'Queda para el próximo año: sigue en tu planeación.':'Vuelve a la lista de este año.');}
+(function(){const _r=renderGradePlan;
+renderGradePlan=function(){_r.apply(this,arguments);
+  const v=document.getElementById('grade-view'),g=curGrade();if(!v||!g)return;
+  const tools=v.querySelector('.pl-tools');
+  if(tools&&!document.getElementById('pl-falta-btn'))tools.insertAdjacentHTML('beforeend','<button type="button" id="pl-falta-btn" class="cx-mini" onclick="plToggleFalta()"></button><span class="pl-falta-sum" id="pl-falta-sum"></span>');
+  const b=document.getElementById('pl-falta-btn'),on=plFaltaOn(),sum=document.getElementById('pl-falta-sum');
+  if(b){b.innerHTML=CDI('check')+' Solo lo que falta por dar';b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');
+    b.title=on?'Mostrar toda la planeación':'Ocultar lo que ya diste en todos los salones';}
+  if(sum)sum.textContent='';
+  const tb=v.querySelector('table.pl tbody');if(!on||!tb)return;
+  const grps=sortedGroups(g),sk=plSkipMap(),cols=(v.querySelector('table.pl thead tr')||{children:[]}).children.length||12;
+  const byId={};lessonsOf(g).forEach(l=>byId[l.id]=l);
+  const doneAll=l=>grps.length&&grps.every(x=>l.done?.[x.id]);
+  // 2 en 1, según la propuesta del segundo semestre
+  const pair={};if(window.cdS2)try{cdS2(g).forEach(it=>{if(it.merged&&it.ls.length>1){const[a,c]=it.ls;pair[a.id]=c;pair[c.id]=a;}});}catch(e){}
+  const rows=[...tb.querySelectorAll('tr.pl-row')],later=[];let main=0;
+  rows.forEach(tr=>{const l=byId[tr.dataset.id];if(!l)return;tr.hidden=false;
+    if(doneAll(l)){tr.style.display='none';return;}
+    const p=pair[l.id],t=tr.querySelector('td.pl-t');
+    if(p&&!doneAll(p)&&t&&!t.querySelector('.pl-2en1'))t.insertAdjacentHTML('beforeend',`<div class="pl-2en1" title="Son afines: si te falta tiempo, puedes darlas juntas en una sola sesión.">2 en 1 con la #${escH(String(p.n))}</div>`);
+    const a=t;
+    if(sk[l.id]){later.push(tr);if(a)a.insertAdjacentHTML('beforeend',`<button class="pl-skip" title="Volver a la lista de este año" onclick="plSkip('${l.id}',0)">${CDI('undo')}Volver</button>`);}
+    else{main++;if(a)a.insertAdjacentHTML('beforeend',`<button class="pl-skip" title="Dejar para el próximo año (sigue en tu planeación)" onclick="plSkip('${l.id}',1)">${CDI('redo')}Próximo año</button>`);}});
+  // períodos: abiertos, y ocultos si ya no les queda nada
+  tb.querySelectorAll('tr.pl-per').forEach(h=>{h.classList.remove('folded');const ar=h.querySelector('.pl-per-ar');if(ar)ar.textContent='▾';
+    let n=h.nextElementSibling,vis=false;while(n&&!n.classList.contains('pl-per')){if(n.classList.contains('pl-row')&&n.style.display!=='none'&&!sk[n.dataset.id])vis=true;n=n.nextElementSibling;}
+    h.style.display=vis?'':'none';});
+  // hasta dónde alcanza el año
+  const ru=window.cdRuta?cdRuta(g):[],fut={};grps.forEach(x=>{fut[x.id]=(ru.find(z=>z.x.id===x.id)||{}).fut;});
+  const rank={};grps.forEach(x=>rank[x.id]=0);let cutAt=null;
+  rows.forEach(tr=>{const l=byId[tr.dataset.id];if(!l||tr.style.display==='none'||sk[l.id]||cutAt)return;let fits=false,pend=false;
+    grps.forEach(x=>{if(l.done?.[x.id])return;pend=true;if(fut[x.id]==null||rank[x.id]<fut[x.id])fits=true;rank[x.id]++;});if(pend&&!fits)cutAt=tr;});
+  if(cutAt)cutAt.insertAdjacentHTML('beforebegin',`<tr class="pl-cut"><td colspan="${cols}">Hasta aquí alcanza el año. Lo de abajo: si sobra tiempo, o déjalo para el próximo año.</td></tr>`);
+  if(later.length){tb.insertAdjacentHTML('beforeend',`<tr class="pl-later-h"><td colspan="${cols}">Para el próximo año<small>no se dan este año; siguen en tu planeación</small></td></tr>`);later.forEach(tr=>{tr.classList.add('pl-later');tb.appendChild(tr);});}
+  if(!main&&!later.length)tb.insertAdjacentHTML('beforeend',`<tr><td colspan="${cols}" class="pl-falta-empty">No queda nada por dar en este grado.</td></tr>`);
+  const ses=grps.map(x=>fut[x.id]).filter(x=>x!=null),st=ses.length?(Math.min(...ses)===Math.max(...ses)?Math.min(...ses):Math.min(...ses)+'–'+Math.max(...ses)):'';
+  if(sum)sum.textContent=plural(main,'clase')+' por dar'+(st!==''?' · quedan '+st+' sesiones':'');
+};})();
 </script>
 <style id="cd-contraste">
 /* ═══ Contraste (auditoría WCAG AA, claro y oscuro) ═══ */
