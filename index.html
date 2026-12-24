@@ -1318,6 +1318,12 @@ body:not(.light) .rt-verdict.ok{color:#5fd3a0}body:not(.light) .rt-verdict.warn{
 body:not(.light) .rt-pill.late,body:not(.light) .rt-pill.bad{color:#ff9a6b}body:not(.light) .rt-pill.warn{color:#f0c060}
 td.pl-p .rt-pill{display:block;width:max-content}
 i.rt-lbl{color:#c2410c;font-weight:700}body:not(.light) i.rt-lbl{color:#ff9a6b}
+
+.pad-g{padding:10px 12px;border:1px solid var(--br);border-radius:8px;margin-bottom:8px}
+.pad-h{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font:600 13px var(--font-b);color:var(--t1)}
+.pad-h span{color:var(--t2);font-weight:600}
+.pad-l{margin:0;padding-left:18px;font:500 12.5px/1.55 var(--font-b);color:var(--t1)}
+.pad-l li.off{color:var(--t3)}.pad-l i{font-style:normal}
 </style>
 </head>
 <body>
@@ -7257,6 +7263,9 @@ window.applyPlanAjustado=function(){const go=()=>{const P=window.PLAN_AJUSTADO||
 window.planAjustadoBloque=function(){
  window._paPending=false;
  const b=document.getElementById('modal-body');if(!b)return;
+ if(window.openPuestaAlDia){const q=document.createElement('div');q.className='im-opt';
+  q.innerHTML='<div class="im-t"><i class="i ic-spark"></i> Ajuste del segundo semestre (todos los grados)</div><div class="cx-muted">'+(state.puestaAlDiaAt?'Ya aplicado. Puedes revisar si falta algo.':'Junta clases afines y corrige el orden para que la planeación quepa en lo que queda del año. Con vista previa y respaldo.')+'</div><button class="cx-btn" style="margin-top:8px" onclick="openPuestaAlDia()">Ver el ajuste</button>';
+  b.insertBefore(q,b.firstChild);}
  if(state.planAjustadoAt){const n=document.createElement('div');n.className='cx-muted';n.style.marginBottom='12px';
   n.textContent='El plan ajustado del segundo semestre ya se aplicó el '+new Date(state.planAjustadoAt).toLocaleDateString(I18N.locale(),{day:'numeric',month:'long'})+'.';b.insertBefore(n,b.firstChild);return;}
  const d=document.createElement('div');d.className='im-opt';
@@ -7364,19 +7373,21 @@ function sessDates(xid,from,to,cfg){const out=[];if(!from||!to||from>to)return o
     d=addDays(d,1);}
   return out;}
 function salonData(g,x,cfg,rc){
-  const ls=lessonsOf(g),pend=ls.filter(l=>!l.done?.[x.id]),today=todayIso();
+  const ls=lessonsOf(g),pend=ls.filter(l=>!l.done?.[x.id]&&l.period!=='Extra'),today=todayIso();
+  const extra=ls.filter(l=>!l.done?.[x.id]&&l.period==='Extra').length;
   const dones=ls.filter(l=>l.done?.[x.id]&&l.doneAt?.[x.id]).map(l=>isoDay(l.doneAt[x.id])).sort();
   const nDone=ls.filter(l=>l.done?.[x.id]).length;
   let pace=null,past=0;
   if(dones.length>=3){past=sessDates(x.id,dones[0],isoDay(addDays(new Date(today+'T12:00:00'),-1)),cfg).length;if(past)pace=Math.min(1,nDone/past);}
   const fut=sessDates(x.id,today,rc.end,cfg);
   const real=pace?Math.floor(fut.length*pace):fut.length;
-  return{x,pend,fut,pace,past,nDone,real};}
+  return{x,pend,fut,pace,past,nDone,real,extra};}
 function verdict(d){const n=d.pend.length;
   if(!d.fut.length)return{c:'bad',t:'No hay sesiones de este salón en el horario hasta el fin de clases. Revisa Ciclo y horario.'};
   if(n<=d.real)return{c:'ok',t:'Alcanza: '+plural(n,'clase pendiente','clases pendientes')+' para unas '+d.real+' sesiones reales.'};
-  if(n<=d.fut.length)return{c:'warn',t:'Justo: solo alcanza si no se pierde ninguna sesión. Al ritmo del primer semestre sobran '+plural(n-d.real,'clase')+'.'};
-  return{c:'bad',t:'No alcanza: '+plural(n,'clase pendiente','clases pendientes')+' y quedan '+plural(d.fut.length,'sesión','sesiones')+' en el horario'+(d.pace?' (unas '+d.real+' al ritmo real)':'')+'. Sobran '+plural(n-(d.pace?d.real:d.fut.length),'clase')+'.'};}
+  const sob=k=>(k===1?'sobra ':'sobran ')+plural(k,'clase');
+  if(n<=d.fut.length)return{c:'warn',t:'Justo: solo alcanza si no se pierde ninguna sesión. Al ritmo del primer semestre '+sob(n-d.real)+'.'};
+  return{c:'bad',t:'No alcanza: '+plural(n,'clase pendiente','clases pendientes')+' y quedan '+plural(d.fut.length,'sesión','sesiones')+' en el horario'+(d.pace?' (unas '+d.real+' al ritmo real)':'')+'. '+sob(n-(d.pace?d.real:d.fut.length)).replace(/^s/,'S')+'.'};}
 let SEL=null;
 window.openRuta=function(gid){const g=gid?state.grades[gid]:curGrade();if(!g)return;for(const k in _pd)delete _pd[k];
   const cfg=schedCfg(),rc=rcfg(),grps=sortedGroups(g);
@@ -7403,7 +7414,8 @@ window.openRuta=function(gid){const g=gid?state.grades[gid]:curGrade();if(!g)ret
       <label>Empieza P4 <input type="date" id="rt-p4" value="${rc.ps.P4}"></label>
       <button class="cx-mini" onclick="window._rtSave('${escA(g.id)}')">Recalcular</button></div>
     <div class="rt-cards">${ds.map(card).join('')}</div>
-    <div class="rt-verdict ${v.c}">${v.t}</div>
+    <div class="rt-verdict ${v.c}">${v.t}${d.extra?' Además hay '+plural(d.extra,'clase','clases')+' «Si hay tiempo» al final.':''}</div>
+    ${!state.puestaAlDiaAt&&window.openPuestaAlDia?`<div class="rt-help"><b>Ajuste sugerido del segundo semestre:</b> junta clases afines y corrige el orden para que quepa, sin saltarte temas. <button class="cx-mini" onclick="openPuestaAlDia()">Ver el ajuste</button></div>`:''}
     ${late.length?`<div class="rt-help"><b>${plural(late.length,'clase atrasada','clases atrasadas')} de periodos que ya pasaron.</b> No se pierden: la app las propone primero como «Siguiente» (en Inicio salen como «Atrasada»), y al marcarlas sigue sola con el orden propuesto. Para recuperar el ritmo sin saltarte el tema, junta dos clases cortas en una sesión o pasa a la Papelera las que no alcanzan (se pueden restaurar en su mismo número).</div>`:''}
     <div class="rt-wrap"><table class="rt-t"><thead><tr><th>#</th><th>Clase pendiente</th><th>Periodo</th><th>Fecha (horario completo)</th><th>Estado</th></tr></thead>
     <tbody>${d.pend.map(row).join('')||'<tr><td colspan="5" class="cx-muted">Este salón no tiene clases pendientes.</td></tr>'}</tbody></table></div>
@@ -7425,6 +7437,112 @@ renderGradePlan=function(){_rgp.apply(this,arguments);
     if(!(p&&p<cp))return;const miss=grps.filter(x=>!l.done?.[x.id]);if(!miss.length)return;
     const s=document.createElement('div');s.className='rt-pill late';s.textContent='Atrasada'+(miss.length<grps.length?' · '+miss.map(x=>x.name).join(', '):'');
     s.title='Era de P'+p+' y aún no se da en '+miss.map(x=>x.name).join(', ');tr.querySelector('td.pl-p')?.appendChild(s);});};
+})();
+</script>
+<script>
+/* ═══ puesta-al-dia.js ═══ Ajuste del segundo semestre: junta clases afines, corrige el orden y deja
+   al final, como «Si hay tiempo», las de menor prioridad. Nada se borra: lo que se junta queda en la
+   Papelera (se restaura en su número). Nunca toca una clase que ya se dio en algún salón. */
+(function(){
+const M=(a,b,t)=>['merge',[a,b],t],X=t=>['extra',t],MV=(t,b)=>['move',t,b];
+const PAD={
+1:{why:'Cierra rápido la unidad atrasada de Secuencias y ordena la unidad de Internet.',ops:[
+ M('Algoritmos','Secuencias','Algoritmos y secuencias'),
+ M('Secuencias - Actividad 1','Secuencias - Actividad 2','Secuencias - Actividades 1 y 2'),
+ MV('El Internet','Pasaporte de seguridad en línea'),
+ M('Pasaporte de seguridad en línea','Ciberseguridad','Pasaporte de seguridad en línea y ciberseguridad'),
+ MV('Teclado - Oficios de la comunidad (1)','Scratch Jr - Explorando el entorno'),
+ MV('Teclado - Oficios de la comunidad (2)','Scratch Jr - Explorando el entorno'),
+ X('Kodable - Reto libre: funciones y booleanos')]},
+2:{why:'Comprime la unidad atrasada (Kodable y cuentas de Google) y junta teoría con práctica en Mecanografía.',ops:[
+ M('Kodable - Repaso Aquatopia','Kodable - Repaso Moongarden y Asteroid','Kodable - Repaso Aquatopia, Moongarden y Asteroid'),
+ M('Kodable - Beach CleanUp (reto avanzado)','Kodable - Beach CleanUp (reto avanzado II)','Kodable - Beach CleanUp (reto avanzado)'),
+ M('Google Account','Google Classroom','Google Account y Google Classroom'),
+ M('Mecanografía - Postura y fila inicio','Mecanografía - Postura y fila inicio (práctica)','Mecanografía - Postura y fila inicio (con práctica)'),
+ M('Mecanografía - Postura y fila superior','Mecanografía - Fila superior (práctica)','Mecanografía - Fila superior (con práctica)'),
+ M('Mecanografía - Postura y fila inferior','Mecanografía - Fila inferior (práctica)','Mecanografía - Fila inferior (con práctica)'),
+ M('Scratch Jr - Actividad final (parte 2)','Scratch Jr - Actividad final (parte 3, cierre)','Scratch Jr - Actividad final (parte 2 y cierre)'),
+ M('Google Classroom - Mi dibujo favorito','Google Classroom - Entregar tarea','Google Classroom - Mi dibujo favorito y entrega de la tarea'),
+ X('Kodable - San Valentín Kode'),X('Paint 2.0 - Proyecto integrador II: mi símbolo de celebración')]},
+3:{why:'Junta temas afines de Docs, ciudadanía digital, Chain Reactions y Scratch para que quepa en 17 sesiones.',ops:[
+ M('Google Docs - Interfaz y formato de texto','Google Docs - Insertar imagen y compartir mi documento','Google Docs - Formato, imagen y compartir mi documento'),
+ M('Huella digital - Qué es y por qué cuidarla','Privacidad - Qué no se comparte y cómo configuro mi cuenta','Huella digital y privacidad'),
+ M('Kodable Chain Reactions - Qué es una reacción en cadena e introducción','Kodable Chain Reactions - Dominoes: fuerzas y mejora','Kodable Chain Reactions - Reacción en cadena y dominós'),
+ M('Scratch - Interacción entre personajes y proyecto (parte 1)','Scratch - Proyecto: historia interactiva (terminar y presentar)','Scratch - Proyecto: historia interactiva con interacción (terminar y presentar)'),
+ X('Laberinto humano con cartas (parque)')]},
+4:{why:'Comprime Book Creator (atrasado), une Drive y Canva, y adelanta la tarjeta para que llegue antes del día de la madre.',ops:[
+ M('Book Creator - Historieta o cuento','Book Creator - Historieta o cuento (parte 2)','Book Creator - Historieta o cuento'),
+ M('Book Creator - Terminar y compartir','Book Creator - Elección del mejor libro','Book Creator - Terminar, compartir y elegir el mejor libro'),
+ M('Sistema de archivos - Google Drive','Google Drive - Exploradores','Google Drive - Sistema de archivos en la nube'),
+ M('Scratch - Condicionales','Scratch - Bucles','Scratch - Condicionales y bucles'),
+ MV('Tarjeta digital - Día de las madres','Scratch - Proyecto integrador'),
+ M('Hojas de cálculo - Mi primera tabla de datos','Hojas de cálculo - Gráfico de barras','Hojas de cálculo - Tabla de datos y gráfico de barras'),
+ M('Canva - Herramienta de diseño','Canva - Mi animal en peligro','Canva - Mi animal en peligro')]},
+5:{why:'Une las clases dobles (TinkerCAD, pensamiento computacional, variables, IA, Sites y hojas de cálculo).',ops:[
+ M('TinkerCAD - Diseño estructural','TinkerCAD - Diseño estructural II','TinkerCAD - Diseño estructural'),
+ M('Pensamiento Computacional - Fundamentos','Pensamiento Computacional - Resolución de problemas','Pensamiento computacional - Fundamentos y resolución de problemas'),
+ M('Scratch - Variables: el marcador del juego','Scratch - Operadores y decisiones con variables','Scratch - Variables y operadores'),
+ M('IA - ¿Cómo aprende una máquina?','IA - Entreno mi modelo y reviso sus errores','IA - Cómo aprende una máquina y entreno mi modelo'),
+ M('GIMUN - Google Sites (1)','GIMUN - Google Sites (2)','GIMUN - Google Sites (1 y 2)'),
+ M('Hojas de cálculo - Datos de un problema global','Hojas de cálculo - Fórmulas y gráficos para mi propuesta','Hojas de cálculo - Datos, fórmulas y gráficos para mi propuesta'),
+ M('GIMUN - Google Sites (8)','GIMUN - Google Sites (9, cierre)','GIMUN - Google Sites (exposición y cierre)')]},
+6:{why:'Comprime TinkerCAD (atrasado) y une pares en IA, programación, video y hojas de cálculo.',ops:[
+ X('Laboratorio'),
+ M('TinkerCAD - LED en serie: Semáforo','TinkerCAD - Evaluación','TinkerCAD - Semáforo y evaluación'),
+ M('IA - Verifico lo que dice la IA','IA - Autoría y uso honesto','IA - Verifico lo que dice y la uso con honestidad'),
+ M('Programación - Listas y datos en Scratch','Programación - Bloques propios (funciones)','Programación - Listas y bloques propios'),
+ M('Edición de video - Guion y storyboard','Edición de video - Material y derechos de autor','Edición de video - Guion, storyboard y material con permiso'),
+ M('Hojas de cálculo - Fórmulas y funciones','Hojas de cálculo - Gráficos y conclusiones','Hojas de cálculo - Fórmulas, gráficos y conclusiones')]}};
+window.CD_PAD=PAD;
+const nt=s=>normTxt(String(s||'').trim());
+function given(l){return Object.values(l.done||{}).some(Boolean);}
+function find(g,t){return lessonsOf(g).find(l=>nt(l.title)===nt(t));}
+/* simula o aplica; devuelve el detalle por grado */
+function run(apply){const out=[];
+  sortedGrades().forEach(g=>{const P=PAD[String(parseInt(g.number))];if(!P)return;const res=[];
+    const before=lessonsOf(g).filter(l=>l.period!=='Extra'&&!sortedGroups(g).every(x=>l.done?.[x.id])).length;let less=0,ex=0;
+    P.ops.forEach(op=>{const k=op[0];
+      if(k==='merge'){const a=find(g,op[1][0]),b=find(g,op[1][1]);
+        if(!a||!b){res.push({ok:false,t:'Juntar «'+op[1][0]+'» + «'+op[1][1]+'»',why:'no está en tu planeación (ya cambió)'});return;}
+        if(given(a)||given(b)){res.push({ok:false,t:'Juntar «'+a.title+'» + «'+b.title+'»',why:'ya se dio en algún salón'});return;}
+        res.push({ok:true,t:'Juntar '+a.n+' y '+b.n+' en «'+op[2]+'»'});less++;
+        if(apply){pushTrash('lessons',JSON.parse(JSON.stringify(b)),{gradeId:g.id});
+          a.desc=[a.desc,b.desc&&('— '+b.title+' —\n'+b.desc)].filter(Boolean).join('\n\n');
+          if(b.objective&&b.objective!==a.objective)a.objective=[a.objective,b.objective].filter(Boolean).join(' ');
+          const seen=new Set((a.links||[]).map(z=>z.url));a.links=(a.links||[]).concat((b.links||[]).filter(z=>z.url&&!seen.has(z.url)));
+          if(b.canvaUrl){if(!a.canvaUrl)a.canvaUrl=b.canvaUrl;else if(b.canvaUrl!==a.canvaUrl)a.links.push({label:'Canva · '+b.title,url:b.canvaUrl});}
+          a.title=op[2];delete g.lessons[b.id];renumber(g);}}
+      else if(k==='move'){const a=find(g,op[1]),b=find(g,op[2]);
+        if(!a||!b){res.push({ok:false,t:'Mover «'+op[1]+'»',why:'no está en tu planeación (ya cambió)'});return;}
+        if(given(a)){res.push({ok:false,t:'Mover «'+a.title+'»',why:'ya se dio en algún salón'});return;}
+        if(a.n<b.n){res.push({ok:false,done:true,t:'Mover «'+a.title+'»',why:'ya está en su lugar'});return;}
+        res.push({ok:true,t:'Pasar «'+a.title+'» antes de «'+b.title+'»'});
+        if(apply){const ls=lessonsOf(g).filter(l=>l.id!==a.id),i=ls.findIndex(l=>l.id===b.id);ls.splice(i,0,a);ls.forEach((l,j)=>l.n=j+1);}}
+      else if(k==='extra'){const a=find(g,op[1]);
+        if(!a){res.push({ok:false,t:'Dejar «'+op[1]+'» para el final',why:'no está en tu planeación (ya cambió)'});return;}
+        if(a.period==='Extra'){res.push({ok:false,done:true,t:'Dejar «'+a.title+'» para el final',why:'ya está al final'});return;}
+        if(given(a)){res.push({ok:false,t:'Dejar «'+a.title+'» para el final',why:'ya se dio en algún salón'});return;}
+        res.push({ok:true,t:'Dejar «'+a.title+'» al final, como «Si hay tiempo»'});less++;ex++;
+        if(apply){a.period='Extra';const ls=lessonsOf(g).filter(l=>l.id!==a.id);ls.push(a);ls.forEach((l,j)=>l.n=j+1);}}});
+    out.push({g,why:P.why,res,before,after:before-less,ex});});
+  return out;}
+window.openPuestaAlDia=function(){const sim=run(false),ap=!!state.puestaAlDiaAt,any=sim.some(s=>s.res.some(r=>r.ok));
+  if(ap)sim.forEach(s=>s.res=s.res.filter(r=>r.ok));
+  const html=(ap&&!any)?'':sim.filter(s=>s.res.length).map(s=>`<div class="pad-g"><div class="pad-h"><b>${escH(gTheme(s.g).n)}</b><span>${s.before} → ${s.after} clases por dar${s.ex?' · '+plural(s.ex,'extra')+' «Si hay tiempo»':''}</span></div>
+    <div class="cx-muted" style="margin:2px 0 6px">${escH(s.why)}</div>
+    <ul class="pad-l">${s.res.map(r=>`<li class="${r.ok?'':'off'}">${escH(r.t)}${r.ok?'':' <i>(se omite: '+escH(r.why)+')</i>'}</li>`).join('')}</ul></div>`).join('');
+  openModal('Ajuste del segundo semestre',`
+    <div class="cx-muted" style="margin-bottom:12px">Para que la planeación quepa en lo que queda del año sin saltarte temas: junta clases afines en una sola sesión, corrige el orden y deja al final, como «Si hay tiempo», lo de menor prioridad. Lo que ya marcaste no se toca. Antes de aplicarlo se guarda un respaldo, y las clases que se juntan quedan en la Papelera.</div>
+    ${state.puestaAlDiaAt?`<div class="rt-verdict ok">Ya lo aplicaste el ${new Date(state.puestaAlDiaAt).toLocaleDateString(I18N.locale(),{day:'numeric',month:'long'})}. ${any?' Abajo está lo que todavía se puede ajustar.':' No queda nada por ajustar.'}</div>`:''}
+    ${html}`,()=>{
+      if(!sim.some(s=>s.res.some(r=>r.ok))){showToast('No hay nada por ajustar');closeModal();return;}
+      try{localBackup('Antes del ajuste del segundo semestre');}catch(e){}
+      try{cloudBackup(true,'Antes del ajuste del segundo semestre');}catch(e){}
+      const done=run(true);state.puestaAlDiaAt=new Date().toISOString();saveState();closeModal();
+      if(gradeViewOn())renderGradePlan();renderSidebar();
+      showToast('Ajuste aplicado: '+done.reduce((n,s)=>n+s.res.filter(r=>r.ok).length,0)+' cambios. Hay respaldo en Ajustes → Respaldos.');});
+  setModalBtn('Aplicar ajuste');if(!any)document.getElementById('modal-save-btn').style.display='none';
+  document.querySelector('#overlay .modal')?.classList.add('rt-wide');};
 })();
 </script>
 </body>
