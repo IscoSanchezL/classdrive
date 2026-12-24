@@ -1419,6 +1419,68 @@ body:not(.light) .nv-cut{color:#ff9a6b}
  #nv.has-det .nv-side{position:fixed;inset:108px 0 0 0;width:auto;z-index:2}.nv-rgrid{grid-template-columns:1fr}.nv-tr{grid-template-columns:34px 1fr repeat(var(--ns,3),44px)}}
 @media print{body.nv-on>*:not(#nv){display:none!important}#nv{position:static;background:#fff;color:#111}.nv-top,.nv-side,.nv-ghead-a{display:none!important}.nv-main{overflow:visible}.nv-rcard{break-inside:avoid}}
 </style>
+<style id="cd-mejoras-css">
+/* ═══ mejoras ═══ */
+.ld-go{display:inline-flex!important;align-items:center;gap:7px}.ld-go .i{width:16px;height:16px}
+.ld-blk{border:1px solid var(--br);border-radius:12px;margin:0 0 12px;background:color-mix(in srgb,var(--s1) 40%,transparent)}
+.ld-blk>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:12px 14px;user-select:none}
+.ld-blk>summary::-webkit-details-marker{display:none}
+.ld-blk>summary::before{content:'';width:7px;height:7px;border-right:2px solid var(--ts);border-bottom:2px solid var(--ts);transform:rotate(-45deg);transition:transform .15s;flex:none}
+.ld-blk[open]>summary::before{transform:rotate(45deg)}
+.ld-blk-t{font-weight:800;font-size:13px;color:var(--tp)}
+.ld-blk-s{margin-left:auto;font-size:12px;color:var(--ts);text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:60%}
+.ld-blk[open] .ld-blk-s{opacity:.6}
+.ld-blk-b{padding:2px 14px 6px}
+/* Salón: próxima clase */
+.gl-next-a .bh-go{font-size:14px;padding:9px 18px}
+.gl-next-a .cx-btn .i{width:15px;height:15px}.gl-next-a .cx-btn{display:inline-flex;align-items:center;gap:6px}
+/* Calendario en vacaciones */
+.cg-vac{display:flex;align-items:center;gap:16px;padding:22px 24px;border:1px dashed var(--brh);border-radius:14px;background:var(--s2)}
+.cg-vac-i{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--acd);color:var(--ac);flex:none}.cg-vac-i .i{width:22px;height:22px}
+.cg-vac-t{font-weight:800;font-size:15px;color:var(--tp)}.cg-vac-s{color:var(--ts);font-size:13.5px;margin-top:2px}
+.cg-vac .cx-btn{margin-left:auto}
+/* Informe de avance */
+#cd-informe{position:fixed;inset:0;z-index:9700;background:#e9edf3;overflow:auto;display:none;color:#18202d;font-family:var(--font-b),system-ui,sans-serif}
+#cd-informe.show{display:block}
+.ri-bar{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:10px 20px;background:#18202d;color:#fff;font-weight:800;z-index:2}
+.ri-bar>div{display:flex;gap:8px}
+.ri-b{display:inline-flex;align-items:center;gap:7px;border:0;border-radius:9px;padding:8px 14px;background:#fff;color:#18202d;font:700 13px var(--font-b),system-ui,sans-serif;cursor:pointer}
+.ri-b.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.3)}.ri-b .i{width:15px;height:15px}
+.ri-page{max-width:980px;margin:24px auto 40px;background:#fff;border-radius:14px;box-shadow:0 10px 40px -20px rgba(0,0,0,.35);padding:40px 44px}
+.ri-head{display:flex;justify-content:space-between;align-items:center;gap:24px;padding-bottom:22px;border-bottom:2px solid #18202d}
+.ri-k{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#5b6678}
+.ri-head h1{font:800 30px var(--font-d),system-ui,sans-serif;letter-spacing:-.6px;margin:6px 0 4px;color:#18202d}
+.ri-m{color:#5b6678;font-size:13px}
+.ri-ring{--v:0;width:112px;height:112px;border-radius:50%;flex:none;display:grid;place-content:center;text-align:center;background:radial-gradient(closest-side,#fff 78%,transparent 79%),conic-gradient(#1f9d74 calc(var(--v)*1%),#e3e8ef 0)}
+.ri-ring b{font:800 26px var(--font-d),system-ui,sans-serif}.ri-ring small{font-size:10.5px;color:#5b6678}
+.ri-kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0}
+.ri-kpi>div{border:1px solid #e3e8ef;border-radius:12px;padding:14px 16px}.ri-kpi b{display:block;font:800 24px var(--font-d),system-ui,sans-serif}.ri-kpi span{color:#5b6678;font-size:12.5px}
+.ri-grid{display:grid;gap:16px}
+.ri-g{border:1px solid #e3e8ef;border-left:5px solid var(--gc);border-radius:12px;padding:16px 18px;break-inside:avoid}
+.ri-gh{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px}
+.ri-gn{font:800 17px var(--font-d),system-ui,sans-serif}.ri-gs{color:#5b6678;font-size:12.5px;margin-top:2px}.ri-gp{font:800 22px var(--font-d),system-ui,sans-serif}
+.ri-t{width:100%;border-collapse:collapse;font-size:12.5px}
+.ri-t th{text-align:left;color:#5b6678;font-weight:700;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;padding:6px 8px;border-bottom:1px solid #e3e8ef}
+.ri-t td{padding:8px;border-bottom:1px solid #f0f3f7;vertical-align:middle}
+.ri-t tr:last-child td{border-bottom:0}
+.ri-bar2{display:inline-block;width:90px;height:7px;border-radius:9px;background:#e3e8ef;overflow:hidden;vertical-align:middle;margin-right:6px}.ri-bar2 i{display:block;height:100%;background:var(--gc)}
+.ri-t small{color:#5b6678}
+.ri-ok,.ri-warn{display:inline-block;font-size:11px;font-weight:800;padding:2px 8px;border-radius:20px;background:#dcf5ea;color:#13734f}.ri-warn{background:#fdeccf;color:#8a5300}
+.ri-foot{margin-top:24px;padding-top:12px;border-top:1px solid #e3e8ef;color:#8892a2;font-size:11.5px;text-align:center}
+@media(max-width:700px){.ri-page{padding:22px 18px;margin:12px}.ri-head{flex-direction:column;align-items:flex-start}.ri-kpi{grid-template-columns:repeat(2,1fr)}.ri-t th:nth-child(5),.ri-t td:nth-child(5){display:none}}
+@media print{
+  @page{size:A4;margin:12mm}
+  body.ri-on>*:not(#cd-informe){display:none!important}
+  html,body.ri-on{height:auto!important;min-height:0!important;overflow:visible!important;background:#fff!important}
+  html:has(body.ri-on){background:#fff!important}
+  body.ri-on::before,body.ri-on::after{display:none!important;content:none!important}
+  #cd-informe{min-height:0!important;height:auto!important}
+  #cd-informe{position:static;background:#fff;overflow:visible}
+  .ri-bar{display:none!important}
+  .ri-page{box-shadow:none;margin:0;padding:0;max-width:none}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
 <style id="cd-pulido-css">
 /* ═══ pulido ═══ */
 #topbar .tb-right>.lang-slot{display:none}
@@ -4324,9 +4386,9 @@ function renderClasses2(){
         ${nx.objective?`<div class="gl-next-o">${escH(nx.objective)}</div>`:''}
         ${nx.desc?`<div class="gl-next-d">${escH(nx.desc)}</div>`:''}
         ${ti?`<div class="gl-next-u">${ti.e} ${escH(ti.k)}</div>`:''}
-        <div class="gl-next-a"><button class="cx-btn primary" onclick="openProjectLesson('${nx.id}')">▶ Proyectar</button>
-          <button class="cx-btn" onclick="setDone('${nx.id}','${grp.id}',true);showToast('Marcada como dada ✓')">✓ Ya la di</button>
-          <button class="cx-btn" onclick="openLesson('${nx.id}')">↗ Abrir</button>
+        <div class="gl-next-a"><button class="bh-go" onclick="openProjectLesson('${nx.id}','${grp.id}')">${CDI('play')}Dar la clase</button>
+          <button class="cx-btn" onclick="openLesson('${nx.id}')">Ver ficha</button>
+          <button class="cx-btn" onclick="setDone('${nx.id}','${grp.id}',true);showToast('Marcada como dada')">${CDI('check')}Marcar dada</button>
           ${nx.planUrl?`<a class="cx-btn" href="${escA(nx.planUrl)}" target="_blank" rel="noopener">Planeación</a>`:''}</div></div>
       ${emb?`<div class="gl-next-v cx-canva"><iframe src="${escA(emb)}" loading="lazy" allowfullscreen allow="fullscreen" title="Presentación"></iframe></div>`:''}
     </div>`;
@@ -6672,6 +6734,37 @@ function bentoPrev(today){
   window._bnPrevN=n;
   return html?`<div class="bn-prev" id="bn-prev"><div class="bn-h">Pendientes de marcar</div>${html}</div>`:'';
 }
+function bentoNextSession(){
+  const now=new Date(),nm=now.getHours()*60+now.getMinutes(),today=todayIso();
+  const pick=(iso,fromMin)=>{const c=cycleDay(iso);if(!c)return null;
+    for(const it of hzDayItems(c)){if(it.end<=fromMin)continue;const sec=hzSection(it.t);if(!sec)continue;
+      const l=schedLesson(sec.g,sec.x,iso)?.l||nextLesson(sec.g,sec.x.id);if(!l||l.done?.[sec.x.id])continue;
+      return{iso,it,g:sec.g,x:sec.x,l,now:iso===today&&it.start<=fromMin};}
+    return null;};
+  let r=pick(today,nm);let k=today;
+  for(let n=0;!r&&n<6;n++){k=bentoNextDay(k);if(!k)break;r=pick(k,-1);}
+  return r;
+}
+function bnTeach(gid,xid,lid){state.currentGrade=gid;state.currentGroup=xid;if(typeof openProjectLesson==='function')openProjectLesson(lid,xid);}
+function bnDone(gid,xid,lid,iso){state.currentGrade=gid;const l=state.grades[gid]?.lessons?.[lid];if(!l)return;
+  if(!l.done?.[xid]){l.doneAt=l.doneAt||{};l.doneAt[xid]=l.doneAt[xid]||new Date().toISOString();}
+  setDone(lid,xid,true);showWelcome();showToast&&showToast('Clase marcada como dada');}
+function bentoHero(today,c,sub,nm2){
+  const s=bentoNextSession();
+  const head=`<div class="bh-top"><span class="bn-pill">${escH(dayLbl(today))}${c?' · Día '+c:''}</span><div class="bh-links"><button class="bh-link" onclick="openHorario()">${CDI('timer')}Horario</button><button class="bh-link" onclick="openCalendarGeneral()">${CDI('calendar')}Calendario</button><button class="bh-link" onclick="openInforme()">${CDI('trophy')}Informe de avance</button>${hzDaySel(c)}</div></div>
+    <h1>${bentoGreeting()}${nm2?', '+escH(nm2):''}</h1><p class="bh-sub">${sub}</p>`;
+  if(!s)return`<div class="bn-card bn-hero bh">${head}</div>`;
+  const g=s.g,x=s.x,l=s.l,t=gTheme(g),when=s.now?'Ahora':s.iso===today?'Hoy':escH(dayLbl(s.iso));
+  return`<div class="bn-card bn-hero bh" style="--gc:${escA(t.c)}">${head}
+    <div class="bh-next">
+      <div class="bh-meta"><span class="bh-k">${s.now?'<i class="bh-live"></i>':''}Próxima clase</span><span class="bh-when">${when} · ${hzFmt(s.it.start)} – ${hzFmt(s.it.end)}</span><span class="bh-chip" style="background:${escA(s.it.c||t.c)}">${escH(x.name)}</span><span class="bh-n">Clase ${l.n||''}${l.period?' · '+escH(l.period):''}</span></div>
+      <div class="bh-title">${escH(l.title||'Sin tema')}</div>
+      ${l.objective?`<div class="bh-obj">${escH(l.objective)}</div>`:''}
+      <div class="bh-acts"><button class="bh-go" onclick="bnTeach('${escA(g.id)}','${escA(x.id)}','${escA(l.id)}')">${CDI('play')}Dar la clase</button>
+        <button class="cx-btn" onclick="cgOpenLesson('${escA(g.id)}','${escA(l.id)}')">Ver ficha</button>
+        <button class="cx-btn" onclick="bnDone('${escA(g.id)}','${escA(x.id)}','${escA(l.id)}','${escA(s.iso)}')">${CDI('check')}Marcar dada</button></div>
+    </div></div>`;
+}
 function bentoHome(){
   const today=todayIso(),c=cycleDay(today),pr=bentoProgress(),gr=sortedGrades();
   const todayItems=c?hzDayItems(c):[],hasToday=todayItems.length>0;
@@ -6691,15 +6784,14 @@ function bentoHome(){
       <div class="bn-gname">${escH(t.n)}</div><div class="bn-mut">${plural(ls.length,'clase','clases')}</div><div class="bn-bar"><i style="width:${p}%"></i></div>
       <div class="bn-gs">${sortedGroups(g).map(x=>{const d=ls.filter(l=>l.done?.[x.id]).length;return`<button onclick="selectGroup('${escA(g.id)}','${escA(x.id)}')" title="${d} de ${ls.length} dadas">${escH(x.name)} <small>${d}/${ls.length}</small></button>`;}).join('')}</div></div>`;}).join('');
   return`<div class="bn">
-    <div class="bn-card bn-hero"><div><span class="bn-pill">${escH(dayLbl(today))}${c?' · Día '+c:''}</span><h1>${bentoGreeting()}${nm2?', '+escH(nm2):''}</h1><p>${sub}</p></div>
-      <div class="bn-acts"><button class="cx-btn primary" onclick="openHorario()">Ver el horario</button><button class="cx-btn" onclick="openCalendarGeneral()">Abrir calendario</button>${hzDaySel(c)}</div></div>
+    ${bentoHero(today,c,sub,nm2)}
     <div class="bn-card bn-ring"><div class="bn-h">Avance total</div><div class="bn-r" style="--v:${pr.pct}"><span>${pr.pct}%</span></div><div class="bn-mut">${pr.done} de ${pr.total} clases dadas por salón</div></div>
     <div class="bn-card bn-day"><div class="bn-h">${hasToday?'Hoy · Día '+c:tlIso?escH(dayLbl(tlIso))+' · Día '+tlC:'Actividades del día'}</div>${tl?`<div class="bn-tl">${tl}</div>`:`<div class="bn-empty">${c?'No tienes clases en tu horario.':'Sin clases (fin de semana o festivo).'}<br><button class="cx-mini" onclick="openHorario()">Configurar mi horario</button></div>`}${bentoPrev(today)}</div>
     <div class="bn-card bn-week"><div class="bn-h">Próximos días</div>${week.length?week.map(w=>`<div class="bn-w"><b>${escH(dayLbl(w.iso))}</b><span class="bn-pill sm">Día ${w.c}</span><span class="bn-mut">${plural(w.n,'sesión','sesiones')}</span></div>`).join(''):'<div class="bn-mut">Sin días de clase próximos.</div>'}</div>
     <div class="bn-card bn-att"><div class="bn-h">Atención</div>
       ${late.length?late.slice(0,8).map(e=>`<div class="bn-a late"><div onclick="cgOpenLesson('${escA(e.g.id)}','${escA(e.l.id)}')" style="cursor:pointer"><b>${e.g.number}° · Clase ${e.l.n}</b><span>${escH(e.l.title||'Sin tema')} · estaba para ${escH(dayLbl(e.d))}</span></div><div class="bn-secs">${e.xs.map(x=>`<button class="bn-done" onclick="cgToggleDone(event,'${escA(e.g.id)}','${escA(e.l.id)}','${escA(x.id)}')" title="Marcar como dada en ${escA(x.name)}">${escH(x.name)} · dada</button>`).join('')}</div></div>`).join('')+(late.length>8?`<div class="bn-mut">y ${late.length-8} más en el <a onclick="openCalendarGeneral()">calendario</a></div>`:''):(window._bnPrevN?`<div class="bn-a warn" onclick="document.getElementById('bn-prev')?.scrollIntoView({behavior:'smooth',block:'start'})" style="cursor:pointer"><b>${plural(window._bnPrevN,'sesión sin marcar','sesiones sin marcar')}</b><span>Revisa «Pendientes de marcar»</span></div>`:'<div class="bn-a ok"><b>Todo al día</b><span>Sin clases atrasadas ni pendientes</span></div>')}
       ${noDate?`<div class="bn-a warn" onclick="openCalendarGeneral()"><b>${plural(noDate,'clase sin fecha','clases sin fecha')}</b><span>Programa las fechas</span></div>`:''}</div>
-    <div class="bn-card bn-grades"><div class="bn-bar-h"><div class="bn-h" style="margin:0">Tus grados</div><div class="bn-btns"><button class="cx-btn" onclick="openImportModal()">Importar planeación</button></div></div>
+    <div class="bn-card bn-grades"><div class="bn-bar-h"><div class="bn-h" style="margin:0">Tus grados</div><div class="bn-btns"><button class="cx-btn primary" onclick="openInforme()">Informe de avance</button><button class="cx-btn" onclick="openImportModal()">Importar planeación</button></div></div>
       ${gr.length?`<div class="bn-gg">${gradesHtml}</div>`:'<div class="bn-empty">Aún no hay grados. Importa tu planeación para empezar.</div>'}</div>
     ${renderDashboard().replace('class="dn-box"','class="bn-card bn-next dn-box"')}
   </div>`;
@@ -6709,6 +6801,28 @@ const _bnShow=showWelcome;
 showWelcome=function(){_bnShow();const d=document.getElementById('wlc-dashboard');if(d&&window.userRole!=='blocked')d.innerHTML=bentoHome();};
 </script>
 <style id="bento-style">
+/* Inicio: próxima clase */
+.bh{gap:12px!important;justify-content:flex-start!important}
+.bh-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.bh-links{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.bh-link{display:inline-flex;align-items:center;gap:6px;background:none;border:1px solid transparent;color:var(--ts);font:600 12.5px var(--font-b),system-ui,sans-serif;padding:5px 9px;border-radius:8px;cursor:pointer}
+.bh-link:hover{color:var(--tp);border-color:var(--brh)}.bh-link .i{width:15px;height:15px}
+.bh h1{font-size:22px!important;margin:4px 0 0!important}.bh-sub{margin:0;color:var(--ts);font-size:13.5px}
+.bh-next{margin-top:6px;padding:16px 18px;border-radius:12px;background:color-mix(in srgb,var(--s1) 55%,transparent);border:1px solid var(--brh);border-left:4px solid var(--gc,var(--ac))}
+.bh-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--ts)}
+.bh-k{display:inline-flex;align-items:center;gap:6px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:11px;color:var(--tp)}
+.bh-live{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 0 4px rgba(52,211,153,.2)}
+.bh-when{font-variant-numeric:tabular-nums}
+.bh-chip{color:#1b2130;font-weight:800;font-size:12px;padding:2px 9px;border-radius:6px}
+.bh-n{color:var(--tm)}
+.bh-title{font:800 26px var(--font-d);letter-spacing:-.5px;line-height:1.15;color:var(--tp);margin:10px 0 4px}
+.bh-obj{color:var(--ts);font-size:14px;line-height:1.45;max-width:70ch;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bh-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.bh-go{display:inline-flex;align-items:center;gap:8px;background:var(--ac);color:#fff;border:0;font:800 15px var(--font-b),system-ui,sans-serif;padding:11px 20px;border-radius:10px;cursor:pointer;box-shadow:0 6px 18px -6px var(--acg)}
+.bh-go:hover{filter:brightness(1.08)}.bh-go .i,.bh-acts .cx-btn .i{width:16px;height:16px}
+.bh-acts .cx-btn{display:inline-flex;align-items:center;gap:6px}
+@media(max-width:700px){.bh-title{font-size:21px}.bh-go{flex:1 1 100%;justify-content:center}}
+
 #welcome>*:not(#wlc-dashboard){display:none!important}
 #welcome{align-items:stretch!important;justify-content:flex-start!important;padding:24px 28px 40px!important}
 #wlc-dashboard{max-width:1120px!important;width:100%!important;margin:0 auto!important}
@@ -7259,8 +7373,8 @@ function themeOf(l){return themeInfo(l.theme)||{k:l.theme||'',c:'#35b8d8'};}
 function groups(){return sortedGroups(C.g);}
 function isDone(l,gid){return !!(l.done&&l.done[gid]);}
 function wm(){const w=$('cl-wm');if(w)w.src=document.body.classList.contains('light')?'assets/logo-classdrive-light.svg':'assets/logo-classdrive-dark.svg';}
-function open(id){build();const g=curGrade();if(!g)return;C.g=g;C.list=lessonsOf(g);C.i=Math.max(0,C.list.findIndex(x=>x.id===id));C.l=C.list[C.i];C.phase=0;C.res=null;C.ibOpen=false;
- const cg=curGrp();C.grp=(cg&&grpViewOn()?cg.id:(groups()[0]||{}).id)||null;$('clase').classList.add('show');render();}
+function open(id,gx){build();const g=curGrade();if(!g)return;C.g=g;C.list=lessonsOf(g);C.i=Math.max(0,C.list.findIndex(x=>x.id===id));C.l=C.list[C.i];C.phase=0;C.res=null;C.ibOpen=false;
+ const cg=curGrp();C.grp=(gx&&groups().some(x=>x.id===gx)?gx:null)||(cg&&grpViewOn()?cg.id:(groups()[0]||{}).id)||null;$('clase').classList.add('show');render();}
 function close(){const d=$('clase');if(!d)return;d.classList.remove('show');stopT();if(document.fullscreenElement)document.exitFullscreen?.();$('cl-stage').innerHTML='';}
 function jump(id){const j=C.list.findIndex(x=>x.id===id);if(j<0)return;C.i=j;C.l=C.list[j];C.phase=0;C.res=null;render();}
 function go(dir){const j=C.i+dir;if(j<0||j>=C.list.length)return;C.i=j;C.l=C.list[j];C.phase=0;C.res=null;render();}
@@ -7879,6 +7993,72 @@ function tidyHome(){const pv=$('bn-prev');if(!pv||pv.dataset.pz)return;pv.datase
 const _rd=window.renderDashboard;
 if(typeof _rd==='function'){window.renderDashboard=function(){const r=_rd.apply(this,arguments);try{tidyHome();}catch(e){}return r;};}
 new MutationObserver(()=>{try{tidyHome();}catch(e){}}).observe(document.documentElement,{childList:true,subtree:true});
+})();
+</script>
+<script>
+/* ═══ mejoras.js ═══ Informe de avance, ficha en bloques, calendario en vacaciones. */
+(function(){
+const $=id=>document.getElementById(id);
+/* ── 1. Ficha de la clase en bloques plegables ── */
+const OPEN={cont:true,clase:true,fechas:false,ib:false};
+window.cdLdTog=(k,el)=>{OPEN[k]=el.open;};
+function blk(k,title,sum,nodes){if(!nodes.length)return null;const d=document.createElement('details');d.className='ld-blk';d.open=!!OPEN[k];
+  d.setAttribute('ontoggle',`cdLdTog('${k}',this)`);
+  d.innerHTML=`<summary><span class="ld-blk-t">${title}</span><span class="ld-blk-s">${sum||''}</span></summary><div class="ld-blk-b"></div>`;
+  const b=d.querySelector('.ld-blk-b');nodes.forEach(n=>b.appendChild(n));return d;}
+function tidyLesson(id){const dr=$('lesson-drawer');const body=dr?.querySelector('.ld-body');if(!body||body.dataset.blk)return;body.dataset.blk='1';
+  const g=curGrade(),l=g?.lessons?.[id];if(!l)return;
+  const kids=[...body.children],lab=e=>(e.querySelector('label,.ld-l')?.textContent||'').trim();
+  const by=re=>kids.filter(e=>re.test(lab(e)));
+  const pa=body.querySelector('.ld-actions .cx-btn.primary');if(pa){pa.innerHTML=CDI('play')+'Dar la clase';pa.classList.add('ld-go');}
+  const cont=by(/^(Descripci|Objetivo)/),clase=by(/^(Presentaci|Planeaci|Recursos)/),fechas=by(/^Fecha/),ib=kids.filter(e=>e.classList.contains('form-2col')||/^Unidad PYP/.test(lab(e)));
+  const ds=[...new Set(sortedGroups(g).map(x=>lDate(l,x.id)).filter(Boolean))];
+  const fs=ds.length?(ds.length===1?escH(dayLbl(ds[0])):ds.length+' fechas distintas'):'Sin fecha';
+  const ti=themeInfo(l.theme),is=[l.period,ti&&ti.k,l.standard].filter(Boolean).map(escH).join(' · ');
+  const nr=l.links?.filter(k=>k.url).length||0,cs=[l.canvaUrl?'Canva':'',nr?nr+(nr>1?' recursos':' recurso'):''].filter(Boolean).join(' · ');
+  const anchor=body.querySelector('.ld-del');
+  [blk('cont','Contenido de la clase','',cont),blk('clase','Para la clase',cs,clase),blk('fechas','Fechas',fs,fechas),blk('ib','Datos IB',is,ib)].forEach(d=>{if(d)body.insertBefore(d,anchor);});}
+const _ol=window.openLesson;
+if(typeof _ol==='function'){window.openLesson=function(id){const r=_ol.apply(this,arguments);try{tidyLesson(id);}catch(e){console.warn(e);}return r;};}
+/* ── 2. Informe de avance ── */
+function pct(a,b){return b?Math.round(a*100/b):0;}
+window.openInforme=function(){
+  const gr=sortedGrades(),today=todayIso();let T=0,D=0,S=0;
+  const rows=gr.map(g=>{const t=gTheme(g),ls=lessonsOf(g),xs=sortedGroups(g);let ru=[];try{ru=window.cdRuta?cdRuta(g):[];}catch(e){}
+    const sal=xs.map(x=>{const d=ls.filter(l=>l.done?.[x.id]).length;T+=ls.length;D+=d;S++;const nx=nextLesson(g,x.id),r=ru.find(o=>o.x&&o.x.id===x.id);
+      return{x,d,n:ls.length,p:pct(d,ls.length),nx,r};});
+    const nx=sal.map(s=>s.nx).find(Boolean),ti=nx&&themeInfo(nx.theme);
+    return{g,t,ls,sal,nx,ti,p:pct(sal.reduce((a,s)=>a+s.d,0),sal.reduce((a,s)=>a+s.n,0))};});
+  const tp=pct(D,T),name=(typeof bentoName==='function'&&bentoName())||'',sub=$('sb-app-sub')?.textContent||'',yr=state.year||'2026-2027';
+  const now=new Date(),fecha=now.toLocaleDateString('es-CO',{day:'numeric',month:'long',year:'numeric'});
+  const st=c=>c==='ok'?'<span class="ri-ok">Alcanza</span>':c?'<span class="ri-warn">Ajustar</span>':'';
+  let el=$('cd-informe');if(!el){el=document.createElement('div');el.id='cd-informe';document.body.appendChild(el);}
+  el.innerHTML=`<div class="ri-bar"><span>Informe de avance</span><div><button class="ri-b" onclick="window.print()">${CDI('save')}Imprimir o guardar PDF</button><button class="ri-b ghost" onclick="closeInforme()">${CDI('x')}Cerrar</button></div></div>
+  <div class="ri-page">
+    <header class="ri-head"><div><div class="ri-k">Informe de avance · Tecnología · IB PYP</div><h1>Avance de la planeación ${escH(yr)}</h1>
+      <div class="ri-m">${escH(sub)}${name?' · Docente: '+escH(name):''} · Corte: ${escH(fecha)}</div></div>
+      <div class="ri-ring" style="--v:${tp}"><b>${tp}%</b><small>avance total</small></div></header>
+    <section class="ri-kpi"><div><b>${D}</b><span>clases dadas</span></div><div><b>${T-D}</b><span>clases por dar</span></div><div><b>${gr.length}</b><span>grados</span></div><div><b>${S}</b><span>salones</span></div></section>
+    <section class="ri-grid">${rows.map(R=>`<article class="ri-g" style="--gc:${escA(R.t.c)}">
+      <div class="ri-gh"><div><div class="ri-gn">${R.g.number}° · ${escH(R.t.n)}</div><div class="ri-gs">${R.ls.length} clases planeadas${R.ti?' · Unidad actual: '+escH(R.ti.k):''}</div></div><div class="ri-gp">${R.p}%</div></div>
+      <table class="ri-t"><thead><tr><th>Salón</th><th>Avance</th><th>Dadas</th><th>Próxima clase</th><th>Fin de año</th></tr></thead><tbody>
+      ${R.sal.map(s=>`<tr><td><b>${escH(s.x.name)}</b></td><td><div class="ri-bar2"><i style="width:${s.p}%"></i></div><small>${s.p}%</small></td><td>${s.d}/${s.n}</td><td>${s.nx?escH((s.nx.n?s.nx.n+'. ':'')+(s.nx.title||'Sin tema')):'<span class="ri-ok">Completa</span>'}</td><td title="${escA(s.r?.v?.t||'')}">${s.r?st(s.r.v?.c):''}${s.r?`<small> ${s.r.pend} por dar · ${s.r.real} sesiones</small>`:''}</td></tr>`).join('')}
+      </tbody></table></article>`).join('')||'<p>Aún no hay grados.</p>'}</section>
+    <footer class="ri-foot">Generado con Class Drive · ${escH(fecha)}</footer>
+  </div>`;
+  el.classList.add('show');document.body.classList.add('ri-on');};
+window.closeInforme=function(){$('cd-informe')?.classList.remove('show');document.body.classList.remove('ri-on');};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('ri-on'))closeInforme();});
+/* ── 3. Calendario: semana sin clases ── */
+const _rc=window.renderCalendarGeneral;
+if(typeof _rc==='function'){window.renderCalendarGeneral=function(){const r=_rc.apply(this,arguments);try{vac();}catch(e){}return r;};}
+function vac(){const p=$('cg-panel');if(!p||typeof cgMode==='undefined'||cgMode!=='week')return;
+  const ds=[...p.querySelectorAll('.cg-day[data-d]')].map(e=>e.dataset.d);if(!ds.length)return;
+  if(ds.some(k=>cycleDay(k))||p.querySelector('.cg-day .cg-card,.cg-day [draggable="true"]'))return;
+  const nx=bentoNextDay(ds[ds.length-1]);const ws=weekStart(new Date()),wk=nx?Math.round((weekStart(new Date(nx+'T12:00:00'))-ws)/(7*864e5)):0;
+  const sc=p.querySelector('.cg-scroll');if(!sc)return;const b=document.createElement('div');b.className='cg-vac';
+  b.innerHTML=`<div class="cg-vac-i">${CDI('calendar')}</div><div><div class="cg-vac-t">Semana sin clases</div><div class="cg-vac-s">Vacaciones o festivos.${nx?` Las clases vuelven el <b>${escH(dayLbl(nx))}</b> · Día ${cycleDay(nx)}.`:''}</div></div>${nx?`<button class="cx-btn primary" onclick="cgOff=${wk};renderCalendarGeneral()">Ir a esa semana</button>`:''}`;
+  sc.replaceWith(b);}
 })();
 </script>
 </body>
