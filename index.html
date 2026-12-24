@@ -1447,6 +1447,7 @@ body:not(.light) .nv-cut{color:#ff9a6b}
 .ri-b{display:inline-flex;align-items:center;gap:7px;border:0;border-radius:9px;padding:8px 14px;background:#fff;color:#18202d;font:700 13px var(--font-b),system-ui,sans-serif;cursor:pointer}
 .ri-b.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.3)}.ri-b .i{width:15px;height:15px}
 .ri-page{max-width:980px;margin:24px auto 40px;background:#fff;border-radius:14px;box-shadow:0 10px 40px -20px rgba(0,0,0,.35);padding:40px 44px}
+.ri-logo{display:block;height:58px;width:auto;max-width:220px;object-fit:contain;margin:0 0 12px}
 .ri-head{display:flex;justify-content:space-between;align-items:center;gap:24px;padding-bottom:22px;border-bottom:2px solid #18202d}
 .ri-k{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#5b6678}
 .ri-head h1{font:800 30px var(--font-d),system-ui,sans-serif;letter-spacing:-.6px;margin:6px 0 4px;color:#18202d}
@@ -8038,7 +8039,7 @@ window.openInforme=function(){
   let el=$('cd-informe');if(!el){el=document.createElement('div');el.id='cd-informe';document.body.appendChild(el);}
   el.innerHTML=`<div class="ri-bar"><span>Informe de avance</span><div><button class="ri-b" onclick="window.print()">${CDI('save')}Imprimir o guardar PDF</button><button class="ri-b ghost" onclick="closeInforme()">${CDI('x')}Cerrar</button></div></div>
   <div class="ri-page">
-    <header class="ri-head"><div><div class="ri-k">Informe de avance · Tecnología · IB PYP</div><h1>Avance de la planeación ${escH(yr)}</h1>
+    <header class="ri-head"><div><img class="ri-logo" src="assets/logo-colegio.png" alt="" onerror="this.remove()"><div class="ri-k">Informe de avance · Tecnología · IB PYP</div><h1>Avance de la planeación ${escH(yr)}</h1>
       <div class="ri-m">${escH(sub)}${name?' · Docente: '+escH(name):''} · Corte: ${escH(fecha)}</div></div>
       <div class="ri-ring" style="--v:${tp}"><b>${tp}%</b><small>avance total</small></div></header>
     <section class="ri-kpi"><div><b>${D}</b><span>clases dadas</span></div><div><b>${T-D}</b><span>clases por dar</span></div><div><b>${gr.length}</b><span>grados</span></div><div><b>${S}</b><span>salones</span></div></section>
