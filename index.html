@@ -1419,6 +1419,42 @@ body:not(.light) .nv-cut{color:#ff9a6b}
  #nv.has-det .nv-side{position:fixed;inset:108px 0 0 0;width:auto;z-index:2}.nv-rgrid{grid-template-columns:1fr}.nv-tr{grid-template-columns:34px 1fr repeat(var(--ns,3),44px)}}
 @media print{body.nv-on>*:not(#nv){display:none!important}#nv{position:static;background:#fff;color:#111}.nv-top,.nv-side,.nv-ghead-a{display:none!important}.nv-main{overflow:visible}.nv-rcard{break-inside:avoid}}
 </style>
+<style id="cd-pulido-css">
+/* ═══ pulido ═══ */
+#topbar .tb-right>.lang-slot{display:none}
+#laser-btn{margin-right:10px;position:relative}
+#laser-btn::after{content:'';position:absolute;right:-7px;top:22%;bottom:22%;width:1px;background:var(--brh)}
+.pz-lang{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 0 16px;margin-bottom:16px;border-bottom:1px solid var(--br)}
+.pz-lang-t{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ts)}
+.pz-lang .lang-slot{display:inline-flex!important}
+/* Inicio */
+#wlc-dashboard .bn-hero .hz-sel{display:none}
+#wlc-dashboard .bn-it .pg-ev{background:transparent!important;border-color:transparent!important;color:var(--ts)!important;box-shadow:none!important}
+#wlc-dashboard .bn-it .pg-ev:hover{color:var(--tp)!important;border-color:var(--brh)!important}
+#bn-prev.pz-fold .pz-more{display:none!important}
+.pz-all{margin:10px 0 0;background:none;border:1px solid var(--brh);color:var(--tp);font:700 12.5px var(--font-b,inherit);padding:7px 14px;border-radius:9px;cursor:pointer}
+.pz-all:hover{border-color:var(--ac)}
+/* Planeación: encabezado de la tabla sobrio, con la línea de color del grado */
+#grade-view table.pl thead th{background:var(--s2)!important;color:var(--ts)!important;border-bottom:2px solid var(--gc)!important;text-transform:uppercase;letter-spacing:.05em;font-size:10.5px!important}
+/* Salón: notas compactas cuando están vacías */
+.qnotes .qn-area:placeholder-shown:not(:focus){min-height:0!important;height:42px!important;resize:none}
+.qnotes:not(:focus-within):has(.qn-area:placeholder-shown) .qn-save{display:none}
+/* Horario con los colores de la app */
+#hz-panel .hz-scroll{border-color:var(--brh)}
+#hz-panel .hz-table{color:var(--tp);background:var(--s1)}
+#hz-panel .hz-table th,#hz-panel .hz-table td{border:1px solid var(--brh)}
+#hz-panel .hz-table thead th{background:var(--s3);color:var(--ts);letter-spacing:.06em;font-size:11px}
+#hz-panel .hz-table thead th.hz-g{background:var(--s2);color:var(--tp)}
+#hz-panel .hz-t{background:transparent;color:var(--ts);font-variant-numeric:tabular-nums}
+#hz-panel .hz-p,#hz-panel .hz-m,#hz-panel .hz-mm,#hz-panel .hz-c{background:transparent;color:var(--tp)}
+#hz-panel .hz-k-b{color:var(--tp)}
+#hz-panel .hz-k-b{background:rgba(245,194,107,.14)}
+#hz-panel .hz-c[style*="background"]{color:#1b2130}
+#hz-panel .hz-c:hover{filter:brightness(1.06)}
+#hz-panel .hz-table thead th.hz-today{background:var(--ac);color:#fff}
+#hz-panel .hz-c.hz-today:not(.hz-has){background:var(--acd)}
+#hz-panel .hz-c.hz-today{box-shadow:inset 0 0 0 2px var(--ac)}
+</style>
 </head>
 <body>
 
@@ -4090,7 +4126,7 @@ function renderGradePlan(){
     <div class="pl-secs">${secs}</div>
     <div class="pl-tip">Haz clic en una celda para escribir. Enter baja a la fila siguiente. Para traer tu hoja: copia las filas en Sheets y pega aquí con Cmd + V.</div>
     ${ls.length?`<div class="pl-wrap"><table class="pl">
-      <thead><tr><th class="pl-h"></th><th class="pl-n">#</th><th class="pl-p">Período</th><th class="pl-t">Tema / actividad</th><th class="pl-d">Descripción</th><th class="pl-o">Objetivo de aprendizaje</th>
+      <thead><tr><th class="pl-h"></th><th class="pl-n">#</th><th class="pl-p">P.</th><th class="pl-t">Tema / actividad</th><th class="pl-d">Descripción</th><th class="pl-o">Objetivo de aprendizaje</th>
       ${grps.map(x=>`<th class="pl-c">${escH(String(x.name).replace(/°/g,''))}</th>`).join('')}
       <th class="pl-r">Recursos</th><th class="pl-u">Unidad PYP</th><th class="pl-s">Dominio / estándar</th><th class="pl-a"></th></tr></thead>
       <tbody>${body}</tbody></table></div>
@@ -6329,8 +6365,8 @@ function renderHorario(){
       <div class="cx-muted">${today?'La columna resaltada es el día de hoy.':'Hoy no hay clases.'} Toca una casilla para editarla.</div><div style="margin-top:8px">${hzDaySel(today)}</div></div>
       <div class="hz-actions"><button class="cx-btn" onclick="openSchedConfig()"><i class="i i-sliders"></i> Ciclo y horario</button><button class="cx-btn" onclick="hzReset()">↺ Restablecer</button></div></div>
     <div class="hz-scroll"><table class="hz-table"><thead>
-      <tr><th colspan="3" class="hz-g">1ST, 2ND, 3RD</th><th colspan="3" class="hz-g">4TH, 5TH, 6TH</th>${[1,2,3,4,5,6].map(d=>`<th rowspan="2" class="hz-d${d===today?' hz-today':''}">DAY ${d}</th>`).join('')}</tr>
-      <tr><th>HOUR</th><th>PERIOD</th><th></th><th>HOUR</th><th>PERIOD</th><th></th></tr></thead><tbody>${body}</tbody></table></div></div>`;
+      <tr><th colspan="3" class="hz-g">1°, 2° y 3°</th><th colspan="3" class="hz-g">4°, 5° y 6°</th>${[1,2,3,4,5,6].map(d=>`<th rowspan="2" class="hz-d${d===today?' hz-today':''}">Día ${d}</th>`).join('')}</tr>
+      <tr><th>Hora</th><th>Periodo</th><th></th><th>Hora</th><th>Periodo</th><th></th></tr></thead><tbody>${body}</tbody></table></div></div>`;
 }
 function hzEdit(r,d){
   const c=hzCell(r,d);
@@ -7813,8 +7849,36 @@ const _ss=saveState;saveState=function(){const r=_ss.apply(this,arguments);if(do
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('nv-on')&&NV.lid&&!document.querySelector('#overlay.show,#clase.show')){NV.lid=null;render();}});
 /* acceso desde la vista clásica */
 document.addEventListener('DOMContentLoaded',()=>{const tb=document.getElementById('timer-top');
-  if(tb&&!document.getElementById('nv-open')){const b=document.createElement('button');b.id='nv-open';b.className=tb.className;b.title='Vista nueva';b.textContent='Vista nueva';b.style.width='auto';b.style.padding='0 10px';b.onclick=()=>CDNueva.open2();tb.parentNode.insertBefore(b,tb);
-    const b2=document.createElement('button');b2.id='nv-s2';b2.className=tb.className;b2.title='Lo que falta del año, ya ordenado';b2.textContent='Segundo semestre';b2.style.width='auto';b2.style.padding='0 10px';b2.onclick=()=>CDNueva.open2('s2');tb.parentNode.insertBefore(b2,b);}});
+  const wb=document.getElementById('wb-nav');
+  if(wb&&!document.getElementById('nv-open')){const mk=(id,ic,txt,fn)=>{const d=document.createElement('div');d.className='sb-item';d.id=id;d.innerHTML='<span class="sb-item-icon">'+CDI(ic)+'</span>'+txt;d.onclick=fn;return d;};
+    const a=mk('nv-s2','redo','Segundo semestre',()=>CDNueva.open2('s2')),b=mk('nv-open','spark','Vista nueva',()=>CDNueva.open2());wb.after(a);a.after(b);}});
+})();
+</script>
+<script>
+/* ═══ pulido.js ═══ Ajustes finos de diseño y uso (sin cambiar la estructura):
+   barra superior más limpia, accesos al menú lateral, Inicio menos cargado y Ajustes con idioma. */
+(function(){
+const $=id=>document.getElementById(id);
+/* 1. Idioma: sale de la barra superior y vive en Ajustes */
+const _os=window.openSettings;
+if(typeof _os==='function'){window.openSettings=function(){const r=_os.apply(this,arguments);
+  try{const body=$('modal-body'),ls=document.querySelector('.lang-slot');
+    if(body&&ls&&!body.querySelector('.pz-lang')){const row=document.createElement('div');row.className='pz-lang';
+      row.innerHTML='<div class="pz-lang-t">Idioma de la app</div>';row.appendChild(ls);body.insertBefore(row,body.children[1]||null);}}catch(e){}
+  return r;};}
+const _cm=window.closeModal;
+window.closeModal=function(){const ls=document.querySelector('.pz-lang .lang-slot'),tb=document.querySelector('#topbar .tb-right');if(ls&&tb)tb.insertBefore(ls,tb.firstChild);
+  return _cm.apply(this,arguments);};
+/* 2. Inicio: «Pendientes de marcar» muestra 4 y el resto bajo «Ver todas» */
+function tidyHome(){const pv=$('bn-prev');if(!pv||pv.dataset.pz)return;pv.dataset.pz='1';
+  const its=[...pv.querySelectorAll('.bn-it')];if(its.length<=4)return;
+  its.slice(4).forEach(e=>e.classList.add('pz-more'));
+  pv.querySelectorAll('.bn-ph').forEach(h=>{const tl=h.nextElementSibling;if(tl&&![...tl.children].some(c=>!c.classList.contains('pz-more')))h.classList.add('pz-more');});
+  pv.classList.add('pz-fold');const b=document.createElement('button');b.className='pz-all';b.type='button';
+  b.textContent='Ver todas ('+its.length+')';b.onclick=()=>{const f=pv.classList.toggle('pz-fold');b.textContent=f?'Ver todas ('+its.length+')':'Mostrar menos';};pv.appendChild(b);}
+const _rd=window.renderDashboard;
+if(typeof _rd==='function'){window.renderDashboard=function(){const r=_rd.apply(this,arguments);try{tidyHome();}catch(e){}return r;};}
+new MutationObserver(()=>{try{tidyHome();}catch(e){}}).observe(document.documentElement,{childList:true,subtree:true});
 })();
 </script>
 </body>
