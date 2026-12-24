@@ -78,7 +78,7 @@ body.pg-on #timer-fab{display:none}
 }
 @media print{
   @page{margin:14mm}
-  body.pg-on,html:has(body.pg-on){overflow:visible!important;height:auto!important;background:#fff!important}
+  body.pg-on,html.pg-on{overflow:visible!important;height:auto!important;background:#fff!important}
   body.pg-on:before,body.pg-on:after{display:none!important}
   body.pg-on>*:not(#pg-rep){display:none!important}
   #pg-rep.show{position:static;overflow:visible;background:#fff}

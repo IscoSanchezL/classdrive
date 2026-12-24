@@ -1316,7 +1316,7 @@ body:not(.light) .rt-verdict.ok{color:#5fd3a0}body:not(.light) .rt-verdict.warn{
 .rt-pill{display:inline-block;margin-top:3px;padding:2px 7px;border-radius:999px;font:700 10.5px var(--font-b);white-space:nowrap}
 .rt-pill.late,.rt-pill.bad{background:rgba(194,65,12,.15);color:#c2410c}.rt-pill.warn{background:rgba(197,138,26,.16);color:#9a6a0e}
 body:not(.light) .rt-pill.late,body:not(.light) .rt-pill.bad{color:#ff9a6b}body:not(.light) .rt-pill.warn{color:#f0c060}
-td.pl-p .rt-pill{display:block;width:max-content}
+td.pl-p .rt-pill{display:block;width:max-content}td.pl-t .rt-pill{display:inline-block;margin:6px 6px 0 0;vertical-align:middle}
 i.rt-lbl{color:#c2410c;font-weight:700}body:not(.light) i.rt-lbl{color:#ff9a6b}
 
 </style>
@@ -1463,7 +1463,7 @@ body:not(.light) .nv-tag.late,body:not(.light) .nv-tag.bad{color:#ff9a6b}body:no
   @page{size:A4;margin:12mm}
   body.ri-on>*:not(#cd-informe){display:none!important}
   html,body.ri-on{height:auto!important;min-height:0!important;overflow:visible!important;background:#fff!important}
-  html:has(body.ri-on){background:#fff!important}
+  html.ri-on{background:#fff!important}
   body.ri-on::before,body.ri-on::after{display:none!important;content:none!important}
   #cd-informe{min-height:0!important;height:auto!important}
   #cd-informe{position:static;background:#fff;overflow:visible}
@@ -6943,8 +6943,8 @@ body.light #sidebar,body.light .sidebar{background:#ffffff!important}
 .pl-banner-k{opacity:.7}
 #breadcrumb .bc-s+span:empty+.bc-s{display:none}
 /* ── Un poco de vida: tonos muy suaves (pasteles) ── */
-html{background:#0e1218!important}html:has(body.light){background:#f5f7fb!important}
-html:has(body.light) *{scrollbar-color:#c4ccd9 transparent}
+html{background:#0e1218!important}html.light{background:#f5f7fb!important}
+html.light *{scrollbar-color:#c4ccd9 transparent}
 :root{--p1:#86aee0;--p2:#e3a39a;--p3:#d9c48a;--p4:#ada5e0;--p5:#86c9b6;--p6:#9fb3c8}
 body{background:radial-gradient(900px 520px at 85% -8%,rgba(134,174,224,.06),transparent 60%),radial-gradient(760px 480px at -5% 105%,rgba(173,165,224,.05),transparent 60%),#0e1218!important}
 body.light{background:radial-gradient(900px 520px at 85% -8%,rgba(134,174,224,.12),transparent 60%),radial-gradient(760px 480px at -5% 105%,rgba(227,163,154,.07),transparent 60%),#f6f8fb!important}
@@ -7046,7 +7046,7 @@ html{background:#111823!important}
 body{background:radial-gradient(900px 520px at 85% -8%,rgba(120,166,238,.13),transparent 60%),radial-gradient(760px 480px at -5% 105%,rgba(167,154,238,.11),transparent 60%),#111823!important}
 #sidebar,.sidebar{background:linear-gradient(180deg,#182130,#131b27)!important;border-right:1px solid rgba(255,255,255,.1)!important}
 body.light{--s0:#e6ecf5;--s1:#ffffff;--s2:#ffffff;--s3:#edf1f8;--s4:#dfe6f1;--s5:#cbd6e6;--tp:#09131f;--ts:#25354a;--tm:#53657c;--br:rgba(15,35,70,.15);--brh:rgba(15,35,70,.26)}
-html:has(body.light){background:#e8edf5!important}
+html.light{background:#e8edf5!important}
 body.light{background:radial-gradient(900px 520px at 85% -8%,rgba(120,166,238,.26),transparent 60%),radial-gradient(760px 480px at -5% 105%,rgba(238,154,141,.14),transparent 60%),#e8edf5!important}
 body.light #sidebar,body.light .sidebar{background:linear-gradient(180deg,#ffffff,#f1f5fb)!important;border-right:1px solid rgba(15,35,70,.14)!important}
 body.light .bn-card,body.light .feat-card,body.light .hm-box,body.light .cls-card2,body.light .cdp-card{box-shadow:0 12px 26px -16px rgba(30,60,110,.45),0 1px 0 rgba(255,255,255,.8) inset!important}
@@ -7104,7 +7104,7 @@ body.light #toast{background:#15202f!important}
 .modal .cx-btn,.modal label.cx-btn,.modal button.cx-btn{border-radius:6px!important}
 /* ── Tema claro: gris de fondo más oscuro y textos más marcados ── */
 body.light{--s0:#d8dfea;--s1:#ffffff;--s2:#ffffff;--s3:#e9eef5;--s4:#d9e0ec;--s5:#c4cfe0;--tp:#050b15;--ts:#18273b;--tm:#3d4e66;--br:rgba(12,30,62,.2);--brh:rgba(12,30,62,.32)}
-html:has(body.light){background:#d6dde9!important}
+html.light{background:#d6dde9!important}
 body.light{background:radial-gradient(900px 520px at 85% -8%,rgba(120,166,238,.22),transparent 60%),radial-gradient(760px 480px at -5% 105%,rgba(238,154,141,.10),transparent 60%),#d6dde9!important}
 body.light #sidebar,body.light .sidebar{background:linear-gradient(180deg,#e9eef6,#dfe6f1)!important;border-right:1px solid rgba(12,30,62,.22)!important}
 body.light #topbar,body.light .topbar{background:#e4eaf3!important;border-bottom:1px solid rgba(12,30,62,.2)!important}
@@ -7665,7 +7665,7 @@ renderGradePlan=function(){_rgp.apply(this,arguments);
   v.querySelectorAll('tr.pl-row').forEach(tr=>{const l=g.lessons?.[tr.dataset.id];if(!l)return;const p=pNum(l.period);
     if(!(p&&p<cp))return;const miss=grps.filter(x=>!l.done?.[x.id]);if(!miss.length)return;
     const s=document.createElement('div');s.className='rt-pill late';s.textContent='Atrasada'+(miss.length<grps.length?' · '+miss.map(x=>x.name).join(', '):'');
-    s.title='Era de P'+p+' y aún no se da en '+miss.map(x=>x.name).join(', ');tr.querySelector('td.pl-p')?.appendChild(s);});};
+    s.title='Era de P'+p+' y aún no se da en '+miss.map(x=>x.name).join(', ');const tt=tr.querySelector('td.pl-t'),sk=tt&&tt.querySelector('.pl-2en1,.pl-skip');if(sk)sk.before(s);else(tt||tr.querySelector('td.pl-p'))?.appendChild(s);});};
 })();
 </script>
 <script>
@@ -8056,6 +8056,13 @@ body.light .cl-step.ok>i{background:#dcf3e8!important;color:#0f7a52!important;bo
 body.cl-on #app,body.cl-on #cosmos{visibility:hidden!important}
 body.cl-on #app *{animation-play-state:paused!important}
 </style>
+<script>
+/* Copia las clases light / ri-on / pg-on de <body> a <html> (reemplaza html:has(body...), que en Safari obliga a recalcular toda la página) */
+(function(){const H=document.documentElement,K=['light','ri-on','pg-on'];
+ const sync=()=>{const b=document.body;if(!b)return;K.forEach(k=>H.classList.toggle(k,b.classList.contains(k)));};
+ const go=()=>{sync();new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class']});};
+ document.body?go():document.addEventListener('DOMContentLoaded',go);})();
+</script>
 <style id="cd-contraste">
 /* ═══ Contraste (auditoría WCAG AA, claro y oscuro) ═══ */
 :root{--act:#7cb4f7}
