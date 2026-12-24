@@ -2139,9 +2139,10 @@ function initLoginCanvas(){
       ctx.beginPath();ctx.arc(n.x,n.y,n.r,0,Math.PI*2);ctx.fillStyle=n.col+'.6)';ctx.fill();
       n.x+=n.vx;n.y+=n.vy;if(n.x<0||n.x>W)n.vx*=-1;if(n.y<0||n.y>H)n.vy*=-1;
     });
+    if(canvas.offsetParent===null){canvas._cdOff=1;return;}   // pantalla de ingreso oculta: se detiene la animación
     requestAnimationFrame(draw);
   }
-  window.addEventListener('resize',resize);resize();
+  window.addEventListener('resize',()=>{resize();if(canvas._cdOff&&canvas.offsetParent!==null){canvas._cdOff=0;requestAnimationFrame(draw);}});resize();
 }
 
 /* ── SIDEBAR ── */
@@ -7368,8 +7369,8 @@ function groups(){return sortedGroups(C.g);}
 function isDone(l,gid){return !!(l.done&&l.done[gid]);}
 function wm(){const w=$('cl-wm');if(w)w.src=document.body.classList.contains('light')?'assets/logo-classdrive-light.svg':'assets/logo-classdrive-dark.svg';}
 function open(id,gx){build();const g=curGrade();if(!g)return;C.g=g;C.list=lessonsOf(g);C.i=Math.max(0,C.list.findIndex(x=>x.id===id));C.l=C.list[C.i];C.phase=0;C.res=null;C.ibOpen=false;
- const cg=curGrp();C.grp=(gx&&groups().some(x=>x.id===gx)?gx:null)||(cg&&grpViewOn()?cg.id:(groups()[0]||{}).id)||null;$('clase').classList.add('show');render();}
-function close(){const d=$('clase');if(!d)return;d.classList.remove('show');stopT();if(document.fullscreenElement)document.exitFullscreen?.();$('cl-stage').innerHTML='';}
+ const cg=curGrp();C.grp=(gx&&groups().some(x=>x.id===gx)?gx:null)||(cg&&grpViewOn()?cg.id:(groups()[0]||{}).id)||null;$('clase').classList.add('show');document.body.classList.add('cl-on');render();}
+function close(){const d=$('clase');if(!d)return;d.classList.remove('show');document.body.classList.remove('cl-on');stopT();if(document.fullscreenElement)document.exitFullscreen?.();$('cl-stage').innerHTML='';}
 function jump(id){const j=C.list.findIndex(x=>x.id===id);if(j<0)return;C.i=j;C.l=C.list[j];C.phase=0;C.res=null;render();}
 function go(dir){const j=C.i+dir;if(j<0||j>=C.list.length)return;C.i=j;C.l=C.list[j];C.phase=0;C.res=null;render();}
 function setPhase(p){C.phase=p;C.res=null;render();}
@@ -8049,6 +8050,11 @@ body.light .cl-step.ok>i{background:#dcf3e8!important;color:#0f7a52!important;bo
  .cl-bot{flex-wrap:nowrap;overflow-x:auto;padding:0 10px 10px;gap:6px;scrollbar-width:none}.cl-bot::-webkit-scrollbar{display:none}
  .cl-bot .cl-sp{display:none}.cl-bot>*{flex:none}.cl-bot .cl-b{padding-left:9px;padding-right:9px}
 }
+</style>
+<style id="cd-clase-ligera">
+/* Mientras se da la clase, la app de atrás no se pinta: Safari usa menos memoria y gráficos */
+body.cl-on #app,body.cl-on #cosmos{visibility:hidden!important}
+body.cl-on #app *{animation-play-state:paused!important}
 </style>
 <style id="cd-contraste">
 /* ═══ Contraste (auditoría WCAG AA, claro y oscuro) ═══ */
