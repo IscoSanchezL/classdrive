@@ -6672,6 +6672,37 @@ function bentoPrev(today){
   window._bnPrevN=n;
   return html?`<div class="bn-prev" id="bn-prev"><div class="bn-h">Pendientes de marcar</div>${html}</div>`:'';
 }
+function bentoNextSession(){
+  const now=new Date(),nm=now.getHours()*60+now.getMinutes(),today=todayIso();
+  const pick=(iso,fromMin)=>{const c=cycleDay(iso);if(!c)return null;
+    for(const it of hzDayItems(c)){if(it.end<=fromMin)continue;const sec=hzSection(it.t);if(!sec)continue;
+      const l=schedLesson(sec.g,sec.x,iso)?.l||nextLesson(sec.g,sec.x.id);if(!l||l.done?.[sec.x.id])continue;
+      return{iso,it,g:sec.g,x:sec.x,l,now:iso===today&&it.start<=fromMin};}
+    return null;};
+  let r=pick(today,nm);let k=today;
+  for(let n=0;!r&&n<6;n++){k=bentoNextDay(k);if(!k)break;r=pick(k,-1);}
+  return r;
+}
+function bnTeach(gid,xid,lid){state.currentGrade=gid;state.currentGroup=xid;if(typeof openProjectLesson==='function')openProjectLesson(lid,xid);}
+function bnDone(gid,xid,lid,iso){state.currentGrade=gid;const l=state.grades[gid]?.lessons?.[lid];if(!l)return;
+  if(!l.done?.[xid]){l.doneAt=l.doneAt||{};l.doneAt[xid]=l.doneAt[xid]||new Date().toISOString();}
+  setDone(lid,xid,true);showWelcome();showToast&&showToast('Clase marcada como dada');}
+function bentoHero(today,c,sub,nm2){
+  const s=bentoNextSession();
+  const head=`<div class="bh-top"><span class="bn-pill">${escH(dayLbl(today))}${c?' · Día '+c:''}</span><div class="bh-links"><button class="bh-link" onclick="openHorario()">${CDI('timer')}Horario</button><button class="bh-link" onclick="openCalendarGeneral()">${CDI('calendar')}Calendario</button>${hzDaySel(c)}</div></div>
+    <h1>${bentoGreeting()}${nm2?', '+escH(nm2):''}</h1><p class="bh-sub">${sub}</p>`;
+  if(!s)return`<div class="bn-card bn-hero bh">${head}</div>`;
+  const g=s.g,x=s.x,l=s.l,t=gTheme(g),when=s.now?'Ahora':s.iso===today?'Hoy':escH(dayLbl(s.iso));
+  return`<div class="bn-card bn-hero bh" style="--gc:${escA(t.c)}">${head}
+    <div class="bh-next">
+      <div class="bh-meta"><span class="bh-k">${s.now?'<i class="bh-live"></i>':''}Próxima clase</span><span class="bh-when">${when} · ${hzFmt(s.it.start)} – ${hzFmt(s.it.end)}</span><span class="bh-chip" style="background:${escA(s.it.c||t.c)}">${escH(x.name)}</span><span class="bh-n">Clase ${l.n||''}${l.period?' · '+escH(l.period):''}</span></div>
+      <div class="bh-title">${escH(l.title||'Sin tema')}</div>
+      ${l.objective?`<div class="bh-obj">${escH(l.objective)}</div>`:''}
+      <div class="bh-acts"><button class="bh-go" onclick="bnTeach('${escA(g.id)}','${escA(x.id)}','${escA(l.id)}')">${CDI('play')}Dar la clase</button>
+        <button class="cx-btn" onclick="cgOpenLesson('${escA(g.id)}','${escA(l.id)}')">Ver ficha</button>
+        <button class="cx-btn" onclick="bnDone('${escA(g.id)}','${escA(x.id)}','${escA(l.id)}','${escA(s.iso)}')">${CDI('check')}Marcar dada</button></div>
+    </div></div>`;
+}
 function bentoHome(){
   const today=todayIso(),c=cycleDay(today),pr=bentoProgress(),gr=sortedGrades();
   const todayItems=c?hzDayItems(c):[],hasToday=todayItems.length>0;
@@ -6691,8 +6722,7 @@ function bentoHome(){
       <div class="bn-gname">${escH(t.n)}</div><div class="bn-mut">${plural(ls.length,'clase','clases')}</div><div class="bn-bar"><i style="width:${p}%"></i></div>
       <div class="bn-gs">${sortedGroups(g).map(x=>{const d=ls.filter(l=>l.done?.[x.id]).length;return`<button onclick="selectGroup('${escA(g.id)}','${escA(x.id)}')" title="${d} de ${ls.length} dadas">${escH(x.name)} <small>${d}/${ls.length}</small></button>`;}).join('')}</div></div>`;}).join('');
   return`<div class="bn">
-    <div class="bn-card bn-hero"><div><span class="bn-pill">${escH(dayLbl(today))}${c?' · Día '+c:''}</span><h1>${bentoGreeting()}${nm2?', '+escH(nm2):''}</h1><p>${sub}</p></div>
-      <div class="bn-acts"><button class="cx-btn primary" onclick="openHorario()">Ver el horario</button><button class="cx-btn" onclick="openCalendarGeneral()">Abrir calendario</button>${hzDaySel(c)}</div></div>
+    ${bentoHero(today,c,sub,nm2)}
     <div class="bn-card bn-ring"><div class="bn-h">Avance total</div><div class="bn-r" style="--v:${pr.pct}"><span>${pr.pct}%</span></div><div class="bn-mut">${pr.done} de ${pr.total} clases dadas por salón</div></div>
     <div class="bn-card bn-day"><div class="bn-h">${hasToday?'Hoy · Día '+c:tlIso?escH(dayLbl(tlIso))+' · Día '+tlC:'Actividades del día'}</div>${tl?`<div class="bn-tl">${tl}</div>`:`<div class="bn-empty">${c?'No tienes clases en tu horario.':'Sin clases (fin de semana o festivo).'}<br><button class="cx-mini" onclick="openHorario()">Configurar mi horario</button></div>`}${bentoPrev(today)}</div>
     <div class="bn-card bn-week"><div class="bn-h">Próximos días</div>${week.length?week.map(w=>`<div class="bn-w"><b>${escH(dayLbl(w.iso))}</b><span class="bn-pill sm">Día ${w.c}</span><span class="bn-mut">${plural(w.n,'sesión','sesiones')}</span></div>`).join(''):'<div class="bn-mut">Sin días de clase próximos.</div>'}</div>
@@ -6709,6 +6739,28 @@ const _bnShow=showWelcome;
 showWelcome=function(){_bnShow();const d=document.getElementById('wlc-dashboard');if(d&&window.userRole!=='blocked')d.innerHTML=bentoHome();};
 </script>
 <style id="bento-style">
+/* Inicio: próxima clase */
+.bh{gap:12px!important;justify-content:flex-start!important}
+.bh-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.bh-links{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.bh-link{display:inline-flex;align-items:center;gap:6px;background:none;border:1px solid transparent;color:var(--ts);font:600 12.5px var(--font-b),system-ui,sans-serif;padding:5px 9px;border-radius:8px;cursor:pointer}
+.bh-link:hover{color:var(--tp);border-color:var(--brh)}.bh-link .i{width:15px;height:15px}
+.bh h1{font-size:22px!important;margin:4px 0 0!important}.bh-sub{margin:0;color:var(--ts);font-size:13.5px}
+.bh-next{margin-top:6px;padding:16px 18px;border-radius:12px;background:color-mix(in srgb,var(--s1) 55%,transparent);border:1px solid var(--brh);border-left:4px solid var(--gc,var(--ac))}
+.bh-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--ts)}
+.bh-k{display:inline-flex;align-items:center;gap:6px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:11px;color:var(--tp)}
+.bh-live{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 0 4px rgba(52,211,153,.2)}
+.bh-when{font-variant-numeric:tabular-nums}
+.bh-chip{color:#1b2130;font-weight:800;font-size:12px;padding:2px 9px;border-radius:6px}
+.bh-n{color:var(--tm)}
+.bh-title{font:800 26px var(--font-d);letter-spacing:-.5px;line-height:1.15;color:var(--tp);margin:10px 0 4px}
+.bh-obj{color:var(--ts);font-size:14px;line-height:1.45;max-width:70ch;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bh-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.bh-go{display:inline-flex;align-items:center;gap:8px;background:var(--ac);color:#fff;border:0;font:800 15px var(--font-b),system-ui,sans-serif;padding:11px 20px;border-radius:10px;cursor:pointer;box-shadow:0 6px 18px -6px var(--acg)}
+.bh-go:hover{filter:brightness(1.08)}.bh-go .i,.bh-acts .cx-btn .i{width:16px;height:16px}
+.bh-acts .cx-btn{display:inline-flex;align-items:center;gap:6px}
+@media(max-width:700px){.bh-title{font-size:21px}.bh-go{flex:1 1 100%;justify-content:center}}
+
 #welcome>*:not(#wlc-dashboard){display:none!important}
 #welcome{align-items:stretch!important;justify-content:flex-start!important;padding:24px 28px 40px!important}
 #wlc-dashboard{max-width:1120px!important;width:100%!important;margin:0 auto!important}
@@ -7259,8 +7311,8 @@ function themeOf(l){return themeInfo(l.theme)||{k:l.theme||'',c:'#35b8d8'};}
 function groups(){return sortedGroups(C.g);}
 function isDone(l,gid){return !!(l.done&&l.done[gid]);}
 function wm(){const w=$('cl-wm');if(w)w.src=document.body.classList.contains('light')?'assets/logo-classdrive-light.svg':'assets/logo-classdrive-dark.svg';}
-function open(id){build();const g=curGrade();if(!g)return;C.g=g;C.list=lessonsOf(g);C.i=Math.max(0,C.list.findIndex(x=>x.id===id));C.l=C.list[C.i];C.phase=0;C.res=null;C.ibOpen=false;
- const cg=curGrp();C.grp=(cg&&grpViewOn()?cg.id:(groups()[0]||{}).id)||null;$('clase').classList.add('show');render();}
+function open(id,gx){build();const g=curGrade();if(!g)return;C.g=g;C.list=lessonsOf(g);C.i=Math.max(0,C.list.findIndex(x=>x.id===id));C.l=C.list[C.i];C.phase=0;C.res=null;C.ibOpen=false;
+ const cg=curGrp();C.grp=(gx&&groups().some(x=>x.id===gx)?gx:null)||(cg&&grpViewOn()?cg.id:(groups()[0]||{}).id)||null;$('clase').classList.add('show');render();}
 function close(){const d=$('clase');if(!d)return;d.classList.remove('show');stopT();if(document.fullscreenElement)document.exitFullscreen?.();$('cl-stage').innerHTML='';}
 function jump(id){const j=C.list.findIndex(x=>x.id===id);if(j<0)return;C.i=j;C.l=C.list[j];C.phase=0;C.res=null;render();}
 function go(dir){const j=C.i+dir;if(j<0||j>=C.list.length)return;C.i=j;C.l=C.list[j];C.phase=0;C.res=null;render();}
