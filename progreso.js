@@ -351,7 +351,7 @@
         <span class="pg-sp"></span><button class="cx-btn" data-r="csv">Excel (CSV)</button><button class="cx-btn primary" data-r="print">${T('Imprimir o guardar PDF', 'Print or save PDF')}</button><button class="cx-btn" data-r="close" aria-label="${T('Cerrar', 'Close')}">✕</button></div>
       <div class="pg-pages">${pages.join('')}</div>`;
   }
-  const head = (t, sub) => `<header><div><small>${H(($('#sb-app-sub') || {}).textContent || '')}</small><h1>${t}</h1><p>${sub}</p></div><div class="pg-hr">${H((window.currentUser && window.currentUser.displayName) || '')}<br>${fdate(todayIso())}</div></header>`;
+  const head = (t, sub) => `<header><div><img class="pg-logo" src="assets/logo-colegio.png" alt="" onerror="this.remove()"><small>${H(($('#sb-app-sub') || {}).textContent || '')}</small><h1>${t}</h1><p>${sub}</p></div><div class="pg-hr">${H((window.currentUser && window.currentUser.displayName) || '')}<br>${fdate(todayIso())}</div></header>`;
   const perTxt = () => (V.per ? perName(V.per) : T('Todo el año', 'Whole year')) + ' ' + V.cur.year;
   const legend = () => `<div class="pg-leg"><h2>${T('Escala de desempeño', 'Performance scale')}</h2><table>${LV.map((x) => `<tr><td class="pg-nw"><span class="lv-${x.k}">${x.s}</span> <b>${x.n()}</b></td><td class="pg-nw">${x.r}</td><td>${x.d()}</td></tr>`).join('')}</table><p>– ${ABS.n()}. ${T('Los números indican el rango de la escala de 1 a 7. Este seguimiento de clase no reemplaza el reporte oficial de notas.', 'Numbers show the range on the 1 to 7 scale. This class record does not replace the official grade report.')}</p></div>`;
   const times = (n) => T(n + (n === 1 ? ' clase' : ' clases'), n + (n === 1 ? ' class' : ' classes'));

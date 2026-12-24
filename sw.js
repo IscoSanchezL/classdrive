@@ -1,5 +1,5 @@
 // Class Drive — Service Worker (red primero: siempre intenta la versión más nueva)
-const CACHE = 'classdrive-v' + '202612250130';
+const CACHE = 'classdrive-v' + '202612250230';
 
 self.addEventListener('install', () => self.skipWaiting());
 
