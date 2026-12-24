@@ -1501,6 +1501,11 @@ body:not(.light) .nv-cut{color:#ff9a6b}
 /* Salón: notas compactas cuando están vacías */
 .qnotes .qn-area:placeholder-shown:not(:focus){min-height:0!important;height:42px!important;resize:none}
 .qnotes:not(:focus-within):has(.qn-area:placeholder-shown) .qn-save{display:none}
+/* Pizarra: barra legible en modo claro */
+body.light .wb-toolbar{background:rgba(255,255,255,.96)!important;border-bottom:1px solid var(--brh)}
+body.light .wb-toolbar .wb-tool{color:#334155}
+body.light .wb-toolbar .wb-tool:hover{background:var(--s3);color:var(--tp)}
+body.light .wb-toolbar label,body.light .wb-toolbar span{color:#475569}
 /* Horario con los colores de la app */
 #hz-panel .hz-scroll{border-color:var(--brh)}
 #hz-panel .hz-table{color:var(--tp);background:var(--s1)}
@@ -5702,7 +5707,7 @@ function renderCalendarGeneral(){
     <div class="cg-ctl"><div class="cal-vt-btns"><button class="cal-vt-btn${cgMode==='week'?' active':''}" onclick="cgMode='week';renderCalendarGeneral()">Semana</button><button class="cal-vt-btn${cgMode==='month'?' active':''}" onclick="cgMode='month';renderCalendarGeneral()">Mes</button></div>
       <button class="cal-nav-btn" onclick="${cgMode==='week'?'cgOff--':'cgMonth--'};renderCalendarGeneral()">‹</button><span class="cal-title-txt">${nav}</span>
       <button class="cal-nav-btn" onclick="${cgMode==='week'?'cgOff++':'cgMonth++'};renderCalendarGeneral()">›</button>
-      <button class="cal-nav-btn" onclick="cgOff=0;cgMonth=0;renderCalendarGeneral()" title="Hoy">Hoy</button></div></div>${body}`;
+      <button class="cal-nav-btn cal-today-btn" onclick="cgOff=0;cgMonth=0;renderCalendarGeneral()" title="Ir a hoy">Hoy</button></div></div>${body}`;
 }
 
 /* ══════════ CICLO DE 6 DÍAS + HORARIO POR PERIODO (de GI Planner) ══════════
@@ -7517,7 +7522,7 @@ window.planAjustadoBloque=function(){
  if(state.planAjustadoAt){const n=document.createElement('div');n.className='cx-muted';n.style.marginBottom='12px';
   n.textContent='El plan ajustado del segundo semestre ya se aplicó el '+new Date(state.planAjustadoAt).toLocaleDateString(I18N.locale(),{day:'numeric',month:'long'})+'.';b.insertBefore(n,b.firstChild);return;}
  const d=document.createElement('div');d.className='im-opt';
- d.innerHTML='<div class="im-t"><i class="i ic-spark"></i> Plan ajustado del segundo semestre (todos los grados)</div><div class="cx-muted">Reordena lo pendiente y agrega las actividades que faltan (Sheets, IA, variables, video…). Conserva tus ✓, notas y enlaces. Verás una vista previa antes de aplicar, y la app guarda un respaldo.</div><button class="cx-btn primary" style="margin-top:8px" onclick="applyPlanAjustado()">Ver plan ajustado</button>';
+ d.innerHTML='<div class="im-t"><i class="i ic-redo"></i> Segundo semestre (todos los grados)</div><div class="cx-muted">Lo que falta del año, ya ordenado y con las clases afines juntas. Es una vista aparte: tu planeación original no cambia.</div><button class="cx-btn primary" style="margin-top:10px" onclick="closeModal();CDNueva.open2(\'s2\')">Abrir Segundo semestre</button>';
  b.insertBefore(d,b.firstChild);};
 
 })();
@@ -8061,5 +8066,34 @@ function vac(){const p=$('cg-panel');if(!p||typeof cgMode==='undefined'||cgMode!
   sc.replaceWith(b);}
 })();
 </script>
+<style id="cd-contraste">
+/* ═══ Contraste (auditoría WCAG AA, claro y oscuro) ═══ */
+:root{--act:#7cb4f7}
+body.light{--ac:#0e7490;--acl:#0b6a85;--acd:rgba(14,116,144,.12);--acg:rgba(14,116,144,.24);--act:#0b5f7a}
+.cg-cyc,.grp-tab-cnt,.grp-tab.active,.cx-mini:not(.solid),.qn-lbl,#sb-role,table.pl a,.pl-per-ar,.sb-grp-plan.active,.sb-grp-plan.active span{color:var(--act)!important}
+.cx-btn.primary,button.cx-btn.primary{background:linear-gradient(135deg,#2a6dd1,#1f55b3)!important;color:#fff!important}
+body.light .cx-btn.primary,body.light button.cx-btn.primary{background:linear-gradient(135deg,#0e7490,#0b5f7a)!important}
+.cl-pill,.nv-gt.on{color:#1b1608!important}
+.grp-cnt,.sc-pv,.gsearch-kbd{color:var(--ts)!important}
+.ld-blk[open] .ld-blk-s{opacity:1}
+body.light .gl-next-k,body.light .pl-sec-n{color:#7a4f00!important}
+body.light .gl-date,body.light .rt-verdict.ok,body.light .nv-tag.ok{color:#126444!important}
+body.light .nv-tag.warn{color:#6e4a06!important}
+body.light #timer-display.green{color:#0f7050!important}
+body.light .nv-muted,body.light .nv-n,body.light .nv-cl-o,body.light .nv-c,body.light .nv-caret,body.light .nv-per-c,body.light .nv-cl-t,body.light [class^="nv-"] small{color:#4e5b6d!important}
+body:not(.light) .nv-muted,body:not(.light) .nv-n,body:not(.light) .nv-cl-o,body:not(.light) .nv-c,body:not(.light) .nv-caret,body:not(.light) .nv-per-c,body:not(.light) .nv-cl-t,body:not(.light) [class^="nv-"] small{color:#a3afc0!important}
+body.light .wb-toolbar .wb-sw{border-color:rgba(12,30,62,.25)!important}
+.cl-pill i{color:inherit!important}
+.sb-plan.active,.sb-plan.active span{color:var(--act)!important}
+.cg-mc.out{opacity:.62!important}
+body.light .nv-mini,body.light .nv-mini span,body.light .nv-th div{color:#3d4a5c!important}
+body:not(.light) .nv-th div{color:#a3afc0!important}
+body.light .btn-s{background:#0e7490!important;border-color:#0e7490!important;background-image:none!important}
+body.light .grp-tab-cnt{color:#0a5268!important}
+.cl-step.cur i{color:#1b1608!important}
+.cal-today-btn{width:auto!important;padding:0 12px!important;font:700 12.5px var(--font-b),system-ui,sans-serif!important;color:var(--tp)!important}
+.nv-mini{opacity:.85!important}
+.grp-row.active,.grp-row.active span:not(.grp-cnt){color:var(--act)!important}
+</style>
 </body>
 </html>
