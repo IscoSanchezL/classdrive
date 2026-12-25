@@ -3493,8 +3493,8 @@ function openTrash(){
     <div class="trash-list" id="trash-list"></div>
     <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px;padding-top:12px;border-top:1px solid var(--br)">
       <button class="btn-c" onclick="if(confirm('¿Vaciar papelera?')){saveTrash({});renderTL();}">Vaciar todo</button>
-      <button class="btn-c" onclick="closeModal();document.getElementById('modal-save-btn').style.display=''">Cerrar</button>
     </div>`;
+  const cb=document.querySelector('#overlay .modal-actions .btn-c');if(cb){cb.dataset.cdTxt=cb.textContent;cb.textContent='Cerrar';}
   switchTT('lessons');
 }
 function switchTT(t){trashTab=t;['lessons','groups'].forEach(x=>document.getElementById('tt-'+x)?.classList.toggle('active',x===t));renderTL();}
@@ -3505,7 +3505,7 @@ function renderTL(){
     const date=item._del?new Date(item._del).toLocaleDateString(I18N.locale()):'';
     const g=state.grades[item._meta?.gradeId];const grp=g?.groups[item._meta?.groupId];
     const meta=trashTab==='lessons'?((g?.number||'?')+'° · era la clase '+(item.n||'?')):trashTab==='groups'?(g?.name||'?'):'';
-    return`<div class="trash-item"><div class="ti-info"><div class="ti-title">${escH(item.title||item.name||'Sin título')}</div><div class="ti-meta">${escH(meta)} · ${date}</div></div><button class="btn-s" style="padding:5px 10px;font-size:11px" onclick="restoreT('${trashTab}',${i})">↩</button><button class="icon-btn danger" onclick="permDel('${trashTab}',${i})">✕</button></div>`;
+    return`<div class="trash-item"><div class="ti-info"><div class="ti-title">${escH(item.title||item.name||'Sin título')}</div><div class="ti-meta">${escH(meta)} · ${date}</div></div><button class="btn-s" style="padding:5px 10px;font-size:11.5px;display:inline-flex;gap:5px;align-items:center" onclick="restoreT('${trashTab}',${i})" title="Volver a ponerla donde estaba"><i class="i ic-undo"></i> Restaurar</button><button class="icon-btn danger" onclick="permDel('${trashTab}',${i})" title="Borrar para siempre" aria-label="Borrar para siempre"><i class="i ic-trash"></i></button></div>`;
   }).join('');
 }
 function restoreT(type,idx){
@@ -8062,6 +8062,21 @@ body.cl-on #app *{animation-play-state:paused!important}
  const sync=()=>{const b=document.body;if(!b)return;K.forEach(k=>H.classList.toggle(k,b.classList.contains(k)));};
  const go=()=>{sync();new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class']});};
  document.body?go():document.addEventListener('DOMContentLoaded',go);})();
+</script>
+<style id="cd-aud-fin">
+/* Celular: la fecha «Dada el…» o la programada va en su propia línea y no tapa el título */
+@media(max-width:700px){
+ .gl-row{flex-wrap:wrap}
+ .gl-t{overflow-wrap:anywhere}
+ .gl-row>.gl-date,.gl-row>.gl-plan{order:10;flex-basis:100%;padding-left:58px;margin-top:-4px}
+}
+</style>
+<script>
+/* Papelera: al cerrar, el botón vuelve a decir «Cancelar» y reaparece «Guardar» para los demás cuadros */
+(function(){const _c=window.closeModal;if(typeof _c!=='function')return;
+ window.closeModal=closeModal=function(){const cb=document.querySelector('#overlay .modal-actions .btn-c');
+  if(cb&&cb.dataset.cdTxt!=null){cb.textContent=cb.dataset.cdTxt;delete cb.dataset.cdTxt;const s=document.getElementById('modal-save-btn');if(s)s.style.display='';}
+  return _c.apply(this,arguments);};})();
 </script>
 <style id="cd-contraste">
 /* ═══ Contraste (auditoría WCAG AA, claro y oscuro) ═══ */
