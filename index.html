@@ -8078,6 +8078,232 @@ body.cl-on #app *{animation-play-state:paused!important}
   if(cb&&cb.dataset.cdTxt!=null){cb.textContent=cb.dataset.cdTxt;delete cb.dataset.cdTxt;const s=document.getElementById('modal-save-btn');if(s)s.style.display='';}
   return _c.apply(this,arguments);};})();
 </script>
+<style id="cd-dash-x">
+/* ══════════ INICIO INTERACTIVO ══════════
+   Misma estructura del Inicio con capas vivas: cuenta regresiva de la próxima clase, anillo de avance por grado
+   (se enlaza con las tarjetas de grado), ritmo de las últimas 8 semanas, próximos días desplegables y filtro por grado. */
+.dx-cd{display:inline-flex;align-items:center;gap:6px;font:700 12px var(--font-b),system-ui,sans-serif;color:var(--tp);background:color-mix(in srgb,var(--gc,var(--ac)) 18%,transparent);border:1px solid color-mix(in srgb,var(--gc,var(--ac)) 45%,transparent);padding:3px 10px;border-radius:999px;font-variant-numeric:tabular-nums}
+.dx-cd .i{width:13px;height:13px}
+.dx-cd.live{background:rgba(52,211,153,.16);border-color:rgba(52,211,153,.5)}
+.dx-pbar{height:4px;border-radius:4px;background:color-mix(in srgb,var(--tm) 22%,transparent);margin-top:14px;overflow:hidden}
+.dx-pbar>i{display:block;height:100%;background:#34d399;border-radius:4px;transition:width .6s ease}
+/* tarjetas realzadas con sombra, sin franjas de color a los lados */
+#wlc-dashboard .bn-card{border:1px solid rgba(255,255,255,.07)!important;box-shadow:0 1px 2px rgba(0,0,0,.28),0 14px 32px -18px rgba(0,0,0,.7)!important;transition:transform .22s cubic-bezier(.2,.7,.2,1),box-shadow .22s ease}
+#wlc-dashboard .bn-card:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(0,0,0,.25),0 22px 40px -18px rgba(0,0,0,.75)!important}
+body.light #wlc-dashboard .bn-card{border-color:rgba(15,35,70,.08)!important;box-shadow:0 1px 2px rgba(20,40,80,.06),0 12px 30px -16px rgba(20,40,80,.22)!important}
+body.light #wlc-dashboard .bn-card:hover{box-shadow:0 2px 4px rgba(20,40,80,.06),0 20px 38px -16px rgba(20,40,80,.3)!important}
+#wlc-dashboard .bh-next{border:0!important;background:color-mix(in srgb,var(--s1) 70%,transparent)!important;box-shadow:0 1px 0 rgba(255,255,255,.05) inset,0 10px 26px -16px rgba(0,0,0,.6)}
+body.light #wlc-dashboard .bh-next{background:#fff!important;box-shadow:0 1px 2px rgba(20,40,80,.06),0 10px 24px -14px rgba(20,40,80,.22)}
+#wlc-dashboard .bn-g{border:1px solid rgba(255,255,255,.07)!important;box-shadow:0 8px 20px -14px rgba(0,0,0,.7)}
+#wlc-dashboard .bn-g:hover,#wlc-dashboard .bn-g.dx-hl{transform:translateY(-3px);box-shadow:0 16px 30px -16px color-mix(in srgb,var(--gc) 70%,#000)}
+body.light #wlc-dashboard .bn-g{border-color:rgba(15,35,70,.08)!important;box-shadow:0 8px 20px -14px rgba(20,40,80,.3)}
+#wlc-dashboard .dn-row{border:1px solid rgba(255,255,255,.07)!important;box-shadow:0 6px 16px -12px rgba(0,0,0,.7);transition:transform .18s ease,box-shadow .18s ease}
+#wlc-dashboard .dn-row:hover{transform:translateY(-2px);box-shadow:0 12px 24px -14px rgba(0,0,0,.75)}
+body.light #wlc-dashboard .dn-row{border-color:rgba(15,35,70,.09)!important;box-shadow:0 6px 16px -12px rgba(20,40,80,.28)}
+@media(prefers-reduced-motion:reduce){#wlc-dashboard .bn-card:hover,#wlc-dashboard .bn-g:hover,#wlc-dashboard .dn-row:hover{transform:none}}
+/* ritmo: semana (protagonista) + año (discreto) */
+.bn-ring{gap:0!important;justify-content:flex-start!important;align-items:stretch!important;text-align:left!important}
+.dx-wk-h{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:2px}
+.dx-big{font:800 40px var(--font-d);letter-spacing:-1px;line-height:1;color:var(--tp);font-variant-numeric:tabular-nums}
+.dx-big small{font-size:18px;color:var(--ts);margin-left:1px}
+.dx-sub{font-size:12px;color:var(--ts);text-align:right;line-height:1.35}
+.dx-sub b{color:var(--tp);display:block;font-size:12.5px}
+.dx-days{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:14px;height:96px}
+@media(min-width:1000px){.dx-days{height:124px}}
+.dx-day{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;padding:0;cursor:pointer;min-width:0;font:inherit}
+.dx-trk{flex:1;width:100%;max-width:30px;border-radius:8px;background:color-mix(in srgb,var(--tm) 16%,transparent);position:relative;overflow:hidden;display:flex;align-items:flex-end}
+.dx-trk>i{display:block;width:100%;border-radius:8px;background:linear-gradient(180deg,color-mix(in srgb,var(--p5) 85%,#fff),var(--p5));transition:height .8s cubic-bezier(.2,.7,.2,1)}
+.dx-day.fut .dx-trk{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--tm) 14%,transparent) 0 4px,transparent 4px 8px)}
+.dx-day.off .dx-trk{opacity:.35}
+.dx-day>span{font:700 11px var(--font-b);color:var(--tm);text-transform:uppercase}
+.dx-day.today>span{color:var(--tp)}
+.dx-day.today .dx-trk{box-shadow:0 0 0 2px color-mix(in srgb,var(--ac) 55%,transparent)}
+.dx-day:hover .dx-trk>i,.dx-day:focus-visible .dx-trk>i{filter:brightness(1.15)}
+.dx-tip{font-size:11.5px;color:var(--ts);min-height:16px;margin-top:8px;text-align:center}
+.dx-yr{margin-top:auto;padding-top:12px;border-top:1px solid var(--br)}
+.dx-yr-h{display:flex;justify-content:space-between;align-items:baseline;font-size:11.5px;color:var(--tm);font-weight:700;letter-spacing:.5px;text-transform:uppercase}
+.dx-yr-h b{font-size:13px;color:var(--ts);letter-spacing:0;text-transform:none;font-variant-numeric:tabular-nums}
+.dx-seg{display:flex;gap:3px;height:8px;margin-top:8px}
+.dx-seg button{position:relative;height:100%;border:0;padding:0;border-radius:4px;overflow:hidden;cursor:pointer;background:color-mix(in srgb,var(--gc) 24%,transparent);transition:transform .15s}
+.dx-seg button>i{position:absolute;inset:0 auto 0 0;background:var(--gc);border-radius:4px;transition:width .9s cubic-bezier(.2,.7,.2,1)}
+.dx-seg button:hover,.dx-seg button.on{transform:scaleY(1.6)}
+.dx-yr-t{font-size:11.5px;color:var(--ts);margin-top:7px;min-height:15px}
+/* próximos días desplegables */
+.bn-week .bn-w{cursor:pointer;border-radius:8px;margin:0 -6px;padding:7px 6px;transition:background .15s}
+.bn-week .bn-w:hover{background:color-mix(in srgb,var(--tm) 10%,transparent)}
+.bn-week .bn-w::after{content:'';width:7px;height:7px;border-right:2px solid var(--tm);border-bottom:2px solid var(--tm);transform:rotate(45deg);margin:0 4px 3px 2px;transition:transform .2s}
+.bn-week .bn-w.dx-open::after{transform:rotate(-135deg);margin-bottom:-3px}
+.dx-wd{display:grid;grid-template-rows:0fr;transition:grid-template-rows .25s ease}
+.dx-wd.open{grid-template-rows:1fr}
+.dx-wd>div{overflow:hidden}
+.dx-wi{display:flex;align-items:center;gap:8px;padding:5px 0 5px 2px;font-size:12.5px;color:var(--ts)}
+.dx-wi:first-child{padding-top:2px}.dx-wi:last-child{padding-bottom:10px}
+.dx-wi .bn-t{font-variant-numeric:tabular-nums;min-width:74px;font-size:12px}
+.dx-wi .bn-chip{flex-shrink:0}
+.dx-wi a{color:var(--tp);cursor:pointer;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-decoration:none}
+.dx-wi a:hover{text-decoration:underline}
+/* grados enlazados al anillo */
+.bn-g{transition:transform .18s ease,box-shadow .18s ease}
+.bn-g.dx-hl{transform:translateY(-3px);box-shadow:0 10px 24px -14px var(--gc)}
+.bn-g-top .bn-gp{font-variant-numeric:tabular-nums}
+/* filtro por grado en «Lo que toca» */
+.dx-f{display:flex;gap:6px;flex-wrap:wrap;margin:-4px 0 12px}
+.dx-f button{background:none;border:1px solid var(--br);color:var(--ts);border-radius:999px;padding:4px 11px;font:700 12px var(--font-b);cursor:pointer}
+.dx-f button:hover{color:var(--tp);border-color:var(--brh)}
+.dx-f button.on{background:color-mix(in srgb,var(--gc,var(--ac)) 20%,transparent);border-color:var(--gc,var(--ac));color:var(--tp)}
+.dn-row.dx-off{display:none!important}
+/* entrada suave de las tarjetas */
+@keyframes dxIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.bn.dx-anim>.bn-card{animation:dxIn .45s cubic-bezier(.2,.7,.2,1) both}
+.bn.dx-anim>.bn-card:nth-child(2){animation-delay:.05s}.bn.dx-anim>.bn-card:nth-child(3){animation-delay:.1s}
+.bn.dx-anim>.bn-card:nth-child(4){animation-delay:.14s}.bn.dx-anim>.bn-card:nth-child(5){animation-delay:.18s}
+.bn.dx-anim>.bn-card:nth-child(n+6){animation-delay:.22s}
+@media(prefers-reduced-motion:reduce){.bn.dx-anim>.bn-card{animation:none}.dx-trk>i,.dx-seg i,.dx-wd{transition:none}}
+body.light .dx-cd{color:#1b2130}
+@media(max-width:700px){.dx-wi .bn-t{min-width:64px}}
+</style>
+<script>
+(function(){
+const NS='http://www.w3.org/2000/svg';
+const reduce=()=>window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+function esc(s){return typeof escH==='function'?escH(s):String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function ea(s){return typeof escA==='function'?escA(s):esc(s);}
+function countUp(el,to,suf){if(!el)return;if(reduce()){el.textContent=to+suf;return;}const t0=performance.now(),d=900;
+  const f=t=>{const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);el.textContent=Math.round(to*e)+suf;if(k<1)requestAnimationFrame(f);};requestAnimationFrame(f);}
+
+/* ── 1. Cuenta regresiva de la próxima clase ── */
+function cdText(s){
+  const now=new Date(),base=new Date(s.iso+'T00:00:00'),st=new Date(base.getTime()+s.it.start*60000),en=new Date(base.getTime()+s.it.end*60000);
+  if(now>=st&&now<en){const q=Math.max(1,Math.ceil((en-now)/60000));return{live:1,txt:'En curso · quedan '+q+' min',pct:Math.round((now-st)*100/(en-st))};}
+  const m=Math.round((st-now)/60000);if(m<=0)return null;
+  if(m<60)return{txt:'Empieza en '+m+' min'};
+  if(s.iso===todayIso()){const h=Math.floor(m/60),r=m%60;return{txt:'Empieza en '+h+' h'+(r?' '+r+' min':'')};}
+  const d=Math.round((new Date(s.iso+'T12:00:00')-new Date(todayIso()+'T12:00:00'))/86400000);
+  return{txt:d===1?'Mañana a las '+hzFmt(s.it.start):'Faltan '+d+' días'};
+}
+function paintCountdown(){
+  const nx=document.querySelector('#wlc-dashboard .bh-next');if(!nx||typeof bentoNextSession!=='function')return;
+  const s=bentoNextSession();if(!s)return;const r=cdText(s);
+  let el=nx.querySelector('.dx-cd'),pb=nx.querySelector('.dx-pbar');
+  if(!r){el?.remove();pb?.remove();return;}
+  if(!el){el=document.createElement('span');el.className='dx-cd';nx.querySelector('.bh-meta')?.appendChild(el);}
+  el.classList.toggle('live',!!r.live);el.innerHTML=(typeof CDI==='function'?CDI('timer'):'')+esc(r.txt);
+  if(r.live){if(!pb){pb=document.createElement('div');pb.className='dx-pbar';pb.innerHTML='<i></i>';nx.appendChild(pb);}pb.firstChild.style.width=r.pct+'%';}else pb?.remove();
+}
+setInterval(()=>{const w=document.getElementById('welcome');if(w&&w.style.display!=='none'&&!document.hidden)paintCountdown();},30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)paintCountdown();});
+
+/* ── 2. Anillo de avance por grado + ritmo semanal ── */
+function gradeStats(){return sortedGrades().map(g=>{const ls=lessonsOf(g),gr=sortedGroups(g);let d=0;ls.forEach(l=>gr.forEach(x=>{if(l.done?.[x.id])d++;}));
+  const t=gTheme(g);return{g,c:t.c,n:t.n,tot:ls.length*gr.length,done:d,pct:ls.length*gr.length?Math.round(d*100/(ls.length*gr.length)):0};});}
+const DL=['L','M','X','J','V'];
+function doneByDay(){const m={};sortedGrades().forEach(g=>lessonsOf(g).forEach(l=>{const da=l.doneAt||{};Object.keys(da).forEach(k=>{if(!l.done?.[k]||!da[k])return;const d=isoDay(new Date(da[k]));m[d]=(m[d]||0)+1;});}));return m;}
+function weekRef(){
+  const mon=new Date();mon.setHours(12,0,0,0);mon.setDate(mon.getDate()-((mon.getDay()+6)%7));
+  for(let w=0;w<12;w++){const a=new Date(mon);a.setDate(a.getDate()-7*w);
+    const days=[0,1,2,3,4].map(i=>{const iso=isoDay(addDays(a,i)),c=cycleDay(iso);return{iso,sch:c?hzDayItems(c).length:0};});
+    if(days.some(d=>d.sch))return{w,days};}
+  return null;
+}
+function buildRing(card,anim){
+  const st=gradeStats(),tot=st.reduce((a,s)=>a+s.tot,0);if(!tot)return;
+  const done=st.reduce((a,s)=>a+s.done,0),pct=Math.round(done*100/tot),today=todayIso(),A=anim&&!reduce();
+  const ref=weekRef(),dm=doneByDay();
+  let wk='';
+  if(ref){
+    const past=ref.days.filter(d=>d.iso<=today),sch=past.reduce((a,d)=>a+d.sch,0),dn=ref.days.reduce((a,d)=>a+(dm[d.iso]||0),0);
+    const wp=sch?Math.min(100,Math.round(dn*100/sch)):0;
+    const f=new Date(ref.days[0].iso+'T12:00:00'),l=new Date(ref.days[4].iso+'T12:00:00');
+    const rng=f.getMonth()===l.getMonth()?`${f.getDate()} – ${l.getDate()} ${MES[l.getMonth()]}`:`${f.getDate()} ${MES[f.getMonth()]} – ${l.getDate()} ${MES[l.getMonth()]}`;
+    const ttl=ref.w===0?'Esta semana':'Última semana de clases';
+    wk=`<div class="bn-h" style="margin-bottom:6px">${ttl} · ${rng}</div>
+      <div class="dx-wk-h"><div class="dx-big"><span data-v="${wp}">${A?0:wp}</span><small>%</small></div><div class="dx-sub"><b>${dn} de ${sch} sesiones</b>${ref.w===0&&ref.days.some(d=>d.iso>today&&d.sch)?'hasta hoy':'marcadas como dadas'}</div></div>
+      <div class="dx-days">${ref.days.map((d,i)=>{const n=dm[d.iso]||0,h=d.sch?Math.min(100,Math.round(n*100/d.sch)):0,fut=d.iso>today;
+        const tip=`${dayLbl(d.iso)}: `+(d.sch?(fut?plural(d.sch,'sesión','sesiones')+' por dar':`${n} de ${d.sch} dadas`):'sin clases');
+        return`<button class="dx-day${fut?' fut':''}${d.iso===today?' today':''}${d.sch?'':' off'}" data-t="${ea(tip)}" aria-label="${ea(tip)}"><div class="dx-trk"><i style="height:${A?0:h}%" data-h="${h}"></i></div><span>${DL[i]}</span></button>`;}).join('')}</div>
+      <div class="dx-tip">Toca un día para ver el detalle</div>`;
+  }else wk=`<div class="bn-h">Esta semana</div><div class="bn-empty" style="margin:10px 0">Configura tu horario para ver el ritmo de la semana.<br><button class="cx-mini" onclick="openHorario()">Configurar mi horario</button></div>`;
+  card.innerHTML=wk+`<div class="dx-yr"><div class="dx-yr-h">Año escolar<b>${pct}% · ${done} de ${tot}</b></div>
+    <div class="dx-seg">${st.map((s,i)=>`<button data-i="${i}" style="--gc:${ea(s.c)};flex:${s.tot}" aria-label="${ea((s.g.number||'')+'° '+s.n+': '+s.pct+'%')}"><i style="width:${A?0:s.pct}%" data-w="${s.pct}"></i></button>`).join('')}</div>
+    <div class="dx-yr-t">Pasa el mouse por cada grado</div></div>`;
+  const tipEl=card.querySelector('.dx-tip'),yt=card.querySelector('.dx-yr-t'),ytx=yt.textContent;
+  card.querySelectorAll('.dx-day').forEach(b=>{const on=()=>{tipEl.textContent=b.dataset.t;};b.addEventListener('mouseenter',on);b.addEventListener('focus',on);b.addEventListener('click',on);});
+  const show=i=>{const s=st[i];card.querySelectorAll('.dx-seg button').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));
+    yt.innerHTML=`<b style="color:var(--tp)">${esc((s.g.number||'')+'° '+s.n)}</b> · ${s.pct}% (${s.done} de ${s.tot})`;
+    document.querySelectorAll('#wlc-dashboard .bn-g').forEach((el,k)=>el.classList.toggle('dx-hl',k===i));};
+  const clear=()=>{card.querySelectorAll('.dx-seg button.on').forEach(b=>b.classList.remove('on'));yt.textContent=ytx;document.querySelectorAll('#wlc-dashboard .bn-g.dx-hl').forEach(el=>el.classList.remove('dx-hl'));};
+  card._dxShow=show;card._dxClear=clear;
+  card.querySelectorAll('.dx-seg button').forEach(b=>{const i=+b.dataset.i;b.title='Abrir la planeación de '+st[i].n;
+    b.addEventListener('mouseenter',()=>show(i));b.addEventListener('mouseleave',clear);b.addEventListener('focus',()=>show(i));b.addEventListener('blur',clear);
+    b.addEventListener('click',()=>openGradePlan(st[i].g.id));});
+  if(A)requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    card.querySelectorAll('.dx-trk>i').forEach(i=>i.style.height=i.dataset.h+'%');
+    card.querySelectorAll('.dx-seg i').forEach(i=>i.style.width=i.dataset.w+'%');
+    const v=card.querySelector('.dx-big span');if(v)countUp(v,+v.dataset.v,'');}));
+}
+
+/* ── 3. Próximos días: al tocar un día se despliegan sus sesiones ── */
+function weekIsos(){const out=[];let k=todayIso();for(let i=0;i<4;i++){k=bentoNextDay(k);if(!k)break;out.push(k);}return out;}
+function dayList(iso){
+  const c=cycleDay(iso),its=hzDayItems(c);if(!its.length)return'<div class="dx-wi">Sin sesiones.</div>';
+  return its.map(it=>{const sec=hzSection(it.t);let t='<span class="bn-mut">Sin clase planeada</span>';
+    if(sec){const l=schedLesson(sec.g,sec.x,iso)?.l||nextLesson(sec.g,sec.x.id);if(l)t=`<a onclick="cgOpenLesson('${ea(sec.g.id)}','${ea(l.id)}')" title="Abrir la ficha">${l.n}. ${esc(l.title||'Sin tema')}</a>`;}
+    return`<div class="dx-wi"><span class="bn-t">${hzFmt(it.start)} – ${hzFmt(it.end)}</span><span class="bn-chip" style="background:${ea(it.c||'var(--s4)')}">${esc(it.t)}</span>${t}</div>`;}).join('');
+}
+function wireWeek(card){
+  const isos=weekIsos();
+  card.querySelectorAll('.bn-w').forEach((row,i)=>{const iso=isos[i];if(!iso)return;
+    row.setAttribute('role','button');row.tabIndex=0;row.title='Ver las sesiones de ese día';
+    const box=document.createElement('div');box.className='dx-wd';box.innerHTML='<div></div>';row.after(box);
+    const tog=()=>{const open=!row.classList.contains('dx-open');
+      card.querySelectorAll('.bn-w.dx-open').forEach(r=>{r.classList.remove('dx-open');r.nextElementSibling?.classList.remove('open');});
+      if(open){box.firstChild.innerHTML=dayList(iso);row.classList.add('dx-open');box.classList.add('open');}};
+    row.addEventListener('click',tog);row.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();}});});
+}
+
+/* ── 4. Tarjetas de grado: al pasar el mouse se resalta su parte del anillo ── */
+function wireGrades(root,ringCard,anim){
+  root.querySelectorAll('.bn-g').forEach((el,i)=>{
+    el.addEventListener('mouseenter',()=>ringCard?._dxShow?.(i));el.addEventListener('mouseleave',()=>ringCard?._dxClear?.());
+    if(anim){const p=el.querySelector('.bn-gp'),v=parseInt(p?.textContent)||0;countUp(p,v,'%');
+      const b=el.querySelector('.bn-bar i');if(b&&!reduce()){const w=b.style.width;b.style.transition='none';b.style.width='0';requestAnimationFrame(()=>requestAnimationFrame(()=>{b.style.transition='width .9s cubic-bezier(.2,.7,.2,1)';b.style.width=w;}));}}});
+}
+
+/* ── 5. «Lo que toca en cada salón»: filtro por grado ── */
+function wireFilter(box){
+  const rows=[...box.querySelectorAll('.dn-row')];if(rows.length<4)return;
+  const num=r=>(r.querySelector('.dn-sec')?.textContent.match(/\d+/)||[''])[0];
+  const ns=[...new Set(rows.map(num))].filter(Boolean);if(ns.length<2)return;
+  const gc={};rows.forEach(r=>{gc[num(r)]=gc[num(r)]||r.style.getPropertyValue('--gc');});
+  const f=document.createElement('div');f.className='dx-f';f.setAttribute('role','group');f.setAttribute('aria-label','Filtrar por grado');
+  f.innerHTML=`<button data-n="">Todos</button>`+ns.map(n=>`<button data-n="${n}" style="--gc:${ea(gc[n])}">${n}°</button>`).join('');
+  box.querySelector('.dn-h')?.after(f);
+  const apply=n=>{sessionStorage.setItem('cd-dx-f',n);f.querySelectorAll('button').forEach(b=>{b.classList.toggle('on',b.dataset.n===n);b.setAttribute('aria-pressed',b.dataset.n===n);});
+    rows.forEach(r=>r.classList.toggle('dx-off',!!n&&num(r)!==n));};
+  f.addEventListener('click',e=>{const b=e.target.closest('button');if(b)apply(b.dataset.n);});
+  const saved=sessionStorage.getItem('cd-dx-f')||'';apply(ns.includes(saved)?saved:'');
+}
+
+/* ── Enganche: cada vez que se pinta el Inicio ── */
+let busy=false;
+function enhance(){
+  const d=document.getElementById('wlc-dashboard'),bn=d&&d.querySelector('.bn');if(!bn||bn.dataset.dx||busy)return;
+  busy=true;try{
+    bn.dataset.dx='1';const anim=!window._dxSeen;window._dxSeen=1;
+    if(anim&&!reduce())bn.classList.add('dx-anim');
+    const ring=bn.querySelector('.bn-ring');if(ring){ring.classList.add('dx-pace-card');buildRing(ring,anim);}
+    const wk=bn.querySelector('.bn-week');if(wk)wireWeek(wk);
+    wireGrades(bn,ring,anim);
+    const nb=bn.querySelector('.dn-box');if(nb)wireFilter(nb);
+    paintCountdown();
+  }catch(e){console.warn('Inicio interactivo',e);}finally{busy=false;}
+}
+const go=()=>{const d=document.getElementById('wlc-dashboard');if(!d)return;new MutationObserver(()=>enhance()).observe(d,{childList:true});enhance();};
+document.readyState==='loading'?document.addEventListener('DOMContentLoaded',go):go();
+window.cdDashEnhance=enhance;
+})();
+</script>
 <style id="cd-contraste">
 /* ═══ Contraste (auditoría WCAG AA, claro y oscuro) ═══ */
 :root{--act:#7cb4f7}
