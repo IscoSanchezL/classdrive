@@ -8071,6 +8071,54 @@ document.readyState==='loading'?document.addEventListener('DOMContentLoaded',go)
 window.cdDashEnhance=enhance;
 })();
 </script>
+<style id="cd-uper">
+.up-note{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 12px;padding:11px 14px;border-radius:12px;border:1px solid var(--brh);background:var(--s2);color:var(--tp);font-size:13px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.up-note b{font-weight:700}.up-note .up-t{flex:1;min-width:220px;line-height:1.45}.up-note .up-t small{display:block;color:var(--ts);font-size:12px}
+.up-note .cx-btn.primary{background:var(--ac);border-color:var(--ac);color:#fff}
+</style>
+<script>
+/* ═══ unificar.js ═══ Planeación: cuando un mismo periodo quedó partido en varios bloques
+   (p. ej. dos «Periodo 2»), un botón junta sus clases en un solo bloque. Conserva el orden
+   dentro de cada periodo, los chulos de dada y las fechas; se puede deshacer. */
+(function(){
+const keyOf=p=>{const s=String(p||'').trim();if(!s)return'';const n=periodNum(s);return n?'n'+n:'t'+normTxt(s);};
+function analyze(g){const ls=lessonsOf(g);let last='';const seq=[],keys=ls.map(l=>{const k=keyOf(l.period)||last;last=k;return k;});
+  keys.forEach(k=>{if(k&&seq[seq.length-1]!==k)seq.push(k);});
+  const cnt={};seq.forEach(k=>cnt[k]=(cnt[k]||0)+1);
+  const labels={};ls.forEach(l=>{const k=keyOf(l.period);if(k){(labels[k]=labels[k]||{})[l.period]=(labels[k][l.period]||0)+1;}});
+  const mixed=Object.keys(labels).filter(k=>Object.keys(labels[k]).length>1);
+  const split=Object.keys(cnt).filter(k=>cnt[k]>1);
+  return{ls,keys,seq,cnt,labels,split,mixed};}
+const nameOf=(a,k)=>{const lb=a.labels[k]||{};const best=Object.keys(lb).sort((x,y)=>lb[y]-lb[x])[0]||'';return periodLabel(best)||best;};
+function unify(gid){const g=state.grades?.[gid];if(!g)return;const a=analyze(g);if(!a.split.length&&!a.mixed.length)return;
+  const first={};a.seq.forEach((k,i)=>{if(!(k in first))first[k]=i;});
+  const rank=k=>{if(!k)return[0,0];if(k[0]==='n')return[1,parseInt(k.slice(1))];if(k==='textra')return[3,0];return[2,first[k]];};
+  const undo={gid,m:{}};a.ls.forEach(l=>undo.m[l.id]={n:l.n,period:l.period});
+  const best={};Object.keys(a.labels).forEach(k=>{const lb=a.labels[k];best[k]=Object.keys(lb).sort((x,y)=>lb[y]-lb[x])[0];});
+  const items=a.ls.map((l,i)=>({l,k:a.keys[i],i}));
+  items.sort((x,y)=>{const rx=rank(x.k),ry=rank(y.k);return rx[0]-ry[0]||rx[1]-ry[1]||x.i-y.i;});
+  items.forEach((it,i)=>{it.l.n=i+1;if(it.l.period&&best[it.k]&&it.l.period!==best[it.k])it.l.period=best[it.k];});
+  window._upUndo=undo;saveState();renderGradePlan();showToast('Periodos unificados en '+g.number+'°');}
+function undoIt(){const u=window._upUndo,g=u&&state.grades?.[u.gid];if(!g)return;
+  Object.entries(u.m).forEach(([id,v])=>{const l=g.lessons?.[id];if(l){l.n=v.n;l.period=v.period;}});
+  window._upUndo=null;saveState();renderGradePlan();showToast('Se deshizo la unificación');}
+window.cdUnifyPeriods=gid=>{const g=state.grades?.[gid];if(!g)return;const a=analyze(g);
+  const lst=a.split.map(k=>nameOf(a,k)+' ('+a.cnt[k]+' bloques)').join(', ');
+  if(!confirm('Unificar periodos de '+g.number+'°\n\n'+(lst?'Se juntarán: '+lst+'.\n':'Se igualará el nombre de los periodos escritos de dos formas.\n')+'Las clases de cada periodo quedan en un solo bloque, en el mismo orden en que estaban. Se conservan las clases dadas y sus fechas.\n\nPuedes deshacerlo justo después.'))return;
+  unify(gid);};
+window.cdUnifyUndo=undoIt;
+window.cdPeriodSplits=g=>analyze(g);
+const _r=renderGradePlan;
+renderGradePlan=function(){_r.apply(this,arguments);
+  try{const g=curGrade(),v=document.getElementById('grade-view');if(!g||!v)return;v.querySelector('.up-note')?.remove();
+    const ban=v.querySelector('.pl-banner');if(!ban)return;const a=analyze(g);let h='';
+    if(a.split.length||a.mixed.length){const lst=a.split.map(k=>'<b>'+escH(nameOf(a,k))+'</b> en '+a.cnt[k]+' bloques').join(', ');
+      h=`<div class="up-t">${lst?'Hay periodos partidos: '+lst+'.':'Hay periodos escritos de dos formas distintas.'}<small>Unificar junta las clases de cada periodo en un solo bloque, sin cambiar su orden ni las clases dadas.</small></div><button class="cx-btn primary" onclick="cdUnifyPeriods('${escA(g.id)}')">Unificar periodos</button>`;}
+    else if(window._upUndo&&window._upUndo.gid===g.id){h=`<div class="up-t">Periodos unificados: cada periodo quedó en un solo bloque.</div><button class="cx-btn" onclick="cdUnifyUndo()">Deshacer</button>`;}
+    if(h){const d=document.createElement('div');d.className='up-note';d.setAttribute('role','status');d.innerHTML=h;ban.after(d);}
+  }catch(e){}};
+})();
+</script>
 <style id="cd-contraste">
 /* ═══ Contraste (auditoría WCAG AA, claro y oscuro) ═══ */
 :root{--act:#7cb4f7}
